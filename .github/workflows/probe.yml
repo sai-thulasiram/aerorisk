@@ -1,0 +1,63 @@
+name: probe-sources
+on:
+  push:
+    branches: [probe]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Candidate deep links
+        run: |
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
+          while read -r u; do
+            [ -z "$u" ] && continue
+            out=$(curl -sSL -m 25 -A "$UA" -o page.html -w "%{http_code} %{url_effective}" "$u" 2>&1)
+            title=$(grep -oiE '<title[^>]*>[^<]{0,140}' page.html | head -1 | sed 's/<title[^>]*>//')
+            echo "PROBE $out | $title | <- $u"
+          done <<'LIST'
+          https://www.flightradar24.com/data/flights/6e2134
+          https://www.flightradar24.com/data/airports/del
+          https://www.flightaware.com/live/flight/IGO2134
+          https://www.flightaware.com/live/flight/6E2134
+          https://www.flightaware.com/live/airport/VIDP
+          https://www.radarbox.com/data/flights/6E2134
+          https://turbli.com/
+          https://turbli.com/BLR/DEL/
+          https://turbli.com/BLR/DEL/2026-12-01/
+          https://www.windy.com/airport/VIDP
+          https://www.windy.com/-Delhi/
+          https://www.aerolopa.com/6e
+          https://www.aerolopa.com/ai
+          https://www.aerolopa.com/ix
+          https://www.aerolopa.com/fr
+          https://www.aerolopa.com/u2
+          https://www.aerolopa.com/w6
+          https://seatmaps.com/airlines/6e-indigo/
+          https://seatmaps.com/airlines/ai-air-india/
+          https://seatmaps.com/airlines/ix-air-india-express/
+          https://seatmaps.com/airlines/qp-akasa-air/
+          https://seatmaps.com/airlines/sg-spicejet/
+          https://seatmaps.com/airlines/fr-ryanair/
+          https://seatmaps.com/airlines/u2-easyjet/
+          https://seatmaps.com/airlines/w6-wizz-air/
+          https://www.goindigo.in/
+          https://www.airindia.com/
+          https://www.airindiaexpress.com/
+          https://www.akasaair.com/
+          https://www.spicejet.com/
+          https://www.ryanair.com/gb/en
+          https://www.easyjet.com/en
+          https://wizzair.com/en-gb
+          https://www.digiyatra.com/
+          https://www.civilaviation.gov.in/
+          https://www.dgca.gov.in/digigov-portal/
+          https://airsewa.gov.in/
+          LIST
+      - name: Airline site links (check-in, baggage, seats)
+        run: |
+          UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
+          for u in https://www.goindigo.in/ https://www.airindia.com/in/en.html https://www.airindiaexpress.com/ https://www.akasaair.com/ https://www.spicejet.com/ https://www.ryanair.com/gb/en https://www.easyjet.com/en https://wizzair.com/en-gb; do
+            echo "=== $u"; curl -sSL -m 25 -A "$UA" "$u" -o h.html; grep -oiE 'href="[^"#]*(check-?in|baggage|luggage|seat|cabin-bag|fare)[^"]*"' h.html | sed 's/href=//' | sort -u | head -30
+          done
