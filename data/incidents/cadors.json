@@ -10,7 +10,7 @@
   "to": "2026-08-31"
  },
  "data_through": "2026-08-31",
- "reports": 9314,
+ "reports": 9328,
  "groups": {
   "declared_emergency": 336,
   "landing_gear": 203,
@@ -241,7 +241,7 @@
   },
   {
    "month": "2026-08",
-   "reports": 626,
+   "reports": 640,
    "declared_emergency": 14,
    "landing_gear": 7,
    "engine": 5,
@@ -346,7 +346,7 @@
   {
    "id": "5421",
    "name": "Air France",
-   "reports": 285,
+   "reports": 287,
    "groups": {
     "declared_emergency": 2,
     "diversion": 8,
@@ -378,7 +378,7 @@
   {
    "id": "4881",
    "name": "United Airlines",
-   "reports": 222,
+   "reports": 224,
    "groups": {
     "declared_emergency": 4,
     "engine": 3,
@@ -410,7 +410,7 @@
   {
    "id": "624",
    "name": "Delta Air Lines",
-   "reports": 203,
+   "reports": 205,
    "groups": {
     "declared_emergency": 11,
     "landing_gear": 1,
@@ -454,6 +454,17 @@
    "iata": null
   },
   {
+   "id": "17640",
+   "name": "Qatar Airways",
+   "reports": 145,
+   "groups": {
+    "turbulence": 3,
+    "medical": 2,
+    "gnss": 81
+   },
+   "iata": null
+  },
+  {
    "id": "5311",
    "name": "Air Transat",
    "reports": 144,
@@ -468,17 +479,6 @@
     "bird_strike": 7,
     "turbulence": 2,
     "medical": 11
-   },
-   "iata": null
-  },
-  {
-   "id": "17640",
-   "name": "Qatar Airways",
-   "reports": 140,
-   "groups": {
-    "turbulence": 3,
-    "medical": 2,
-    "gnss": 81
    },
    "iata": null
   },
@@ -548,7 +548,7 @@
   {
    "id": "1298",
    "name": "Lufthansa",
-   "reports": 96,
+   "reports": 97,
    "groups": {
     "declared_emergency": 2,
     "diversion": 10,
@@ -1684,5 +1684,5 @@
    }
   ]
  },
- "collected_at": "2026-11-28T08:57:02+00:00"
+ "collected_at": "2026-11-29T08:49:30+00:00"
 }
