@@ -1,0 +1,174 @@
+{
+ "checked_at": "2026-11-29T16:54:50+00:00",
+ "broken": 6,
+ "results": [
+  {
+   "name": "trackers:fr24",
+   "url": "https://www.flightradar24.com/data/flights/6e2134",
+   "status": "ok",
+   "http": 200
+  },
+  {
+   "name": "trackers:flightaware",
+   "url": "https://www.flightaware.com/live/flight/IGO2134",
+   "status": "ok",
+   "http": 200
+  },
+  {
+   "name": "airport:fr24_airport",
+   "url": "https://www.flightradar24.com/data/airports/del",
+   "status": "ok",
+   "http": 200
+  },
+  {
+   "name": "turbulence:turbli",
+   "url": "https://turbli.com/BLR/DEL/2026-12-01/",
+   "status": "ok",
+   "http": 200
+  },
+  {
+   "name": "seatmaps:aerolopa",
+   "url": "https://www.aerolopa.com/6e",
+   "status": "ok",
+   "http": 200
+  },
+  {
+   "name": "seatmaps:seatmaps_com",
+   "url": "https://seatmaps.com/airlines/6e-indigo/",
+   "status": "ok",
+   "http": 200
+  },
+  {
+   "name": "india:digiyatra",
+   "url": "https://www.digiyatra.com/",
+   "status": "ok",
+   "http": 200
+  },
+  {
+   "name": "india:airsewa",
+   "url": "https://airsewa.gov.in/",
+   "status": "ok",
+   "http": 200
+  },
+  {
+   "name": "6E:checkin",
+   "url": "https://www.goindigo.in/web-check-in.html",
+   "status": "broken",
+   "http": null
+  },
+  {
+   "name": "6E:checkin_source",
+   "url": "https://www.goindigo.in/web-check-in.html",
+   "status": "broken",
+   "http": null
+  },
+  {
+   "name": "6E:baggage",
+   "url": "https://www.goindigo.in/baggage/baggage-allowance.html",
+   "status": "broken",
+   "http": null
+  },
+  {
+   "name": "AI:checkin",
+   "url": "https://www.airindia.com/in/en/frequently-asked-questions/check-in.html",
+   "status": "broken",
+   "http": null
+  },
+  {
+   "name": "AI:checkin_source",
+   "url": "https://www.airindia.com/in/en/frequently-asked-questions/check-in.html",
+   "status": "broken",
+   "http": null
+  },
+  {
+   "name": "AI:baggage",
+   "url": "https://www.airindia.com/in/en/travel-information/baggage-guidelines/checked-baggage-allowance.html",
+   "status": "broken",
+   "http": null
+  },
+  {
+   "name": "IX:checkin",
+   "url": "https://www.airindiaexpress.com/",
+   "status": "ok",
+   "http": 200
+  },
+  {
+   "name": "IX:checkin_source",
+   "url": "https://flights.airindiaexpress.com/en-in/bengaluru-to-kolkata-flights",
+   "status": "ok",
+   "http": 200
+  },
+  {
+   "name": "QP:checkin",
+   "url": "https://www.akasaair.com/check-in/web-check-in",
+   "status": "ok",
+   "http": 200
+  },
+  {
+   "name": "QP:checkin_source",
+   "url": "https://www.akasaair.com/check-in/web-check-in",
+   "status": "ok",
+   "http": 200
+  },
+  {
+   "name": "QP:baggage",
+   "url": "https://www.akasaair.com/quick-links/baggage",
+   "status": "unverified",
+   "http": 403
+  },
+  {
+   "name": "SG:checkin",
+   "url": "https://www.spicejet.com/",
+   "status": "ok",
+   "http": 200
+  },
+  {
+   "name": "SG:checkin_source",
+   "url": "https://corporate.spicejet.com/AirTravelBaggageFaq.aspx",
+   "status": "unverified",
+   "http": 503
+  },
+  {
+   "name": "SG:baggage",
+   "url": "https://corporate.spicejet.com/Baggage.aspx",
+   "status": "unverified",
+   "http": 503
+  },
+  {
+   "name": "FR:checkin",
+   "url": "https://help.ryanair.com/hc/en-gb/sections/12488859020049-Check-In",
+   "status": "unverified",
+   "http": 403
+  },
+  {
+   "name": "FR:checkin_source",
+   "url": "https://www.airhelp.com/en-int/airlines/ryanair/online-check-in/",
+   "status": "ok",
+   "http": 200
+  },
+  {
+   "name": "U2:checkin",
+   "url": "https://www.easyjet.com/en/",
+   "status": "unverified",
+   "http": 403
+  },
+  {
+   "name": "U2:checkin_source",
+   "url": "https://www.italia.it/en/italy/things-to-do/how-to-check-in-online",
+   "status": "ok",
+   "http": 200
+  },
+  {
+   "name": "W6:checkin",
+   "url": "https://wizzair.com/en-gb/help-centre/check-in-and-boarding/check-in/check-in-process",
+   "status": "ok",
+   "http": 200
+  },
+  {
+   "name": "W6:checkin_source",
+   "url": "https://www.airhelp.com/en-int/airlines/wizz-air/online-check-in/",
+   "status": "ok",
+   "http": 200
+  }
+ ]
+}
