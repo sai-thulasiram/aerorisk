@@ -1,12 +1,13 @@
 """Weekly check of the outbound links in data/resources.json (run by the deploy workflow on Mondays).
 
 Results go to data/linkcheck.json. Sites behind bot protection answer 403/429; those are reported as
-'unverified', not broken. Only 404/410 and DNS/connection failures count as broken.
+'unverified', not broken. Only 404/410 and names that don't resolve count as broken; timeouts count as unverified.
 """
 from __future__ import annotations
 
 import datetime as dt
 import json
+import socket
 import sys
 import urllib.error
 import urllib.request
@@ -38,8 +39,14 @@ def check(url: str) -> tuple[str, int | None]:
         if e.code in (404, 410):
             return "broken", e.code
         return "unverified", e.code
-    except Exception:   # noqa: BLE001
-        return "broken", None
+    except urllib.error.URLError as e:
+        # A name that doesn't resolve is broken; timeouts and dropped connections are usually bot
+        # protection (IndiGo and Air India drop requests from cloud servers), so they stay unverified.
+        if isinstance(getattr(e, "reason", None), socket.gaierror):
+            return "broken", None
+        return "unverified", None
+    except (TimeoutError, ConnectionError, OSError):
+        return "unverified", None
 
 
 def main(force: bool = False) -> int:
