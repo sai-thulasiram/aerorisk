@@ -13,11 +13,11 @@ IndiGo is a good example. It flies its A320neo in a 186-seat version and a 180-s
 
 Enter your flight number and date on [MyLuckySeat](/). You get the aircraft scheduled for that flight, its registration once the airline has assigned one, which cabin version that most likely means, and links to check in, track the flight and see a turbulence forecast.
 
-Each flight also has its own page, for example [6E 1234](/flights/6e-1234/), which lists the aircraft seen on that flight on earlier days.
+Each flight also has its own page, for example [6E 197](/flights/6e-197/), which lists the aircraft seen on that flight on earlier days.
 
 ## 2. Check a flight tracker
 
-[Flightradar24](https://www.flightradar24.com/data/flights/6e2134) and [FlightAware](https://www.flightaware.com/live/flight/IGO2134) show the aircraft that flew your flight number on recent days. If the same type turns up day after day, that's a good sign it will be the same on yours. FlightAware uses the airline's three-letter code, so IndiGo 6E 2134 is IGO2134 there.
+[Flightradar24](https://www.flightradar24.com/data/flights/6e197) and [FlightAware](https://www.flightaware.com/live/flight/IGO197) show the aircraft that flew your flight number on recent days. If the same type turns up day after day, that's a good sign it will be the same on yours. FlightAware uses the airline's three-letter code, so IndiGo 6E 197 is IGO197 there.
 
 ## 3. Wait for the registration
 

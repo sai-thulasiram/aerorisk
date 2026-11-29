@@ -269,7 +269,7 @@ def test_flight_page_template_and_sitemap_hint(site):
         assert marker in tpl, marker
     assert "Sitemap: https://seatfacts.test/sitemap-flights.xml" in (out / "robots.txt").read_text()
     assert "/_tpl/*" in (out / "_headers").read_text()
-    assert "/flights/6e-1234/" in (out / "llms.txt").read_text()
+    assert "/flights/6e-197/" in (out / "llms.txt").read_text()
 
 
 def test_incidents_page(site):

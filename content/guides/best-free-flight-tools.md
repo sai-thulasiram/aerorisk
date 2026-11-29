@@ -21,8 +21,8 @@ AeroLOPA's paid app also tracks which aircraft your flight number has used over 
 
 | Tool | Best for | Cost |
 |---|---|---|
-| [Flightradar24](https://www.flightradar24.com/data/flights/6e2134) | Live map and the aircraft used on recent days | Free, with paid extras |
-| [FlightAware](https://www.flightaware.com/live/flight/IGO2134) | Status, delays and history; use the airline's three-letter code (IGO for IndiGo) | Free, with paid extras |
+| [Flightradar24](https://www.flightradar24.com/data/flights/6e197) | Live map and the aircraft used on recent days | Free, with paid extras |
+| [FlightAware](https://www.flightaware.com/live/flight/IGO197) | Status, delays and history; use the airline's three-letter code (IGO for IndiGo) | Free, with paid extras |
 | [Flighty](https://apps.apple.com/sg/app/id1358823008) | iPhone app with delay alerts and the aircraft model | Free tier; paid for more |
 
 ## Turbulence
