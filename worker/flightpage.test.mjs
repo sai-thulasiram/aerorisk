@@ -33,7 +33,7 @@ test("flight page renders live result, history, JSON-LD and stays indexable", ()
   const p = renderFlightPage(tpl, { flight, date: "2026-11-11", today: "2026-11-11", result, history, index, slug: "6e-1234", origin: "https://x.test" });
   assert.ok(p.indexable);
   assert.equal((p.html.match(/<h1/g) || []).length, 1);
-  assert.match(p.html, /<title>6E 1234 KWI → HYD seat map/);
+  assert.match(p.html, /<title>6E 1234 KWI → HYD: which plane, seat map/);
   assert.match(p.html, /VT-NOF/);
   assert.match(p.html, /VT-NOE/);
   assert.match(p.html, /"@type":"Flight"/);
@@ -67,4 +67,38 @@ test("flight sitemap", () => {
   const x = sitemapXml("https://x.test", ["6e-1234", "fr-12"]);
   assert.match(x, /<loc>https:\/\/x\.test\/flights\/6e-1234\/<\/loc>/);
   assert.match(x, /^<\?xml/);
+});
+
+import { resourceLinks, fillTemplate } from "./flightpage.js";
+const resources = JSON.parse(readFileSync(new URL("api/v1/resources.json", SITE), "utf8"));
+
+test("outbound links use only verified templates and the right codes", () => {
+  const l = resourceLinks(resources, parseSlug("6e-2134"), { origin: "BLR", destination: "DEL", date: "2026-12-01" });
+  const hrefs = Object.fromEntries([...l.trackers, ...l.turbulence, ...l.seatmaps].map((r) => [r.id, r.href]));
+  assert.equal(hrefs.fr24, "https://www.flightradar24.com/data/flights/6e2134");
+  assert.equal(hrefs.flightaware, "https://www.flightaware.com/live/flight/IGO2134");
+  assert.equal(hrefs.turbli, "https://turbli.com/BLR/DEL/2026-12-01/");
+  assert.equal(hrefs.aerolopa, "https://www.aerolopa.com/6e");
+  assert.deepEqual(l.airports.map((a) => a.href), ["https://www.flightradar24.com/data/airports/blr", "https://www.flightradar24.com/data/airports/del"]);
+  assert.equal(l.airline.name, "IndiGo");
+});
+
+test("unknown airlines and missing routes drop links rather than guess", () => {
+  const l = resourceLinks(resources, parseSlug("qr-1"), { origin: null, destination: null, date: "2026-12-01" });
+  const ids = [...l.trackers, ...l.turbulence, ...l.seatmaps].map((r) => r.id);
+  assert.deepEqual(ids, ["fr24"]);          // no ICAO code, no route, no seat-map slug
+  assert.equal(l.airports.length, 0);
+  assert.equal(fillTemplate("https://x/{a}/{b}", { a: "1" }), null);
+  const ec = resourceLinks(resources, parseSlug("ec-1234"), {});
+  assert.ok(ec.trackers.some((r) => r.href === "https://www.flightaware.com/live/flight/EJU1234"));
+  assert.equal(ec.airline.name, "easyJet");
+});
+
+test("flight page shows the dashboard, save and share", () => {
+  const result = buildResult({ flight: "6E1234", date: "2026-11-11" }, parseAdb(adb), index);
+  const p = renderFlightPage(tpl, { flight: parseSlug("6e-1234"), date: "2026-11-11", today: "2026-11-11", result, history: [], index,
+                                    slug: "6e-1234", origin: "https://x.test", resources });
+  for (const s of ["Everything for 6E 1234", "data-save-flight", "wa.me/?text=", "https://www.goindigo.in/web-check-in.html",
+                   "https://turbli.com/KWI/HYD/2026-11-11/", "data-out=\"fr24\"", "AirSewa"]) assert.ok(p.html.includes(s), s);
+  assert.ok(!/ style="/.test(p.html));
 });

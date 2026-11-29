@@ -247,8 +247,8 @@ def render(data: dict[str, Any], seat_maps_by_iata: dict[str, str]) -> tuple[str
     st = data.get("status") or {}
     upd = max((v.get("last_success") or "" for v in st.values()), default="")
     chips = (f'<span class="chip">Updated {_e(_date(upd))}</span>' if upd else "") + '<span class="chip">Official and open sources</span>'
-    band = f"""<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Incident stats</nav>
-<h1>Airline incidents: what the numbers say</h1>
+    band = f"""<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Is flying safe?</nav>
+<h1>Is flying safe? The numbers</h1>
 <p class="lede">Emergency landings, landing-gear problems and engine shutdowns, from official and open sources, refreshed daily. Most reported events end with nothing worse than a delay.</p>
 <p class="chips">{chips}</p>"""
     toc = ('<nav class="toc small" aria-label="On this page"><a href="#global">Worldwide</a> · <a href="#india">India</a> · '
@@ -265,7 +265,7 @@ def render(data: dict[str, Any], seat_maps_by_iata: dict[str, str]) -> tuple[str
 
 
 def markdown(data: dict[str, Any], url: str) -> str:
-    L = ["# Airline incidents: what the numbers say", "",
+    L = ["# Is flying safe? The numbers", "",
          f"Canonical: {url}/incidents/ · JSON: {url}/api/v1/incidents.json", ""]
     iata = data.get("iata")
     if iata:

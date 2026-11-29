@@ -31,6 +31,69 @@ export function airlineFor(index, carrier) {
   return cfg ? cfg.operator : null;
 }
 
+// ---------------------------------------------------------------- outbound resources (data/resources.json)
+
+export function fillTemplate(tpl, vars) {
+  let missing = false;
+  const out = tpl.replace(/\{(\w+)\}/g, (_, k) => {
+    const v = vars[k];
+    if (v == null || v === "") { missing = true; return ""; }
+    return encodeURIComponent(String(v));
+  });
+  return missing ? null : out;
+}
+
+const iata3 = (c) => (c && /^[A-Z]{3}$/.test(String(c).toUpperCase()) ? String(c).toUpperCase() : null);
+
+export function resourceLinks(resources, flight, { origin, destination, date }) {
+  if (!resources) return null;
+  const carrier = flight.carrier.toUpperCase();
+  const key = resources.airlines[carrier] ? carrier : (resources.airline_aliases || {})[carrier] || null;
+  const airline = key ? resources.airlines[key] : null;
+  const icao = (resources.icao_by_iata || {})[carrier] || (carrier.length === 3 ? carrier : null) || (airline && airline.icao);
+  const vars = { iata_lower: carrier.toLowerCase(), number: flight.number, icao,
+                 orig: iata3(origin), dest: iata3(destination), date,
+                 aerolopa: airline && airline.aerolopa, seatmaps: airline && airline.seatmaps };
+  const pick = (list) => list.map((r) => ({ ...r, href: fillTemplate(r.url, vars) })).filter((r) => r.href);
+  const airports = [origin, destination].map(iata3).filter(Boolean).map((code) => ({
+    code, href: fillTemplate(resources.airport[0].url, { code_lower: code.toLowerCase() }) }));
+  return { airline, key, trackers: pick(resources.trackers), turbulence: pick(resources.turbulence),
+           seatmaps: pick(resources.seatmaps), airports, india: resources.india };
+}
+
+const out = (href, text, id) => `<a href="${esc(href)}" target="_blank" rel="noopener" data-out="${esc(id)}">${esc(text)}</a>`;
+
+function dashboardHtml(links, { flight, code, date, route, seatPath, indian }) {
+  if (!links) return "";
+  const cards = [];
+  const a = links.airline;
+  if (a && a.checkin) {
+    cards.push(`<div class="dcard"><h3>Check in</h3><p>${esc(a.checkin.window)}</p>
+<p>${out(a.checkin.url, `${a.name} check-in`, "checkin")}${a.baggage ? ` · ${out(a.baggage, "Baggage allowance", "baggage")}` : ""}</p>
+<p class="small muted"><a href="${esc(a.checkin.source)}" rel="noopener">Source</a></p></div>`);
+  }
+  const seatLinks = [seatPath ? `<a href="${esc(seatPath)}">Our seat map for this flight</a>` : null,
+    ...links.seatmaps.map((r) => out(r.href, r.name, r.id))].filter(Boolean);
+  cards.push(`<div class="dcard"><h3>Pick your seat</h3><p>Exit rows, legroom and seats without windows.</p><p>${seatLinks.join(" · ")}</p>
+${seatPath ? `<p><a class="luckylink" href="${esc(seatPath)}#lucky">Find your lucky seat</a> (just for fun)</p>` : ""}</div>`);
+  cards.push(`<div class="dcard"><h3>Track it</h3><p>Live position, delays and the plane arriving for your flight.</p>
+<p>${links.trackers.map((r) => out(r.href, r.name, r.id)).join(" · ")}</p></div>`);
+  const turb = links.turbulence[0];
+  cards.push(`<div class="dcard"><h3>Will it be bumpy?</h3>
+<p>${turb ? `${out(turb.href, `Turbli forecast for ${route.replace(/^ /, "")}`, turb.id)}, free, for ${esc(date)}.` : "Turbli gives a free forecast once the route is known."}</p>
+<p><a href="/guides/normal-sounds-and-feelings-on-a-flight/">What's normal on a flight</a> · <a href="/incidents/">Is flying safe? The numbers</a></p></div>`);
+  if (links.airports.length) {
+    cards.push(`<div class="dcard"><h3>Airports</h3><p>Departures, delays and weather.</p>
+<p>${links.airports.map((x) => out(x.href, x.code, "airport")).join(" → ")}</p>
+${indian ? `<p>${out(links.india[0].url, links.india[0].name, links.india[0].id)}: paperless, face-based entry at participating Indian airports.</p>` : ""}</div>`);
+  }
+  if (indian) {
+    cards.push(`<div class="dcard"><h3>If it goes wrong</h3><p>Delays, cancellations, refunds or lost bags: complain to the airline first, then on ${out(links.india[1].url, "AirSewa", links.india[1].id)}, the government's portal.</p></div>`);
+  }
+  return `<section class="dash"><h2>Everything for ${esc(code)}</h2><div class="dgrid">${cards.join("")}</div>
+<p class="small muted">Links open other sites. We don't get paid for them.</p></section>`;
+}
+
 const TIER = { exact: "Exact match", likely: "Likely", unavailable: "Not covered yet" };
 
 function legHtml(code, leg) {
@@ -60,34 +123,46 @@ function historyHtml(history, index) {
 }
 
 // Returns { html, indexable, title }. A page is indexable only when it has real content about the flight.
-export function renderFlightPage(tpl, { flight, date, today, result, history, index, liveNote, slug, origin = "" }) {
+export function renderFlightPage(tpl, { flight, date, today, result, history, index, liveNote, slug, origin = "", resources = null }) {
   const code = displayCode(flight);
-  const airline = airlineFor(index, flight.carrier);
-  const airlineName = airline ? airline.name : flight.carrier;
   const legs = (result && result.legs) || [];
   const first = legs[0] || history[0] || null;
+  const airline = airlineFor(index, flight.carrier);
+  const reg = resources ? resourceLinks(resources, flight, {}) : null;
+  const airlineName = airline ? airline.name : (legs[0] && legs[0].operator && legs[0].operator.name) ||
+    (reg && reg.airline && reg.airline.name) || flight.carrier;
   const route = first && first.origin ? ` ${first.origin} → ${first.destination}` : "";
-  const title = `${code}${route} seat map: which plane flies it | MyLuckySeat`;
-  const description = `${airlineName} flight ${code}${route}: the aircraft scheduled, which cabin version it's likely to have, ` +
-    `its seat map with exit rows, and your lucky seat on it.`;
+  const title = `${code}${route}: which plane, seat map, check-in and tracking | MyLuckySeat`;
+  const description = `${airlineName} flight ${code}${route}: the aircraft scheduled, its likely seat map, web check-in, ` +
+    `live tracking, turbulence forecast and airport links in one place.`;
+  const top = legs[0] && legs[0].match && legs[0].match.candidates[0];
+  const histCfg = !top && history[0] && history[0].config_id ? index.configs.find((c) => c.id === history[0].config_id) : null;
+  const seatPath = top ? top.path : histCfg ? histCfg.path : null;
+  const links = resources ? resourceLinks(resources, flight, { origin: first && first.origin, destination: first && first.destination, date }) : null;
+  const indianSet = new Set(["6E", "AI", "IX", "QP", "SG"]);
+  const indian = Boolean(links && links.key && indianSet.has(links.key));
+  const shareText = `My flight ${code}${route} on ${date}: plane, seat map, check-in and tracking`;
+  const actions = `<div class="flightactions"><button type="button" class="btn btn-yellow" data-save-flight data-code="${esc(code)}" data-slug="${esc(slug)}" data-date="${esc(date)}" data-route="${esc(route.trim())}">Save this flight</button>
+<a class="btn btn-ghost" data-share-wa href="https://wa.me/?text=${esc(encodeURIComponent(`${shareText} ${origin}/flights/${slug}/?date=${date}`))}" target="_blank" rel="noopener">Share on WhatsApp</a></div>`;
 
   const live = legs.length ? legs.map((l) => legHtml(code, l)).join("")
     : `<p class="note">${esc(liveNote || "No flight found for this number on this date.")}</p>`;
   const seatMaps = index.configs.filter((c) => airline && c.operator.iata === airline.iata)
     .map((c) => `<li><a href="${esc(c.path)}">${esc(c.label)}</a></li>`).join("");
 
-  const band = `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/#lookup">Flights</a> › ${esc(code)}</nav>
-<h1>${esc(code)}${esc(route)} seat map</h1>
-<p class="lede">Which plane ${esc(airlineName)} flight ${esc(code)} uses, which cabin version that usually means, and the seat map to go with it.</p>`;
+  const band = `<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/#flightform">Flights</a> › ${esc(code)}</nav>
+<h1>${esc(code)}${esc(route)}</h1>
+<p class="lede">${esc(airlineName)} flight ${esc(code)}: which plane it is, its seat map, check-in, tracking and turbulence, in one place. Save it and come back on the day.</p>
+${actions}`;
   const body = `<section class="lookup"><h2>${date === today ? "Today" : esc(date)}: ${esc(code)}</h2>
 ${live}
 <form class="inline-form" method="get" action="/flights/${esc(slug)}/">
 <label>Check another date <input type="date" name="date" value="${esc(date)}" required></label>
 <button type="submit">Show</button></form>
 <p class="muted small">Flight data: AeroDataBox. Airlines swap aircraft on the day; the seat map at check-in is final.</p></section>
+${dashboardHtml(links, { flight, code, date, route, seatPath, indian })}
 ${historyHtml(history, index)}
-${seatMaps ? `<section><h2>${esc(airlineName)} seat maps</h2><ul>${seatMaps}</ul></section>` : ""}
-<section><h2>Find your lucky seat</h2><p>Open the seat map above and use the lucky seat finder: Vedic moon sign, Western sun sign or Chinese zodiac, just for fun.</p></section>`;
+${seatMaps ? `<section><h2>${esc(airlineName)} seat maps</h2><ul>${seatMaps}</ul></section>` : ""}`;
 
   const jsonld = [{
     "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
@@ -105,7 +180,7 @@ ${seatMaps ? `<section><h2>${esc(airlineName)} seat maps</h2><ul>${seatMaps}</ul
       ...(leg.departure_local ? { departureTime: leg.departure_local.replace(" ", "T") } : {}),
     });
   }
-  const indexable = Boolean(airline) && (legs.length > 0 || history.length > 0) && date === today;
+  const indexable = (legs.length > 0 || history.length > 0) && date === today;
   const ld = jsonld.map((b) => `<script type="application/ld+json">${JSON.stringify(b).replace(/</g, "\\u003c")}</script>`).join("\n");
   const html = tpl
     .replaceAll("__TITLE__", esc(title))

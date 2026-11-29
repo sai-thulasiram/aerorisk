@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 from aerorisk.layout import list_configs
-from aerorisk.site import Settings, build, robots_txt
+from aerorisk.site import load_guides, Settings, build, robots_txt
 
 URL = "https://seatfacts.test"
 
@@ -84,8 +84,8 @@ def test_internal_links_resolve(site):
         for href in c.links:
             if href.startswith(("http", "mailto:", "#")):
                 continue
-            path = href.split("#")[0]
-            if not path:
+            path = href.split("#")[0].split("?")[0]
+            if not path or path.startswith("/flights/"):   # Worker-rendered pages
                 continue
             target = out / path.lstrip("/")
             assert target.exists() or (target / "index.html").exists() or target.with_suffix(".html").exists(), (p, href)
@@ -95,7 +95,7 @@ def test_sitemap_and_robots(site):
     out, _ = site
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     locs = [e.text for e in ET.parse(out / "sitemap.xml").getroot().findall("s:url/s:loc", ns)]
-    assert len(locs) == len(list_configs()) + 4 and all(l.startswith(URL) for l in locs)
+    assert len(locs) == len(list_configs()) + 5 + len(load_guides()) and all(l.startswith(URL) for l in locs)
     for l in locs:
         rel = l[len(URL):].lstrip("/")
         assert (out / rel / "index.html").exists() or (out / "index.html").exists()
@@ -167,7 +167,7 @@ def test_match_index_and_lucky_assets(site):
         assert fid in page, fid
     assert "not mapped yet" in page and "28–29 in" in page
     home = (out / "index.html").read_text()
-    assert 'id="lookupform"' in home
+    assert 'id="flightform"' in home and 'action="/go"' in home
 
 
 def test_research_page_and_pattern_view(site):
@@ -278,7 +278,22 @@ def test_incidents_page(site):
     assert page.count("<h1") == 1 and "per 10,000 flights" in page
     assert "IndiGo" in page and "Lok Sabha unstarred question 1411" in page
     assert ' style="' not in page                      # CSP: no inline styles
-    assert '<a href="/incidents/">Incident stats</a>' in page
+    assert '<a href="/incidents/">Is flying safe?</a>' in page
     data = json.loads((out / "api/v1/incidents.json").read_text())
     assert data["india"]["fault_rates"]["totals"]["2023"]["faults"] == 384
     assert "incidents.md" in (out / "llms.txt").read_text()
+
+
+def test_guides_and_resources(site):
+    out, _ = site
+    guides = load_guides()
+    assert len(guides) >= 4
+    for g in guides:
+        page = (out / g["path"].lstrip("/") / "index.html").read_text()
+        assert page.count("<h1") == 1 and '"@type": "Article"' in page and ' style="' not in page
+        assert 'action="/go"' in page                      # every guide ends with the flight form
+        assert (out / (g["path"].strip("/") + ".md")).exists()
+    res = json.loads((out / "api/v1/resources.json").read_text())
+    for code, a in res["airlines"].items():
+        assert a["checkin"]["url"].startswith("https://") and a["checkin"]["source"].startswith("https://"), code
+    assert "/guides/" in (out / "llms.txt").read_text()

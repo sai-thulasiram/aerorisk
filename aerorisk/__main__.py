@@ -43,8 +43,12 @@ def main(argv: list[str] | None = None) -> int:
     st = sub.add_parser("site"); st.add_argument("--out", default="site")
     ix = sub.add_parser("indexnow"); ix.add_argument("--site-dir", default="site")
     inc = sub.add_parser("incidents"); inc.add_argument("--only", default="")
+    lc = sub.add_parser("linkcheck"); lc.add_argument("--force", action="store_true")
     a = ap.parse_args(argv)
 
+    if a.cmd == "linkcheck":
+        from .linkcheck import main as linkcheck_main
+        return linkcheck_main(force=a.force)
     if a.cmd == "incidents":
         from .incidents import collect_all
         status = collect_all(only=[x for x in a.only.split(",") if x] or None)

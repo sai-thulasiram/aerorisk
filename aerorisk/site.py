@@ -182,7 +182,7 @@ AI_REFERRERS = ["chatgpt.com", "chat.openai.com", "perplexity.ai", "claude.ai", 
 class Settings:
     url: str = "https://example.com"
     name: str = "MyLuckySeat"
-    tagline: str = "Find your lucky seat, and know the plane you're on"
+    tagline: str = "Your flight. Everything you need to know."
     contact_email: str | None = None
     umami_website_id: str | None = None
     umami_src: str = "https://cloud.umami.is/script.js"
@@ -511,7 +511,7 @@ def shell(s: Settings, head_html: str, body: str, band: str = "", band_cls: str 
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
 <a class="brand" href="/"><img src="/assets/favicon.svg" alt="" width="22" height="22">{_e(s.name)}</a>
-<nav><a href="/#lookup">Which plane is my flight?</a><a href="/#seat-maps">Seat maps</a><a href="/incidents/">Incident stats</a><a href="/research/">Safest seats?</a></nav>
+<nav><a href="/#flightform">My flight</a><a href="/#seat-maps">Seat maps</a><a href="/guides/">Guides</a><a href="/incidents/">Is flying safe?</a></nav>
 </div></header>
 {band_html}
 <main id="main" class="wrap">
@@ -519,7 +519,7 @@ def shell(s: Settings, head_html: str, body: str, band: str = "", band_cls: str 
 </main>
 <footer class="foot"><div class="wrap">
 <p>{_e(s.name)} publishes sourced layout facts. Section colours summarise two small crash studies and are not a rating of any seat. Data: {_e(s.data_license)}{contact}.</p>
-<p><a href="/incidents/">Incident stats</a> · <a href="/research/">Where you sit and crash outcomes</a> · <a href="/privacy/">Privacy</a> · <button type="button" class="linkbtn" data-feedback-open>Send feedback</button></p>
+<p><a href="/guides/">Guides</a> · <a href="/incidents/">Is flying safe?</a> · <a href="/research/">Where you sit and crash outcomes</a> · <a href="/privacy/">Privacy</a> · <button type="button" class="linkbtn" data-feedback-open>Send feedback</button></p>
 </div></footer>
 <button type="button" class="fab" data-feedback-open aria-haspopup="dialog">Feedback</button>
 <dialog id="feedback" aria-labelledby="fb-h">
@@ -671,16 +671,16 @@ def seatmap_page(s: Settings, p: Page, updated: str) -> str:
 <div class="grid">
   <section class="mapcard" aria-label="Interactive seat map">
     <div class="viewbar" role="group" aria-label="Map view">
-      <button type="button" class="viewbtn on" data-view="pattern" aria-pressed="true">Crash-study pattern</button>
-      <button type="button" class="viewbtn" data-view="facts" aria-pressed="false">Seat facts</button>
+      <button type="button" class="viewbtn on" data-view="facts" aria-pressed="true">Seat facts</button>
+      <button type="button" class="viewbtn" data-view="pattern" aria-pressed="false">Crash-study pattern</button>
       <button type="button" class="viewbtn" data-view="near" aria-pressed="false">Near an exit</button>
     </div>
-    <div class="legend" data-for="facts" hidden><span class="sw sw-exit"></span>Exit row <span class="sw sw-door"></span>Exit</div>
-    <div class="legend" data-for="pattern"><span class="sw sw-lower"></span>Lower in both studies <span class="sw sw-higher"></span>Higher
+    <div class="legend" data-for="facts"><span class="sw sw-exit"></span>Exit row <span class="sw sw-door"></span>Exit</div>
+    <div class="legend" data-for="pattern" hidden><span class="sw sw-lower"></span>Lower in both studies <span class="sw sw-higher"></span>Higher
       <p class="small muted">{_e(BASIS)}. Front and middle don't differ consistently, so they share a colour. <a href="/research/">What the studies found</a></p></div>
     <div class="legend" data-for="near" hidden><span class="sw sw-near"></span>Within 5 rows of an exit
       <p class="small muted">The most consistent finding in evacuation research (University of Greenwich). <a href="/research/#exits">Source</a></p></div>
-    <div class="mapwrap view-pattern" id="mapwrap">{svg}</div>
+    <div class="mapwrap view-facts" id="mapwrap">{svg}</div>
   </section>
   <aside class="panel" id="panel" aria-live="polite">
     <h2>Seat details</h2>
@@ -770,36 +770,24 @@ def index_page(s: Settings, pages: list[Page]) -> str:
             f'<a href="{p.path}"><span class="op">{_e(p.cfg["operator"]["name"])}</span>'
             f'<span class="ac">{_e(p.cfg["aircraft"]["name"])}</span>'
             f'<span class="muted small">{f["total_seats"]} seats · {_e(exits_sentence(f))}</span></a></li>')
-    desc = (f"{s.tagline}. Row-by-row seat maps with exit rows, missing and windowless seats, "
-            f"each fact sourced and marked with how well it is verified.")
+    desc = ("Enter your flight number once: which plane it is, its seat map, web check-in, live tracking, "
+            "turbulence forecast and airport links. Free, no sign-up, India first.")
     body = f"""
-<section class="lucky lift" id="luckyhome" aria-labelledby="luckyhome-h">
-<h2 id="luckyhome-h">Find your lucky seat <span class="badge badge-fun">Just for fun</span></h2>
+<section class="lucky" id="luckyhome" aria-labelledby="luckyhome-h">
+<h2 id="luckyhome-h">Your lucky seat <span class="badge badge-fun">Just for fun</span></h2>
 <p class="muted">Pick your aircraft and birth date. Your Vedic moon sign, Western sun sign or Chinese zodiac, plus numerology, picks a lucky section and seat. Your birth details stay in your browser.</p>
 <form id="luckyhomeform" class="inline-form">
 <label>Aircraft <select id="lh-ac" required>__LUCKY_OPTIONS__</select></label>
 __LUCKY_FIELDS__
 </form>
 </section>
-<section class="lookup" id="lookup" aria-labelledby="lookup-h">
-<h2 id="lookup-h">Which plane is my flight?</h2>
-<p class="muted">Airlines fly several cabin versions of the same aircraft and swap planes on a route, so your ticket doesn't tell you which seat map applies. Enter the flight number and date: we look up the aircraft scheduled for it and show which seat map you're likely to get.</p>
-<form id="lookupform" class="inline-form">
-<label>Flight number <input id="lf" required placeholder="6E 2134" autocomplete="off" maxlength="9" autocapitalize="characters"></label>
-<label>Date <input id="ld" type="date" required></label>
-<button type="submit">Look up</button>
-</form>
-<p class="muted small" id="lookupnote">Covers the airlines listed below. Flight data from AeroDataBox.</p>
-<div id="lookupout" aria-live="polite">
-<div class="result example" aria-label="Example result">
-<p class="small muted"><strong>Example result</strong></p>
-<p class="result-head"><strong>6E 1234</strong> KWI → HYD · 2026-11-09 23:45</p>
-<p>IndiGo · Airbus A321neo · registration VT-NOF</p>
-<p><span class="badge">Likely</span> IndiGo flies more than one cabin version of this aircraft; ranked by share of the fleet.</p>
-<ul><li><a href="/seat-maps/indigo-airbus-a321neo-232-seats/">IndiGo Airbus A321neo (232 seats)</a> · <a class="luckylink" href="/seat-maps/indigo-airbus-a321neo-232-seats/#lucky">lucky seat</a> — about 64%</li>
-<li>Other versions we haven't mapped yet — about 36%</li></ul>
-<p class="small muted">You get: the route and time, the aircraft type and its registration (when the airline has assigned it), how likely each cabin version is, and one tap to that seat map or your lucky seat on it.</p>
-</div></div>
+<section class="calm" aria-labelledby="calm-h">
+<h2 id="calm-h">Nervous about flying?</h2>
+<div class="three">
+<div><h3>What's normal on a flight</h3><p>The barking noise, the drop after takeoff, the thud of the wheels: what each one is. <a href="/guides/normal-sounds-and-feelings-on-a-flight/">Read the guide</a></p></div>
+<div><h3>Is flying safe? The numbers</h3><p>Emergencies, landing-gear problems and engine shutdowns from official data, refreshed daily. <a href="/incidents/">See the numbers</a></p></div>
+<div><h3>Will it be bumpy?</h3><p>Open your flight above for a free turbulence forecast on your route and date.</p></div>
+</div>
 </section>
 {sponsor_html("home", load_sponsors())}
 <section id="seat-maps">
@@ -813,7 +801,7 @@ __LUCKY_FIELDS__
 <section class="three">
 <div><h3>Sourced, fact by fact</h3><p>Each layout records which sources back each fact and where they disagree.</p></div>
 <div><h3>Honest about gaps</h3><p>Unknown pitch is shown as unknown. Drafts are labelled as drafts until checked against the airline's own seat map.</p></div>
-<div><h3>Crash studies, with their limits</h3><p>Colour the cabin by what published crash studies found, and see how small those studies are. <a href="/research/">Read more</a></p></div>
+<div><h3>Guides</h3><p>How to find which plane your flight uses, a first-flight checklist for India, and the best free flight tools. <a href="/guides/">All guides</a></p></div>
 </section>
 
 """
@@ -834,10 +822,16 @@ __LUCKY_FIELDS__
         opts.append(f'<option value="{_e(p.path)}">{_e(op)} · {_e(p.cfg["aircraft"]["name"])} · {p.cfg["total_seats"]} seats</option>')
     opts.append("</optgroup>")
     body = body.replace("__LUCKY_OPTIONS__", "".join(opts)).replace("__LUCKY_FIELDS__", lucky_fields("lh-"))
-    band = """<h1>Find your <span>lucky seat</span>, and know the plane you're on</h1>
-<p class="lede">Your moon sign, sun sign or zodiac animal picks a lucky seat, just for fun. Then see the real thing: exit rows, cabin sections, what crash studies found, and the aircraft behind your flight, every fact sourced.</p>
-<p class="bandcta"><a class="btn btn-yellow" href="#luckyhome">Find my lucky seat</a> <a class="btn btn-ghost" href="#lookup">Which plane is my flight?</a> <a class="btn btn-ghost" href="/incidents/">Incident stats</a></p>"""
-    return shell(s, head(s, title=f"{s.name}: {s.tagline}", description=desc, path="/",
+    band = """<h1>Your flight. <span>Everything you need to know.</span></h1>
+<p class="lede">Enter your flight number once: which plane it is, its seat map, web check-in, live tracking, a turbulence forecast and airport links. Free, no sign-up, any airline.</p>
+<form id="flightform" class="heroform" action="/go" method="get" aria-label="Find your flight">
+<label>Flight number <input id="hf" name="flight" required placeholder="6E 2134" autocomplete="off" maxlength="9" autocapitalize="characters"></label>
+<label>Date <input id="hd" name="date" type="date"></label>
+<button type="submit" class="btn btn-yellow">Show my flight</button>
+</form>
+<p class="bandnote small">Example: <a href="/flights/6e-1234/">IndiGo 6E 1234</a>. Then save it and come back on the day.</p>
+<div id="savedflights" class="savedflights" hidden></div>"""
+    return shell(s, head(s, title=f"Know your flight: seat maps, check-in, tracking and turbulence | {s.name}", description=desc, path="/",
                          jsonld=[site_ld, org_ld, catalog]), body, band=band, band_cls="band-home")
 
 
@@ -857,6 +851,10 @@ We measure how the site is used so we can improve it. We do not use cookies or a
 
 ## Lucky seat
 - Your birth date, birth time and flight time never leave your browser. Only the astrology system, resulting sign and seat type are counted.
+
+## Saved flights and links to other sites
+- Flights you save are kept only in your browser (local storage), never on our server.
+- When you open a link to another site (for example Flightradar24, Turbli or an airline), we count which link was used, not who you are. That site's own privacy policy then applies.
 
 ## Tools
 - Cloudflare Web Analytics (cookieless, aggregated).
@@ -892,6 +890,57 @@ def flight_template(s: "Settings") -> str:
     return shell(s, h, "<!--BODY-->", band="<!--BAND-->")
 
 
+GUIDES_DIR = Path(__file__).resolve().parent.parent / "content" / "guides"
+RESOURCES_FILE = Path(__file__).resolve().parent.parent / "data" / "resources.json"
+
+
+def load_guides(directory: Path = GUIDES_DIR) -> list[dict[str, str]]:
+    """content/guides/*.md with a small front matter block (title, description, updated)."""
+    out = []
+    for f in sorted(directory.glob("*.md")) if directory.exists() else []:
+        text = f.read_text(encoding="utf-8")
+        meta: dict[str, str] = {}
+        if text.startswith("---\n"):
+            head_, _, text = text[4:].partition("\n---\n")
+            for line in head_.splitlines():
+                k, _, v = line.partition(":")
+                meta[k.strip()] = v.strip().strip('"')
+        for k in ("title", "description", "updated"):
+            if not meta.get(k):
+                raise ValueError(f"{f.name}: front matter needs {k}")
+        out.append({**meta, "slug": f.stem, "body": text.strip(), "path": f"/guides/{f.stem}/"})
+    return out
+
+
+def guide_page(s: "Settings", g: dict[str, str]) -> str:
+    lines = g["body"].split("\n")
+    h1 = lines[0][2:] if lines[0].startswith("# ") else g["title"]
+    rest = "\n".join(lines[1:]) if lines[0].startswith("# ") else g["body"]
+    ld = [{"@context": "https://schema.org", "@type": "Article", "headline": g["title"], "description": g["description"],
+           "dateModified": g["updated"], "url": s.url + g["path"], "author": {"@type": "Organization", "name": s.name},
+           "publisher": {"@type": "Organization", "name": s.name}},
+          {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+              {"@type": "ListItem", "position": 1, "name": "Home", "item": s.url + "/"},
+              {"@type": "ListItem", "position": 2, "name": "Guides", "item": s.url + "/guides/"},
+              {"@type": "ListItem", "position": 3, "name": h1, "item": s.url + g["path"]}]}]
+    band = (f'<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/guides/">Guides</a></nav>'
+            f'<h1>{_e(h1)}</h1><p class="chips"><span class="chip">Updated {_e(g["updated"])}</span></p>')
+    cta = ('<aside class="guide-cta"><p><strong>Check your own flight</strong>: the plane, its seat map, check-in, tracking and turbulence in one place.</p>'
+           '<form class="heroform" action="/go" method="get"><label>Flight number <input name="flight" required placeholder="6E 2134" maxlength="9" autocapitalize="characters"></label>'
+           '<label>Date <input name="date" type="date"></label><button type="submit" class="btn btn-yellow">Show my flight</button></form></aside>')
+    return shell(s, head(s, title=f"{g['title']} | {s.name}", description=g["description"], path=g["path"],
+                         md_path=g["path"].rstrip("/") + ".md", jsonld=ld),
+                 f'<article class="prose">{md_to_html(rest)}</article>{cta}', band=band)
+
+
+def guides_index(s: "Settings", guides: list[dict[str, str]]) -> str:
+    items = "".join(f'<li class="card"><a href="{g["path"]}"><span class="ac">{_e(g["title"])}</span>'
+                    f'<span class="muted small">{_e(g["description"])}</span></a></li>' for g in guides)
+    band = '<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › Guides</nav><h1>Flight guides</h1><p class="lede">Plain answers to the questions people ask before a flight.</p>'
+    return shell(s, head(s, title=f"Flight guides | {s.name}", description="Which plane your flight uses, what's normal on a flight, a first-flight checklist for India and the best free flight tools.", path="/guides/"),
+                 f'<ul class="cards guides">{items}</ul>', band=band)
+
+
 def research_md(s: "Settings") -> str:
     lines = ["# Where you sit and crash outcomes", "",
              "No seat is reliably safest. Two small US studies found that passengers in the rear of the cabin died less "
@@ -924,13 +973,22 @@ def research_md(s: "Settings") -> str:
 
 def md_to_html(md: str) -> str:
     """Tiny Markdown subset: headings (with optional {#id}), paragraphs, bullet lists, **bold**, `code`."""
-    out, in_list, in_table = [], False, False
+    out: list[str] = []
+    in_list: str | bool = False
+    in_table = False
 
     def inline(t: str) -> str:
         t = _e(t)
         t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
         t = re.sub(r"`(.+?)`", r"<code>\1</code>", t)
-        return re.sub(r"(https://[^\s<]+)", r'<a href="\1" rel="nofollow noopener" data-track="source_click">\1</a>', t)
+
+        def link(m: re.Match) -> str:
+            text, href = m.group(1), m.group(2)
+            if href.startswith("/"):
+                return f'<a href="{href}">{text}</a>'
+            return f'<a href="{href}" rel="noopener" data-track="source_click">{text}</a>'
+        t = re.sub(r"\[([^\]]+)\]\(((?:https://|/)[^\s)]+)\)", link, t)
+        return re.sub(r'(?<!href=")(https://[^\s<]+)', r'<a href="\1" rel="nofollow noopener" data-track="source_click">\1</a>', t)
 
     for block in md.strip().split("\n"):
         line = block.rstrip()
@@ -947,13 +1005,17 @@ def md_to_html(md: str) -> str:
             continue
         if in_table:
             out.append("</tbody></table></div>"); in_table = False
-        if line.startswith("- "):
+        om = re.match(r"^\d+\. (.+)$", line)
+        if line.startswith("- ") or om:
+            tag = "ol" if om else "ul"
+            if in_list and in_list != tag:
+                out.append(f"</{in_list}>"); in_list = False
             if not in_list:
-                out.append("<ul>"); in_list = True
-            out.append(f"<li>{inline(line[2:])}</li>")
+                out.append(f"<{tag}>"); in_list = tag
+            out.append(f"<li>{inline(om.group(1) if om else line[2:])}</li>")
             continue
         if in_list:
-            out.append("</ul>"); in_list = False
+            out.append(f"</{in_list}>"); in_list = False
         m = re.match(r"^(#{1,3}) (.+?)(?: \{#([\w-]+)\})?$", line)
         if m:
             lvl, text, anchor = len(m.group(1)), m.group(2), m.group(3)
@@ -961,7 +1023,7 @@ def md_to_html(md: str) -> str:
         elif line:
             out.append(f"<p>{inline(line)}</p>")
     if in_list:
-        out.append("</ul>")
+        out.append(f"</{in_list}>")
     if in_table:
         out.append("</tbody></table></div>")
     return "\n".join(out)
@@ -1041,9 +1103,10 @@ def seatmap_md(s: Settings, p: Page, updated: str) -> str:
 
 def llms_txt(s: Settings, pages: list[Page]) -> str:
     lines = [f"# {s.name}", "",
-             f"> {s.name}: a just-for-fun lucky seat finder (Vedic moon sign and nakshatra, Western sun sign or Chinese zodiac, with numerology and Rahu Kalam) on top of sourced, row-by-row airline seat maps (exit rows, seats that don't exist, windowless seats, "
-             "approximate pitch), each fact with its sources and a verification status. "
-             "Cabin sections are coloured by what two small crash studies found; no seat-level risk scores.", "",
+             f"> {s.name}: enter a flight number and date and get one page for that flight: the aircraft scheduled, its likely cabin version and seat map, "
+             "the airline's web check-in and baggage pages, Flightradar24/FlightAware tracking, a Turbli turbulence forecast for the route and airport pages. "
+             "Also: sourced, row-by-row seat maps (exit rows, seats that don't exist, windowless seats, approximate pitch), plain-language flight guides, "
+             "airline incident statistics from official data, and a just-for-fun lucky seat finder.", "",
              "Notes for agents:",
              "- Status matters: \"draft\" layouts are from public sources and not yet checked against the airline's live seat map. Say so when citing.",
              "- One airline + aircraft type can have several cabin versions; the aircraft registration decides which. Each page lists the versions and fleet shares.",
@@ -1055,9 +1118,11 @@ def llms_txt(s: Settings, pages: list[Page]) -> str:
     lines += ["", "## Data", "",
               f"- [Catalog (JSON)]({s.url}/api/v1/index.json): every configuration with summary facts",
               f"- [OpenAPI]({s.url}/openapi.json): JSON endpoints, including the live flight lookup",
-              f"- Flight pages: {s.url}/flights/6e-1234/ (any covered flight number) shows today's aircraft, likely seat map and aircraft seen on earlier days; list in {s.url}/sitemap-flights.xml",
-              f"- Live flight lookup: GET {s.url}/api/lookup?flight=6E1234&date=YYYY-MM-DD returns the scheduled aircraft, registration if assigned, and the likely seat maps with probabilities (rate-limited; covered airlines only)",
+              f"- Flight pages: {s.url}/flights/6e-1234/?date=YYYY-MM-DD (any airline) shows the aircraft, likely seat map, check-in, tracking, turbulence and airport links, plus aircraft seen on earlier days; list in {s.url}/sitemap-flights.xml",
+              f"- Live flight lookup: GET {s.url}/api/lookup?flight=6E1234&date=YYYY-MM-DD returns the scheduled aircraft, registration if assigned, and the likely seat maps with probabilities (rate-limited)",
+              f"- [Outbound link registry]({s.url}/api/v1/resources.json): verified URL templates for trackers, turbulence, seat-map sites and airline check-in/baggage pages",
               f"- [Full text]({s.url}/llms-full.txt): all seat maps in one Markdown file", "",
+              "## Guides", ""] + [f"- [{g['title']}]({s.url}{g['path'].rstrip('/')}.md): {g['description']}" for g in load_guides()] + ["",
               "## Docs", "",
               f"- [Airline incident stats]({s.url}/incidents.md): declared emergencies, landing gear, engine shutdowns (Transport Canada CADORS, UK AAIB, refreshed daily), Indian technical faults per 10,000 flights, IATA global rates; JSON at {s.url}/api/v1/incidents.json",
               f"- [Where you sit and crash outcomes]({s.url}/research.md): the studies, their samples and limits, and how the section colours are derived",
@@ -1270,49 +1335,62 @@ APP_JS = r"""(() => {
     location.href = path + '#' + q.toString();
   });
 
-  // 4. Flight lookup (home page)
-  const lform = document.getElementById('lookupform');
-  if (lform) {
-    const lf = document.getElementById('lf'), ld = document.getElementById('ld');
-    const out = document.getElementById('lookupout'), note = document.getElementById('lookupnote');
-    const pad = n => String(n).padStart(2, '0');
-    const t = new Date(); ld.value = t.getFullYear() + '-' + pad(t.getMonth() + 1) + '-' + pad(t.getDate());
-    const disable = (msg) => { lform.querySelectorAll('input,button').forEach(el => el.disabled = true); note.textContent = msg; };
-    fetch('/api/lookup?status=1').then(r => r.ok ? r.json() : { enabled: false })
-      .then(j => { if (!j.enabled) disable('Flight lookup is coming soon. Browse the seat maps below meanwhile.'); })
-      .catch(() => disable('Flight lookup is coming soon. Browse the seat maps below meanwhile.'));
-    const esc2 = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
-    const TIER = { exact: 'Exact match', likely: 'Likely', unavailable: 'Not covered yet' };
-    lform.addEventListener('submit', async (ev) => {
+  // 4. Flight dashboard: home form, saved flights, save/share on flight pages, outbound clicks
+  const pad = n => String(n).padStart(2, '0');
+  const todayIso = () => { const t = new Date(); return t.getFullYear() + '-' + pad(t.getMonth() + 1) + '-' + pad(t.getDate()); };
+  const esc2 = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const slugOf = (txt) => { const m = String(txt || '').toUpperCase().replace(/\s+/g, '').match(/^([A-Z0-9]{2}|[A-Z]{3})0*(\d{1,4}[A-Z]?)$/);
+    return m ? (m[1] + '-' + m[2]).toLowerCase() : null; };
+  const SAVE_KEY = 'mls.flights';
+  const loadSaved = () => { try { return JSON.parse(localStorage.getItem(SAVE_KEY) || '[]'); } catch (_) { return []; } };
+  const storeSaved = (list) => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(list.slice(0, 12))); return true; } catch (_) { return false; } };
+
+  const hform = document.getElementById('flightform');
+  if (hform) {
+    const hd = document.getElementById('hd');
+    if (hd && !hd.value) hd.value = todayIso();
+    hform.addEventListener('submit', (ev) => {
+      const slug = slugOf(document.getElementById('hf').value);
+      if (!slug) return;   // let the server-side /go handle odd input
       ev.preventDefault();
-      const flight = lf.value.trim(), date = ld.value;
-      const carrier = (flight.toUpperCase().match(/^([A-Z0-9]{2,3}?)\s*\d/) || [])[1] || '';
-      out.innerHTML = '<p class="muted">Looking up…</p>';
-      track('lookup_submit', { carrier });
-      let j;
-      try {
-        const r = await fetch('/api/lookup?flight=' + encodeURIComponent(flight) + '&date=' + encodeURIComponent(date));
-        j = await r.json();
-        if (!r.ok) { out.innerHTML = '<p class="note">' + esc2(j.message || 'Something went wrong.') + '</p>'; track('lookup_result', { carrier, tier: j.error || 'error' }); return; }
-      } catch (_) { out.innerHTML = '<p class="note">Network error. Try again.</p>'; return; }
-      if (j.unsupported_airline) { out.innerHTML = '<p class="note">' + esc2(j.message) + '</p>'; track('lookup_result', { carrier, tier: 'unsupported_airline' }); return; }
-      if (!j.legs.length) { out.innerHTML = '<p class="note">No flight found for that number and date.</p>'; track('lookup_result', { carrier, tier: 'not_found' }); return; }
-      out.innerHTML = j.legs.map(l => {
-        const m = l.match;
-        const cands = m.candidates.map(c => '<li><a href="' + esc2(c.path) + '">' + esc2(c.label) + '</a>' +
-          ' · <a class="luckylink" href="' + esc2(c.path) + '#lucky">lucky seat</a>' +
-          (m.tier === 'exact' ? '' : (c.probability >= 0.995 && !m.uncovered_share ? ' — the only version we know of' : ' — about ' + Math.round(c.probability * 100) + '%')) + '</li>').join('') +
-          (m.uncovered_share ? '<li>Other versions we haven\'t mapped yet — about ' + Math.round(m.uncovered_share * 100) + '%</li>' : '');
-        return '<div class="result"><p class="result-head"><strong>' + esc2(j.query.flight.replace(/^([A-Z0-9]{2})(\d)/, '$1 $2')) + '</strong> ' +
-          esc2(l.origin || '?') + ' → ' + esc2(l.destination || '?') + (l.departure_local ? ' · ' + esc2(l.departure_local) : '') + '</p>' +
-          '<p>' + esc2((l.operator && l.operator.name) || '') + ' · ' + esc2(l.aircraft_model || 'aircraft not published yet') +
-          (l.registration ? ' · ' + esc2(l.registration) : '') + '</p>' +
-          '<p><span class="badge tier-' + esc2(m.tier) + '">' + esc2(TIER[m.tier] || m.tier) + '</span> ' + esc2(m.reason) + '</p>' +
-          (cands ? '<ul>' + cands + '</ul>' : '') + '</div>';
-      }).join('') + (j.page ? '<p><a href="' + esc2(j.page) + '">Page for this flight, with the aircraft seen on earlier days →</a></p>' : '') + '<p class="muted small">Flight data: AeroDataBox. Cabin versions can change on the day; the airline\'s seat map at check-in is final.</p>';
-      track('lookup_result', { carrier, tier: j.legs[0].match.tier });
+      track('lookup_submit', { carrier: slug.split('-')[0].toUpperCase(), from: 'home' });
+      location.href = '/flights/' + slug + '/' + (hd && hd.value ? '?date=' + hd.value : '');
     });
   }
+  const savedBox = document.getElementById('savedflights');
+  if (savedBox) {
+    const today = todayIso();
+    const list = loadSaved().filter(f => !f.date || f.date >= today).sort((x, y) => (x.date || '').localeCompare(y.date || ''));
+    if (list.length) {
+      savedBox.innerHTML = '<p class="saved-h">Your saved flights</p><ul>' + list.map(f =>
+        '<li><a href="/flights/' + esc2(f.slug) + '/' + (f.date ? '?date=' + esc2(f.date) : '') + '">' + esc2(f.code) +
+        (f.route ? ' · ' + esc2(f.route) : '') + (f.date ? ' · ' + esc2(f.date) : '') + '</a></li>').join('') + '</ul>';
+      savedBox.hidden = false;
+    }
+  }
+  document.querySelectorAll('[data-save-flight]').forEach(btn => {
+    const d = btn.dataset;
+    const has = () => loadSaved().some(f => f.slug === d.slug && f.date === d.date);
+    const label = () => { btn.textContent = has() ? 'Saved ✓' : 'Save this flight'; };
+    label();
+    btn.addEventListener('click', () => {
+      let list = loadSaved();
+      if (has()) list = list.filter(f => !(f.slug === d.slug && f.date === d.date));
+      else list.unshift({ slug: d.slug, code: d.code, date: d.date, route: d.route });
+      if (!storeSaved(list)) { btn.textContent = 'Bookmark this page instead'; return; }
+      label(); track('flight_save', { slug: d.slug });
+    });
+  });
+  document.querySelectorAll('[data-share-wa]').forEach(a => {
+    if (navigator.share) {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-ghost'; b.textContent = 'Share';
+      b.addEventListener('click', () => { navigator.share({ title: document.title, url: location.href }).catch(() => {}); track('flight_share', { via: 'native' }); });
+      a.after(b);
+    }
+    a.addEventListener('click', () => track('flight_share', { via: 'whatsapp' }));
+  });
+  document.querySelectorAll('a[data-out]').forEach(a => a.addEventListener('click', () =>
+    track('outbound_click', { id: a.dataset.out, page: location.pathname.split('/')[1] || 'home' })));
 
   // 5. Seat inspector
   const dataEl = document.getElementById('seatdata');
@@ -1570,7 +1648,7 @@ details>summary{cursor:pointer;font-weight:600}details.rows{padding:0;overflow-x
 .view-pattern .seat.sel,.view-near .seat.sel{fill:var(--sel)}
 .band{color:#fff;background:linear-gradient(180deg,rgba(6,21,47,.62),rgba(6,21,47,.30) 55%,rgba(6,21,47,.62)),url(/assets/band.jpg) center 40%/cover}
 .band-home{background:linear-gradient(90deg,rgba(6,21,47,.78),rgba(6,21,47,.25) 75%),url(/assets/hero.jpg) center 45%/cover}
-.band .wrap{padding:32px 16px 40px}.band-home .wrap{padding:64px 16px 128px}
+.band .wrap{padding:32px 16px 40px}.band-home .wrap{padding:56px 16px 56px}
 .band h1{color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.35);margin-top:6px}.band h1 span{color:var(--yellow);background:none}
 .band-home h1{font-size:clamp(34px,6vw,60px);max-width:14ch}
 .band .lede{color:rgba(255,255,255,.93);text-shadow:0 1px 10px rgba(0,0,0,.3)}.band .muted{color:rgba(255,255,255,.82)}
@@ -1594,6 +1672,7 @@ details>summary{cursor:pointer;font-weight:600}details.rows{padding:0;overflow-x
 .tablewrap{overflow-x:auto}main a{overflow-wrap:anywhere}.cite{font-size:12px;margin-left:4px;color:var(--muted)}.aircraft{border-top:4px solid var(--navy);background:var(--card);border-radius:14px;padding:16px;margin-top:24px}.aircraft h2{margin-top:0}.suppliers td:first-child{font-weight:600}.sections td{white-space:normal}
 .lucky .inline-form button{background:var(--yellow);color:var(--yellow-ink)}
 .sponsor,.adslot{margin-top:24px;background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:14px 16px}.sponsor-tag{margin:0 0 8px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}.sponsor-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.sponsor-item{display:flex;flex-direction:column;gap:4px;padding:12px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink)}.sponsor-item:hover{border-color:var(--accent)}.sponsor-cta{color:var(--accent);font-weight:600;font-size:14px}ins.adsbygoogle{display:block;min-height:90px}
+.heroform{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:22px 0 8px;max-width:640px}.heroform label{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:600;color:rgba(255,255,255,.88);min-width:0;flex:1 1 150px}.heroform input{box-sizing:border-box;font:inherit;font-size:18px;color:#0b1b33;background:#fff;border:0;border-radius:12px;padding:13px 14px;min-width:0;width:100%}.heroform button{font:inherit;font-weight:700;font-size:18px;border:0;cursor:pointer;padding:13px 22px;flex:0 0 auto}.bandnote{color:rgba(255,255,255,.85)}.bandnote a{color:#fff}.savedflights{margin-top:14px;background:rgba(255,255,255,.12);border-radius:12px;padding:10px 14px;max-width:640px}.savedflights ul{margin:4px 0 0;padding-left:18px}.savedflights a{color:#fff;font-weight:600}.saved-h{margin:0;font-weight:700;color:#fff}.flightactions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}.flightactions button{font:inherit;font-weight:700;cursor:pointer;border:0}@media (max-width:520px){.heroform label{flex-basis:100%}.heroform button{width:100%}}.flightactions .btn-ghost{background:transparent}.dash h2{margin-bottom:10px}.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.dcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.dcard h3{margin:0 0 6px;font-size:17px}.dcard p{margin:6px 0}.guide-cta{margin:28px 0;background:var(--navy);color:#fff;border-radius:16px;padding:18px 20px}.guide-cta p{margin:0 0 4px}.prose ol{padding-left:22px}.prose li{margin:4px 0}.cards.guides .ac{font-size:17px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:14px 0}.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}.tile.ok{background:var(--okbg);border-color:transparent}.tile.ok .tile-n{color:var(--ok)}.tile-n{font-size:28px;font-weight:800;line-height:1.1;color:var(--navy)}.tile-l{font-size:14px;color:var(--muted)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tile-n{color:var(--ink)}}:root[data-theme="dark"] .tile-n{color:var(--ink)}svg.hbars,svg.trend{width:100%;height:auto;max-width:720px;display:block;margin:8px 0}.ch-label,.ch-val,.ch-axis{font:13px system-ui,sans-serif;fill:var(--ink)}.ch-axis{fill:var(--muted);font-size:11px}.ch-bar{fill:var(--accent)}.ch-grid{stroke:var(--line);stroke-width:1}.ch-line{fill:none;stroke-width:2.2;stroke-linejoin:round}.ch-line.ch-s0{stroke:var(--accent)}.ch-line.ch-s1{stroke:#d97706}.ch-line.ch-s2{stroke:var(--exit)}.legend-row{display:flex;gap:16px;flex-wrap:wrap}.lg{display:inline-flex;align-items:center;gap:6px}.lg-sw{width:14px;height:4px;border-radius:2px;display:inline-block}.lg-sw.ch-s0{background:var(--accent)}.lg-sw.ch-s1{background:#d97706}.lg-sw.ch-s2{background:var(--exit)}.srcbadge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:1px 7px;border-radius:999px;margin-right:4px}.src-official{background:var(--okbg);color:var(--ok)}.src-press{background:var(--warnbg);color:var(--warn)}.evlist{list-style:none;padding:0;margin:8px 0}.evlist li{padding:10px 0;border-bottom:1px solid var(--line)}.chip-s{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;background:var(--seat);color:var(--ink);margin-left:4px}table.num td{text-align:right;font-variant-numeric:tabular-nums}tr.hl{background:var(--lucky-bg)}tr.total{font-weight:700}.toc{margin:4px 0 8px}.toc a{color:var(--accent)}h3.h4{font-size:17px;margin-top:22px}
 .tablewrap{overflow-x:auto}.hist{min-width:560px}.hist a{overflow-wrap:normal}.hist td:last-child{min-width:13em}
 .inline-form details.more{flex-basis:100%;width:100%}.inline-form details.more summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:14px}.more-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:10px}.more-grid label{display:flex;flex-direction:column;gap:4px;font-size:14px}
@@ -1665,6 +1744,17 @@ def build(out: str | Path, settings: Settings | None = None, configs: list[dict[
         write(path.rstrip("/") + ".md", strip_anchors(md))
         md_paths.append(path.rstrip("/") + ".md")
         sitemap.append((path, s.build_date))
+    # Guides and the outbound-link registry
+    guides = load_guides()
+    for g in guides:
+        write(g["path"] + "index.html", guide_page(s, g))
+        write(g["path"].rstrip("/") + ".md", g["body"] + f"\n\nCanonical: {s.url}{g['path']}\n")
+        md_paths.append(g["path"].rstrip("/") + ".md")
+        sitemap.append((g["path"], g["updated"]))
+    write("/guides/index.html", guides_index(s, guides))
+    sitemap.append(("/guides/", max([g["updated"] for g in guides] + [s.build_date])))
+    write("/api/v1/resources.json", RESOURCES_FILE.read_text(encoding="utf-8"))
+
     # Incident stats (data refreshed daily by `python -m aerorisk incidents` in the deploy workflow)
     from . import incidents as _inc, incidents_page as _incp
     inc_data = _inc.load()
@@ -1672,7 +1762,7 @@ def build(out: str | Path, settings: Settings | None = None, configs: list[dict[
     for p in pages:
         by_iata.setdefault(p.cfg["operator"]["iata"], p.path)
     inc_band, inc_body = _incp.render(inc_data, by_iata)
-    write("/incidents/index.html", shell(s, head(s, title=f"Airline incidents: emergencies, landing gear, engine shutdowns — {s.name}",
+    write("/incidents/index.html", shell(s, head(s, title=f"Is flying safe? Emergencies, landing gear and engine shutdowns in numbers — {s.name}",
                                                   description="Declared emergencies, landing-gear problems and engine shutdowns from official and open sources, refreshed daily, with technical faults per 10,000 flights for Indian airlines.",
                                                   path="/incidents/", md_path="/incidents.md",
                                                   jsonld=[{"@context": "https://schema.org", "@type": "Dataset",

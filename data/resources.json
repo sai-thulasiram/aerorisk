@@ -1,0 +1,210 @@
+{
+ "_readme": "Outbound links used on flight pages and guides. Every URL template was checked on 2026-11-29 (status and page title from GitHub Actions, or the official page found in search). The weekly link check (python -m aerorisk linkcheck) re-tests one example of each. Placeholders: {iata} {iata_lower} {icao} {number} {orig} {dest} {orig_lower} {dest_lower} {date}. Never invent a parameter that hasn't been checked.",
+ "trackers": [
+  {
+   "id": "fr24",
+   "name": "Flightradar24",
+   "what": "Live position, recent history and the aircraft used",
+   "url": "https://www.flightradar24.com/data/flights/{iata_lower}{number}",
+   "example": "https://www.flightradar24.com/data/flights/6e2134"
+  },
+  {
+   "id": "flightaware",
+   "name": "FlightAware",
+   "what": "Status, delays and the last few days of this flight",
+   "url": "https://www.flightaware.com/live/flight/{icao}{number}",
+   "needs": "icao",
+   "example": "https://www.flightaware.com/live/flight/IGO2134"
+  }
+ ],
+ "airport": [
+  {
+   "id": "fr24_airport",
+   "name": "Flightradar24 airport page",
+   "what": "Departures, arrivals, delays and weather",
+   "url": "https://www.flightradar24.com/data/airports/{code_lower}",
+   "example": "https://www.flightradar24.com/data/airports/del"
+  }
+ ],
+ "turbulence": [
+  {
+   "id": "turbli",
+   "name": "Turbli",
+   "what": "Free turbulence forecast for your route and date",
+   "url": "https://turbli.com/{orig}/{dest}/{date}/",
+   "needs": "route",
+   "example": "https://turbli.com/BLR/DEL/2026-12-01/"
+  }
+ ],
+ "seatmaps": [
+  {
+   "id": "aerolopa",
+   "name": "AeroLOPA",
+   "what": "Detailed, to-scale cabin plans for every version",
+   "url": "https://www.aerolopa.com/{aerolopa}",
+   "needs": "airline",
+   "example": "https://www.aerolopa.com/6e"
+  },
+  {
+   "id": "seatmaps_com",
+   "name": "SeatMaps",
+   "what": "Seat maps with pitch, width and seat notes",
+   "url": "https://seatmaps.com/airlines/{seatmaps}/",
+   "needs": "airline",
+   "example": "https://seatmaps.com/airlines/6e-indigo/"
+  }
+ ],
+ "india": [
+  {
+   "id": "digiyatra",
+   "name": "DigiYatra",
+   "what": "Face-based entry at Indian airports",
+   "url": "https://www.digiyatra.com/"
+  },
+  {
+   "id": "airsewa",
+   "name": "AirSewa (Government of India)",
+   "what": "Complaints about delays, refunds or baggage",
+   "url": "https://airsewa.gov.in/"
+  }
+ ],
+ "airlines": {
+  "6E": {
+   "name": "IndiGo",
+   "icao": "IGO",
+   "aerolopa": "6e",
+   "seatmaps": "6e-indigo",
+   "checkin": {
+    "url": "https://www.goindigo.in/web-check-in.html",
+    "window": "Web check-in opens 48 hours before domestic flights and closes 60 minutes before; international: 24 hours to 75 minutes.",
+    "source": "https://www.goindigo.in/web-check-in.html"
+   },
+   "baggage": "https://www.goindigo.in/baggage/baggage-allowance.html"
+  },
+  "AI": {
+   "name": "Air India",
+   "icao": "AIC",
+   "aerolopa": "ai",
+   "seatmaps": "ai-air-india",
+   "checkin": {
+    "url": "https://www.airindia.com/in/en/frequently-asked-questions/check-in.html",
+    "window": "Online check-in opens 48 hours before departure and closes 60 minutes before.",
+    "source": "https://www.airindia.com/in/en/frequently-asked-questions/check-in.html"
+   },
+   "baggage": "https://www.airindia.com/in/en/travel-information/baggage-guidelines/checked-baggage-allowance.html"
+  },
+  "IX": {
+   "name": "Air India Express",
+   "icao": "AXB",
+   "aerolopa": "ix",
+   "seatmaps": "ix-air-india-express",
+   "checkin": {
+    "url": "https://www.airindiaexpress.com/",
+    "window": "Web check-in opens 48 hours before departure and closes 60 minutes before.",
+    "source": "https://flights.airindiaexpress.com/en-in/bengaluru-to-kolkata-flights"
+   },
+   "baggage": null
+  },
+  "QP": {
+   "name": "Akasa Air",
+   "icao": "AKJ",
+   "aerolopa": "qp",
+   "seatmaps": "qp-akasa-air",
+   "checkin": {
+    "url": "https://www.akasaair.com/check-in/web-check-in",
+    "window": "Web check-in opens 48 hours before departure and closes 1 hour before, domestic and international.",
+    "source": "https://www.akasaair.com/check-in/web-check-in"
+   },
+   "baggage": "https://www.akasaair.com/quick-links/baggage"
+  },
+  "SG": {
+   "name": "SpiceJet",
+   "icao": "SEJ",
+   "aerolopa": "sg",
+   "seatmaps": "sg-spicejet",
+   "checkin": {
+    "url": "https://www.spicejet.com/",
+    "window": "Domestic web check-in is open from booking until about an hour before departure (SpiceJet's pages say 60 or 75 minutes; check yours).",
+    "source": "https://corporate.spicejet.com/AirTravelBaggageFaq.aspx"
+   },
+   "baggage": "https://corporate.spicejet.com/Baggage.aspx"
+  },
+  "FR": {
+   "name": "Ryanair",
+   "icao": "RYR",
+   "aerolopa": "fr",
+   "seatmaps": "fr-ryanair",
+   "checkin": {
+    "url": "https://help.ryanair.com/hc/en-gb/sections/12488859020049-Check-In",
+    "window": "Free online check-in opens 24 hours before (earlier if you bought a seat) and closes 2 hours before. Checking in at the airport costs extra.",
+    "source": "https://www.airhelp.com/en-int/airlines/ryanair/online-check-in/"
+   },
+   "baggage": null
+  },
+  "U2": {
+   "name": "easyJet",
+   "icao": "EZY",
+   "aerolopa": "u2",
+   "seatmaps": "u2-easyjet-uk",
+   "checkin": {
+    "url": "https://www.easyjet.com/en/",
+    "window": "Online check-in opens 30 days before and closes 2 hours before departure.",
+    "source": "https://www.italia.it/en/italy/things-to-do/how-to-check-in-online"
+   },
+   "baggage": null
+  },
+  "W6": {
+   "name": "Wizz Air",
+   "icao": "WZZ",
+   "aerolopa": "w6",
+   "seatmaps": "w6-wizz-air",
+   "checkin": {
+    "url": "https://wizzair.com/en-gb/help-centre/check-in-and-boarding/check-in/check-in-process",
+    "window": "Free online check-in opens 24 hours before (30 days if you bought a seat) and closes 3 hours before.",
+    "source": "https://www.airhelp.com/en-int/airlines/wizz-air/online-check-in/"
+   },
+   "baggage": null
+  }
+ },
+ "airline_aliases": {
+  "IGO": "6E",
+  "AIC": "AI",
+  "AXB": "IX",
+  "AKJ": "QP",
+  "SEJ": "SG",
+  "RYR": "FR",
+  "EZY": "U2",
+  "EJU": "U2",
+  "EZS": "U2",
+  "EC": "U2",
+  "DS": "U2",
+  "WZZ": "W6",
+  "WUK": "W6",
+  "WAZ": "W6",
+  "WMT": "W6",
+  "W9": "W6",
+  "5W": "W6",
+  "W4": "W6"
+ },
+ "icao_by_iata": {
+  "6E": "IGO",
+  "AI": "AIC",
+  "IX": "AXB",
+  "QP": "AKJ",
+  "SG": "SEJ",
+  "FR": "RYR",
+  "U2": "EZY",
+  "EC": "EJU",
+  "DS": "EZS",
+  "W6": "WZZ",
+  "W9": "WUK",
+  "5W": "WAZ",
+  "W4": "WMT",
+  "UK": "VTI",
+  "I5": "IAD",
+  "S9": "FLB",
+  "9I": "LLR",
+  "S5": "SDG",
+  "IC": "IAC"
+ }
+}

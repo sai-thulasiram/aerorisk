@@ -31,6 +31,12 @@ jobs:
         if: github.event_name != 'push' || contains(github.event.head_commit.message, '[collect]')
         run: python -m aerorisk incidents || echo "collector crashed; keeping previous snapshot"
 
+      # Mondays (or a push with [linkcheck]): check that outbound links on flight pages still work.
+      - name: Check outbound links
+        id: linkcheck
+        if: github.event_name != 'push' || contains(github.event.head_commit.message, '[linkcheck]')
+        run: python -m aerorisk linkcheck ${{ contains(github.event.head_commit.message, '[linkcheck]') && '--force' || '' }} || true
+
       - name: Test
         run: |
           pip install pytest
@@ -55,11 +61,11 @@ jobs:
         run: node --test worker/*.test.mjs
 
       - name: Save incident snapshot
-        if: steps.collect.outcome == 'success'
+        if: steps.collect.outcome == 'success' || steps.linkcheck.outcome == 'success'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/incidents
+          git add data/incidents data/linkcheck.json 2>/dev/null || git add data/incidents
           if git diff --cached --quiet; then echo "No data changes"; exit 0; fi
           git commit -m "Update incident data $(date -u +%F)"
           git pull --rebase -q origin main && git push -q origin HEAD:main || echo "Could not push snapshot (non-fatal)"

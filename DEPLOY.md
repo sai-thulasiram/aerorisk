@@ -51,6 +51,13 @@ Refreshed every day at 01:17 UTC by the deploy workflow: `python -m aerorisk inc
 - `india_official.json` and `global_iata.json` are edited by hand. Add new Parliament answers or the next IATA report there, with the source link; tests check that the Indian totals add up.
 - Sources are open-licensed (Open Government Licence – Canada; UK OGL v3). Aviation Herald and ASN are deliberately not scraped: they're copyrighted and have no open licence.
 
+## Flight dashboard, outbound links and guides
+
+- **Flight pages** (`/flights/6e-2134/?date=…`) work for any airline now. Each page shows the aircraft, the likely seat map, the airline's check-in and baggage pages, Flightradar24/FlightAware, a Turbli forecast for the route and date, airport pages, and Save/Share. People get a per-IP limit; crawlers share the daily `PAGE_LOOKUPS_PER_DAY` budget.
+- **Links** live in `data/resources.json`. Only add URL formats you have checked. Every Monday the workflow runs `python -m aerorisk linkcheck` and saves the result to `data/linkcheck.json`; a broken link shows as a warning on the run. Push a commit with `[linkcheck]` in the message to check now.
+- **Guides** are Markdown files in `content/guides/` with `title`, `description` and `updated` at the top. Add a file, push, and it gets its own page, a Markdown twin, a sitemap entry and an `llms.txt` line.
+- **Umami events added:** `outbound_click` (which link), `flight_save`, `flight_share`.
+
 ## Flight pages (/flights/6e-1234/)
 
 Every covered flight number has a page, rendered by the Worker: today's aircraft, the likely seat map, and the aircraft seen on that flight on earlier days (from lookups on the site). Pages that get looked up are listed in `/sitemap-flights.xml`, so search engines find them as usage grows.

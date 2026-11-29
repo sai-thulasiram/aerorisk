@@ -2,7 +2,7 @@
 // Secrets:  AERODATABOX_RAPIDAPI_KEY   (wrangler secret put AERODATABOX_RAPIDAPI_KEY)
 // Dev only: ADB_MOCK=1 returns synthetic flights (never set in production).
 import { DurableObject } from "cloudflare:workers";
-import { buildResult, knownCarrier, parseAdb, parseFlight, validDate } from "./match.js";
+import { buildResult, parseAdb, parseFlight, validDate } from "./match.js";
 import { cleanFeedback } from "./feedback.js";
 import { forwardSend, UMAMI_SCRIPT } from "./umami.js";
 import { parseSlug, renderFlightPage, sitemapXml, slugFor, todayFor } from "./flightpage.js";
@@ -161,11 +161,6 @@ async function lookup(request, env, ctx) {
   if (!validDate(date)) return json({ error: "bad_date", message: "Pick a date from the last week up to about 11 months ahead." }, 400);
 
   const index = await loadIndex(env, request);
-  const query = { flight: flight.code, date };
-  if (!knownCarrier(index, flight.carrier)) {
-    return json({ query, legs: [], unsupported_airline: true,
-                  message: "We don't have seat maps for this airline yet." }, 200, { "cache-control": "public, max-age=3600" });
-  }
   const r = await lookupCore(env, ctx, request, flight, date, index);
   const extra = r.status === 429 ? { "retry-after": "60" } : {};
   if (r.status === 200) {
@@ -176,6 +171,24 @@ async function lookup(request, env, ctx) {
 }
 
 const HTML_HEADERS = { "content-type": "text/html; charset=utf-8" };
+export const isBot = (ua) => !ua || /bot|crawl|spider|slurp|preview|fetch|monitor|curl|wget|python|headless|facebookexternalhit|whatsapp/i.test(ua);
+
+async function loadResources(env, request) {
+  try {
+    const res = await env.ASSETS.fetch(new Request(new URL("/api/v1/resources.json", request.url)));
+    return res.ok ? await res.json() : null;
+  } catch (_) { return null; }
+}
+
+// No-JS fallback for the home page form: /go?flight=6E2134&date=2026-12-01 -> /flights/6e-2134/?date=...
+function go(request) {
+  const url = new URL(request.url);
+  const flight = parseFlight(url.searchParams.get("flight"));
+  const date = url.searchParams.get("date") || "";
+  if (!flight) return Response.redirect(new URL("/?bad=flight#lookup", request.url).toString(), 302);
+  const q = /^\d{4}-\d{2}-\d{2}$/.test(date) ? `?date=${date}` : "";
+  return Response.redirect(new URL(`/flights/${slugFor(flight)}/${q}`, request.url).toString(), 302);
+}
 
 async function flightPage(request, env, ctx) {
   const url = new URL(request.url);
@@ -199,15 +212,15 @@ async function flightPage(request, env, ctx) {
   const enabled = Boolean(env.AERODATABOX_RAPIDAPI_KEY) || env.ADB_MOCK === "1";
 
   let result = null, liveNote = null;
-  if (!knownCarrier(index, flight.carrier)) {
-    liveNote = "We don't have seat maps for this airline yet.";
-  } else if (!enabled) {
+  if (!enabled) {
     liveNote = "Live flight data isn't switched on yet.";
   } else {
+    // Crawlers share a small daily budget of fresh lookups; people are limited per IP like the lookup API.
+    const bot = isBot(request.headers.get("user-agent"));
     const log = flightLog(env);
     const max = Number(env.PAGE_LOOKUPS_PER_DAY || 150);
-    const budget = log ? () => log.spend(new Date().toISOString().slice(0, 10), max).catch(() => false) : null;
-    const r = await lookupCore(env, ctx, request, flight, date, index, { perIp: false, budget });
+    const budget = bot && log ? () => log.spend(new Date().toISOString().slice(0, 10), max).catch(() => false) : null;
+    const r = await lookupCore(env, ctx, request, flight, date, index, { perIp: !bot, budget });
     if (r.status === 200) result = r.body;
     else liveNote = r.body.message || "Live flight data isn't available right now.";
   }
@@ -215,7 +228,8 @@ async function flightPage(request, env, ctx) {
   let history = [];
   if (log) { try { history = await log.history(flight.code); } catch (_) { history = []; } }
 
-  const page = renderFlightPage(tpl, { flight, date, today, result, history, index, liveNote, slug, origin: `https://${url.host}` });
+  const resources = await loadResources(env, request);
+  const page = renderFlightPage(tpl, { flight, date, today, result, history, index, liveNote, slug, origin: `https://${url.host}`, resources });
   const status = page.indexable || (result && result.legs.length) || history.length ? 200 : 404;
   return new Response(page.html, { status, headers: { ...HTML_HEADERS, "cache-control": "public, max-age=1800",
     ...(page.indexable ? {} : { "x-robots-tag": "noindex" }) } });
@@ -300,6 +314,7 @@ export default {
       catch (e) { return new Response("Something went wrong.", { status: 500 }); }
     }
     if (pathname === "/sitemap-flights.xml") return flightSitemap(request, env);
+    if (pathname === "/go") return go(request);
     if (pathname === "/api/lookup") {
       try { return await lookup(request, env, ctx); }
       catch (e) { return json({ error: "internal_error" }, 500); }
