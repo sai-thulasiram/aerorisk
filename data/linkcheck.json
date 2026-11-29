@@ -1,6 +1,6 @@
 {
- "checked_at": "2026-11-29T16:54:50+00:00",
- "broken": 6,
+ "checked_at": "2026-11-29T17:15:01+00:00",
+ "broken": 0,
  "results": [
   {
    "name": "trackers:fr24",
@@ -53,37 +53,37 @@
   {
    "name": "6E:checkin",
    "url": "https://www.goindigo.in/web-check-in.html",
-   "status": "broken",
+   "status": "unverified",
    "http": null
   },
   {
    "name": "6E:checkin_source",
    "url": "https://www.goindigo.in/web-check-in.html",
-   "status": "broken",
+   "status": "unverified",
    "http": null
   },
   {
    "name": "6E:baggage",
    "url": "https://www.goindigo.in/baggage/baggage-allowance.html",
-   "status": "broken",
+   "status": "unverified",
    "http": null
   },
   {
    "name": "AI:checkin",
    "url": "https://www.airindia.com/in/en/frequently-asked-questions/check-in.html",
-   "status": "broken",
+   "status": "unverified",
    "http": null
   },
   {
    "name": "AI:checkin_source",
    "url": "https://www.airindia.com/in/en/frequently-asked-questions/check-in.html",
-   "status": "broken",
+   "status": "unverified",
    "http": null
   },
   {
    "name": "AI:baggage",
    "url": "https://www.airindia.com/in/en/travel-information/baggage-guidelines/checked-baggage-allowance.html",
-   "status": "broken",
+   "status": "unverified",
    "http": null
   },
   {
