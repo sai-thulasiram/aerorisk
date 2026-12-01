@@ -10,23 +10,23 @@
   "to": "2026-08-31"
  },
  "data_through": "2026-08-31",
- "reports": 9328,
+ "reports": 9361,
  "groups": {
-  "declared_emergency": 336,
+  "declared_emergency": 337,
   "landing_gear": 203,
   "engine": 76,
   "smoke_fire": 54,
-  "diversion": 816,
-  "rejected_takeoff": 288,
+  "diversion": 817,
+  "rejected_takeoff": 290,
   "hydraulic_flight_controls": 143,
-  "bird_strike": 746,
+  "bird_strike": 756,
   "turbulence": 179,
-  "medical": 633,
+  "medical": 634,
   "gnss": 422
  },
  "declared_emergencies": {
-  "count": 336,
-  "no_damage": 333,
+  "count": 337,
+  "no_damage": 334,
   "fatal": 0,
   "injured": 0
  },
@@ -214,7 +214,7 @@
   },
   {
    "month": "2026-05",
-   "reports": 753,
+   "reports": 754,
    "declared_emergency": 27,
    "landing_gear": 14,
    "engine": 3,
@@ -223,7 +223,7 @@
   },
   {
    "month": "2026-06",
-   "reports": 842,
+   "reports": 844,
    "declared_emergency": 26,
    "landing_gear": 20,
    "engine": 10,
@@ -232,7 +232,7 @@
   },
   {
    "month": "2026-07",
-   "reports": 950,
+   "reports": 951,
    "declared_emergency": 29,
    "landing_gear": 21,
    "engine": 5,
@@ -241,8 +241,8 @@
   },
   {
    "month": "2026-08",
-   "reports": 640,
-   "declared_emergency": 14,
+   "reports": 669,
+   "declared_emergency": 15,
    "landing_gear": 7,
    "engine": 5,
    "smoke_fire": 3,
@@ -253,7 +253,7 @@
   {
    "id": "5262",
    "name": "Air Canada",
-   "reports": 1327,
+   "reports": 1332,
    "groups": {
     "declared_emergency": 53,
     "landing_gear": 13,
@@ -262,7 +262,7 @@
     "diversion": 64,
     "rejected_takeoff": 37,
     "hydraulic_flight_controls": 20,
-    "bird_strike": 165,
+    "bird_strike": 166,
     "turbulence": 6,
     "medical": 81,
     "gnss": 35
@@ -272,7 +272,7 @@
   {
    "id": "8893",
    "name": "WestJet",
-   "reports": 1000,
+   "reports": 1003,
    "groups": {
     "declared_emergency": 34,
     "landing_gear": 13,
@@ -281,7 +281,7 @@
     "diversion": 61,
     "rejected_takeoff": 24,
     "hydraulic_flight_controls": 5,
-    "bird_strike": 114,
+    "bird_strike": 116,
     "turbulence": 5,
     "medical": 100
    },
@@ -290,7 +290,7 @@
   {
    "id": "15266",
    "name": "Porter Airlines",
-   "reports": 716,
+   "reports": 722,
    "groups": {
     "declared_emergency": 23,
     "landing_gear": 13,
@@ -299,16 +299,16 @@
     "diversion": 59,
     "rejected_takeoff": 18,
     "hydraulic_flight_controls": 8,
-    "bird_strike": 63,
+    "bird_strike": 65,
     "turbulence": 3,
-    "medical": 99
+    "medical": 100
    },
    "iata": null
   },
   {
    "id": "5002",
    "name": "Jazz (Air Canada Express)",
-   "reports": 702,
+   "reports": 705,
    "groups": {
     "declared_emergency": 44,
     "landing_gear": 31,
@@ -317,7 +317,7 @@
     "diversion": 75,
     "rejected_takeoff": 31,
     "hydraulic_flight_controls": 20,
-    "bird_strike": 117,
+    "bird_strike": 119,
     "turbulence": 7,
     "medical": 16,
     "gnss": 1
@@ -327,14 +327,14 @@
   {
    "id": "17903",
    "name": "WestJet Encore",
-   "reports": 599,
+   "reports": 600,
    "groups": {
     "declared_emergency": 29,
     "landing_gear": 29,
     "engine": 6,
     "smoke_fire": 2,
     "diversion": 58,
-    "rejected_takeoff": 24,
+    "rejected_takeoff": 25,
     "hydraulic_flight_controls": 10,
     "bird_strike": 75,
     "turbulence": 10,
@@ -346,7 +346,7 @@
   {
    "id": "5421",
    "name": "Air France",
-   "reports": 287,
+   "reports": 289,
    "groups": {
     "declared_emergency": 2,
     "diversion": 8,
@@ -360,7 +360,7 @@
   {
    "id": "17978",
    "name": "Air Canada Rouge",
-   "reports": 242,
+   "reports": 243,
    "groups": {
     "declared_emergency": 18,
     "landing_gear": 1,
@@ -369,7 +369,7 @@
     "diversion": 15,
     "rejected_takeoff": 3,
     "hydraulic_flight_controls": 5,
-    "bird_strike": 37,
+    "bird_strike": 38,
     "turbulence": 1,
     "medical": 23
    },
@@ -395,13 +395,13 @@
   {
    "id": "14941",
    "name": "Flair Airlines",
-   "reports": 207,
+   "reports": 209,
    "groups": {
     "declared_emergency": 5,
     "landing_gear": 2,
     "diversion": 7,
     "rejected_takeoff": 2,
-    "bird_strike": 24,
+    "bird_strike": 25,
     "turbulence": 1,
     "medical": 29
    },
@@ -427,13 +427,13 @@
   {
    "id": "2659",
    "name": "PAL Airlines",
-   "reports": 162,
+   "reports": 163,
    "groups": {
     "declared_emergency": 5,
     "landing_gear": 12,
     "engine": 2,
     "diversion": 45,
-    "rejected_takeoff": 15,
+    "rejected_takeoff": 16,
     "hydraulic_flight_controls": 7,
     "bird_strike": 12,
     "medical": 13,
@@ -454,20 +454,9 @@
    "iata": null
   },
   {
-   "id": "17640",
-   "name": "Qatar Airways",
-   "reports": 145,
-   "groups": {
-    "turbulence": 3,
-    "medical": 2,
-    "gnss": 81
-   },
-   "iata": null
-  },
-  {
    "id": "5311",
    "name": "Air Transat",
-   "reports": 144,
+   "reports": 145,
    "groups": {
     "declared_emergency": 9,
     "landing_gear": 5,
@@ -483,9 +472,20 @@
    "iata": null
   },
   {
+   "id": "17640",
+   "name": "Qatar Airways",
+   "reports": 145,
+   "groups": {
+    "turbulence": 3,
+    "medical": 2,
+    "gnss": 81
+   },
+   "iata": null
+  },
+  {
    "id": "15711",
    "name": "Emirates",
-   "reports": 139,
+   "reports": 140,
    "groups": {
     "diversion": 2,
     "turbulence": 2,
@@ -622,25 +622,9 @@
    "iata": null
   },
   {
-   "id": "8982",
-   "name": "Air Creebec",
-   "reports": 64,
-   "groups": {
-    "declared_emergency": 2,
-    "landing_gear": 1,
-    "engine": 2,
-    "diversion": 10,
-    "rejected_takeoff": 5,
-    "hydraulic_flight_controls": 2,
-    "bird_strike": 8,
-    "medical": 5
-   },
-   "iata": null
-  },
-  {
    "id": "8741",
    "name": "SkyWest Airlines",
-   "reports": 64,
+   "reports": 65,
    "groups": {
     "diversion": 1,
     "rejected_takeoff": 3,
@@ -661,6 +645,22 @@
     "rejected_takeoff": 5,
     "hydraulic_flight_controls": 2,
     "bird_strike": 1
+   },
+   "iata": null
+  },
+  {
+   "id": "8982",
+   "name": "Air Creebec",
+   "reports": 64,
+   "groups": {
+    "declared_emergency": 2,
+    "landing_gear": 1,
+    "engine": 2,
+    "diversion": 10,
+    "rejected_takeoff": 5,
+    "hydraulic_flight_controls": 2,
+    "bird_strike": 8,
+    "medical": 5
    },
    "iata": null
   },
@@ -693,22 +693,6 @@
    "iata": null
   },
   {
-   "id": "5430",
-   "name": "British Airways",
-   "reports": 60,
-   "groups": {
-    "declared_emergency": 4,
-    "engine": 2,
-    "smoke_fire": 1,
-    "diversion": 8,
-    "rejected_takeoff": 1,
-    "bird_strike": 1,
-    "turbulence": 13,
-    "medical": 10
-   },
-   "iata": null
-  },
-  {
    "id": "1487",
    "name": "Calm Air",
    "reports": 60,
@@ -721,6 +705,22 @@
     "bird_strike": 4,
     "medical": 4,
     "gnss": 1
+   },
+   "iata": null
+  },
+  {
+   "id": "5430",
+   "name": "British Airways",
+   "reports": 60,
+   "groups": {
+    "declared_emergency": 4,
+    "engine": 2,
+    "smoke_fire": 1,
+    "diversion": 8,
+    "rejected_takeoff": 1,
+    "bird_strike": 1,
+    "turbulence": 13,
+    "medical": 10
    },
    "iata": null
   },
@@ -754,6 +754,25 @@
    "groups": [
     "diversion",
     "landing_gear"
+   ]
+  },
+  {
+   "cadors": "2026Q3518",
+   "date": "2026-08-21",
+   "name": "Nav Canada",
+   "flight": "NVC202",
+   "aircraft": "Bombardier Cl-600-2B19 (Series 100)",
+   "airport": null,
+   "phase": "En Route",
+   "damage": "No Damage",
+   "events": [
+    "Fuel - other",
+    "Declared emergency/priority",
+    "Diversion"
+   ],
+   "groups": [
+    "declared_emergency",
+    "diversion"
    ]
   },
   {
@@ -1436,24 +1455,6 @@
    "groups": [
     "landing_gear"
    ]
-  },
-  {
-   "cadors": "2026P2239",
-   "date": "2026-07-28",
-   "name": "Air Canada",
-   "flight": "ACA65",
-   "aircraft": "Boeing 787-9",
-   "airport": "CYVR",
-   "phase": "Taxi",
-   "damage": "No Damage",
-   "events": [
-    "Smoke/fumes - aircraft",
-    "Declared emergency/priority"
-   ],
-   "groups": [
-    "declared_emergency",
-    "smoke_fire"
-   ]
   }
  ],
  "site_airlines": {
@@ -1625,6 +1626,20 @@
     "groups": []
    },
    {
+    "cadors": "2026P0025",
+    "date": "2026-01-03",
+    "name": "Air India",
+    "flight": "AIC185",
+    "aircraft": "Boeing 777-333Er",
+    "airport": "CYVR",
+    "phase": "Taxi",
+    "damage": "No Damage",
+    "events": [
+     "Other operational incident"
+    ],
+    "groups": []
+   },
+   {
     "cadors": "2026A0015",
     "date": "2026-01-03",
     "name": "Air India",
@@ -1639,20 +1654,6 @@
     "groups": [
      "gnss"
     ]
-   },
-   {
-    "cadors": "2026P0025",
-    "date": "2026-01-03",
-    "name": "Air India",
-    "flight": "AIC185",
-    "aircraft": "Boeing 777-333Er",
-    "airport": "CYVR",
-    "phase": "Taxi",
-    "damage": "No Damage",
-    "events": [
-     "Other operational incident"
-    ],
-    "groups": []
    },
    {
     "cadors": "2025O3647",
@@ -1684,5 +1685,5 @@
    }
   ]
  },
- "collected_at": "2026-11-30T09:55:03+00:00"
+ "collected_at": "2026-12-01T17:27:47+00:00"
 }
