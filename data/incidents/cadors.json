@@ -10,16 +10,16 @@
   "to": "2026-08-31"
  },
  "data_through": "2026-08-31",
- "reports": 9361,
+ "reports": 9382,
  "groups": {
   "declared_emergency": 337,
   "landing_gear": 203,
   "engine": 76,
   "smoke_fire": 54,
   "diversion": 817,
-  "rejected_takeoff": 290,
+  "rejected_takeoff": 293,
   "hydraulic_flight_controls": 143,
-  "bird_strike": 756,
+  "bird_strike": 758,
   "turbulence": 179,
   "medical": 634,
   "gnss": 422
@@ -241,7 +241,7 @@
   },
   {
    "month": "2026-08",
-   "reports": 669,
+   "reports": 690,
    "declared_emergency": 15,
    "landing_gear": 7,
    "engine": 5,
@@ -253,7 +253,7 @@
   {
    "id": "5262",
    "name": "Air Canada",
-   "reports": 1332,
+   "reports": 1336,
    "groups": {
     "declared_emergency": 53,
     "landing_gear": 13,
@@ -262,7 +262,7 @@
     "diversion": 64,
     "rejected_takeoff": 37,
     "hydraulic_flight_controls": 20,
-    "bird_strike": 166,
+    "bird_strike": 167,
     "turbulence": 6,
     "medical": 81,
     "gnss": 35
@@ -272,14 +272,14 @@
   {
    "id": "8893",
    "name": "WestJet",
-   "reports": 1003,
+   "reports": 1008,
    "groups": {
     "declared_emergency": 34,
     "landing_gear": 13,
     "engine": 12,
     "smoke_fire": 3,
     "diversion": 61,
-    "rejected_takeoff": 24,
+    "rejected_takeoff": 25,
     "hydraulic_flight_controls": 5,
     "bird_strike": 116,
     "turbulence": 5,
@@ -290,7 +290,7 @@
   {
    "id": "15266",
    "name": "Porter Airlines",
-   "reports": 722,
+   "reports": 724,
    "groups": {
     "declared_emergency": 23,
     "landing_gear": 13,
@@ -327,7 +327,7 @@
   {
    "id": "17903",
    "name": "WestJet Encore",
-   "reports": 600,
+   "reports": 601,
    "groups": {
     "declared_emergency": 29,
     "landing_gear": 29,
@@ -360,7 +360,7 @@
   {
    "id": "17978",
    "name": "Air Canada Rouge",
-   "reports": 243,
+   "reports": 244,
    "groups": {
     "declared_emergency": 18,
     "landing_gear": 1,
@@ -378,7 +378,7 @@
   {
    "id": "4881",
    "name": "United Airlines",
-   "reports": 224,
+   "reports": 226,
    "groups": {
     "declared_emergency": 4,
     "engine": 3,
@@ -395,7 +395,7 @@
   {
    "id": "14941",
    "name": "Flair Airlines",
-   "reports": 209,
+   "reports": 210,
    "groups": {
     "declared_emergency": 5,
     "landing_gear": 2,
@@ -456,14 +456,14 @@
   {
    "id": "5311",
    "name": "Air Transat",
-   "reports": 145,
+   "reports": 146,
    "groups": {
     "declared_emergency": 9,
     "landing_gear": 5,
     "engine": 1,
     "smoke_fire": 1,
     "diversion": 9,
-    "rejected_takeoff": 2,
+    "rejected_takeoff": 3,
     "hydraulic_flight_controls": 1,
     "bird_strike": 7,
     "turbulence": 2,
@@ -1685,5 +1685,5 @@
    }
   ]
  },
- "collected_at": "2026-12-01T17:27:47+00:00"
+ "collected_at": "2026-12-02T22:47:43+00:00"
 }
