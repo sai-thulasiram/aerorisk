@@ -10,23 +10,23 @@
   "to": "2026-08-31"
  },
  "data_through": "2026-08-31",
- "reports": 9382,
+ "reports": 9398,
  "groups": {
-  "declared_emergency": 337,
+  "declared_emergency": 339,
   "landing_gear": 203,
-  "engine": 76,
-  "smoke_fire": 54,
-  "diversion": 817,
+  "engine": 77,
+  "smoke_fire": 55,
+  "diversion": 818,
   "rejected_takeoff": 293,
   "hydraulic_flight_controls": 143,
-  "bird_strike": 758,
+  "bird_strike": 761,
   "turbulence": 179,
-  "medical": 634,
+  "medical": 636,
   "gnss": 422
  },
  "declared_emergencies": {
-  "count": 337,
-  "no_damage": 334,
+  "count": 339,
+  "no_damage": 336,
   "fatal": 0,
   "injured": 0
  },
@@ -241,11 +241,11 @@
   },
   {
    "month": "2026-08",
-   "reports": 690,
-   "declared_emergency": 15,
+   "reports": 706,
+   "declared_emergency": 17,
    "landing_gear": 7,
-   "engine": 5,
-   "smoke_fire": 3,
+   "engine": 6,
+   "smoke_fire": 4,
    "hydraulic_flight_controls": 5
   }
  ],
@@ -253,9 +253,9 @@
   {
    "id": "5262",
    "name": "Air Canada",
-   "reports": 1336,
+   "reports": 1338,
    "groups": {
-    "declared_emergency": 53,
+    "declared_emergency": 54,
     "landing_gear": 13,
     "engine": 6,
     "smoke_fire": 10,
@@ -272,7 +272,7 @@
   {
    "id": "8893",
    "name": "WestJet",
-   "reports": 1008,
+   "reports": 1009,
    "groups": {
     "declared_emergency": 34,
     "landing_gear": 13,
@@ -290,7 +290,7 @@
   {
    "id": "15266",
    "name": "Porter Airlines",
-   "reports": 724,
+   "reports": 725,
    "groups": {
     "declared_emergency": 23,
     "landing_gear": 13,
@@ -299,7 +299,7 @@
     "diversion": 59,
     "rejected_takeoff": 18,
     "hydraulic_flight_controls": 8,
-    "bird_strike": 65,
+    "bird_strike": 66,
     "turbulence": 3,
     "medical": 100
    },
@@ -308,16 +308,16 @@
   {
    "id": "5002",
    "name": "Jazz (Air Canada Express)",
-   "reports": 705,
+   "reports": 710,
    "groups": {
-    "declared_emergency": 44,
+    "declared_emergency": 45,
     "landing_gear": 31,
-    "engine": 4,
+    "engine": 5,
     "smoke_fire": 5,
     "diversion": 75,
     "rejected_takeoff": 31,
     "hydraulic_flight_controls": 20,
-    "bird_strike": 119,
+    "bird_strike": 120,
     "turbulence": 7,
     "medical": 16,
     "gnss": 1
@@ -327,7 +327,7 @@
   {
    "id": "17903",
    "name": "WestJet Encore",
-   "reports": 601,
+   "reports": 602,
    "groups": {
     "declared_emergency": 29,
     "landing_gear": 29,
@@ -360,12 +360,12 @@
   {
    "id": "17978",
    "name": "Air Canada Rouge",
-   "reports": 244,
+   "reports": 245,
    "groups": {
     "declared_emergency": 18,
     "landing_gear": 1,
     "engine": 3,
-    "smoke_fire": 6,
+    "smoke_fire": 7,
     "diversion": 15,
     "rejected_takeoff": 3,
     "hydraulic_flight_controls": 5,
@@ -378,7 +378,7 @@
   {
    "id": "4881",
    "name": "United Airlines",
-   "reports": 226,
+   "reports": 227,
    "groups": {
     "declared_emergency": 4,
     "engine": 3,
@@ -410,17 +410,17 @@
   {
    "id": "624",
    "name": "Delta Air Lines",
-   "reports": 205,
+   "reports": 207,
    "groups": {
     "declared_emergency": 11,
     "landing_gear": 1,
     "engine": 5,
     "smoke_fire": 3,
-    "diversion": 29,
+    "diversion": 30,
     "rejected_takeoff": 2,
     "bird_strike": 2,
     "turbulence": 1,
-    "medical": 12
+    "medical": 14
    },
    "iata": null
   },
@@ -444,7 +444,7 @@
   {
    "id": "15150",
    "name": "Etihad Airways",
-   "reports": 161,
+   "reports": 162,
    "groups": {
     "diversion": 1,
     "turbulence": 1,
@@ -579,7 +579,7 @@
   {
    "id": "5412",
    "name": "American Airlines",
-   "reports": 85,
+   "reports": 86,
    "groups": {
     "declared_emergency": 6,
     "landing_gear": 2,
@@ -587,7 +587,7 @@
     "diversion": 19,
     "rejected_takeoff": 1,
     "hydraulic_flight_controls": 4,
-    "bird_strike": 2,
+    "bird_strike": 3,
     "turbulence": 1,
     "medical": 15,
     "gnss": 23
@@ -754,6 +754,58 @@
    "groups": [
     "diversion",
     "landing_gear"
+   ]
+  },
+  {
+   "cadors": "2026Q3559",
+   "date": "2026-08-23",
+   "name": "Jazz (Air Canada Express)",
+   "flight": "JZA7903",
+   "aircraft": "Bombardier Cl-600-2D24 (Series 900)",
+   "airport": null,
+   "phase": "En Route",
+   "damage": "No Damage",
+   "events": [
+    "Declared emergency/priority",
+    "Engine - malfunction"
+   ],
+   "groups": [
+    "declared_emergency",
+    "engine"
+   ]
+  },
+  {
+   "cadors": "2026Q3558",
+   "date": "2026-08-23",
+   "name": "Air Canada",
+   "flight": "ACA374",
+   "aircraft": "Airbus Bd-500-1A11",
+   "airport": null,
+   "phase": "En Route",
+   "damage": "No Damage",
+   "events": [
+    "Brakes - other",
+    "Declared emergency/priority"
+   ],
+   "groups": [
+    "declared_emergency"
+   ]
+  },
+  {
+   "cadors": "2026A1402",
+   "date": "2026-08-23",
+   "name": "Air Canada Rouge",
+   "flight": "ROU1987",
+   "aircraft": "Airbus A319-114",
+   "airport": "CYQM",
+   "phase": "Taxi",
+   "damage": "No Damage",
+   "events": [
+    "Smoke/fumes - aircraft",
+    "Evacuation (aircraft)"
+   ],
+   "groups": [
+    "smoke_fire"
    ]
   },
   {
@@ -1400,83 +1452,10 @@
     "declared_emergency",
     "diversion"
    ]
-  },
-  {
-   "cadors": "2026O2536",
-   "date": "2026-07-29",
-   "name": "Jazz (Air Canada Express)",
-   "flight": "JZA7873",
-   "aircraft": "Dehavilland Dhc-8-402",
-   "airport": "CYOW",
-   "phase": "En Route",
-   "damage": "No Damage",
-   "events": [
-    "Other operational incident",
-    "Declared emergency/priority",
-    "Diversion"
-   ],
-   "groups": [
-    "declared_emergency",
-    "diversion"
-   ]
-  },
-  {
-   "cadors": "2026O2314",
-   "date": "2026-07-29",
-   "name": "Jazz (Air Canada Express)",
-   "flight": "JZA7873",
-   "aircraft": "Dehavilland Dhc-8-402",
-   "airport": null,
-   "phase": "Takeoff",
-   "damage": "No Damage",
-   "events": [
-    "Part or pieces separate from an aircraft",
-    "Declared emergency/priority",
-    "Diversion"
-   ],
-   "groups": [
-    "declared_emergency",
-    "diversion"
-   ]
-  },
-  {
-   "cadors": "2026A1175",
-   "date": "2026-07-29",
-   "name": "WestJet",
-   "flight": "WJA792",
-   "aircraft": "Boeing 737-8",
-   "airport": "CYHZ",
-   "phase": "Approach",
-   "damage": "No Damage",
-   "events": [
-    "Landing gear",
-    "Missed approach/Go-around"
-   ],
-   "groups": [
-    "landing_gear"
-   ]
   }
  ],
  "site_airlines": {
   "AI": [
-   {
-    "cadors": "2026P2689",
-    "date": "2026-08-17",
-    "name": "Air India",
-    "flight": "AIC186",
-    "aircraft": "Boeing 777 300 Series",
-    "airport": null,
-    "phase": "En Route",
-    "damage": "No Damage",
-    "events": [
-     "Medical emergency",
-     "Diversion"
-    ],
-    "groups": [
-     "diversion",
-     "medical"
-    ]
-   },
    {
     "cadors": "2026C4925",
     "date": "2026-08-17",
@@ -1489,6 +1468,24 @@
     "events": [
      "Medical emergency",
      "Fuel - dumping",
+     "Diversion"
+    ],
+    "groups": [
+     "diversion",
+     "medical"
+    ]
+   },
+   {
+    "cadors": "2026P2689",
+    "date": "2026-08-17",
+    "name": "Air India",
+    "flight": "AIC186",
+    "aircraft": "Boeing 777 300 Series",
+    "airport": null,
+    "phase": "En Route",
+    "damage": "No Damage",
+    "events": [
+     "Medical emergency",
      "Diversion"
     ],
     "groups": [
@@ -1626,20 +1623,6 @@
     "groups": []
    },
    {
-    "cadors": "2026P0025",
-    "date": "2026-01-03",
-    "name": "Air India",
-    "flight": "AIC185",
-    "aircraft": "Boeing 777-333Er",
-    "airport": "CYVR",
-    "phase": "Taxi",
-    "damage": "No Damage",
-    "events": [
-     "Other operational incident"
-    ],
-    "groups": []
-   },
-   {
     "cadors": "2026A0015",
     "date": "2026-01-03",
     "name": "Air India",
@@ -1654,6 +1637,20 @@
     "groups": [
      "gnss"
     ]
+   },
+   {
+    "cadors": "2026P0025",
+    "date": "2026-01-03",
+    "name": "Air India",
+    "flight": "AIC185",
+    "aircraft": "Boeing 777-333Er",
+    "airport": "CYVR",
+    "phase": "Taxi",
+    "damage": "No Damage",
+    "events": [
+     "Other operational incident"
+    ],
+    "groups": []
    },
    {
     "cadors": "2025O3647",
@@ -1685,5 +1682,5 @@
    }
   ]
  },
- "collected_at": "2026-12-02T22:47:43+00:00"
+ "collected_at": "2026-12-04T02:02:09+00:00"
 }
