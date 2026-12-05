@@ -825,11 +825,11 @@ __LUCKY_FIELDS__
     band = """<h1>Your flight. <span>Everything you need to know.</span></h1>
 <p class="lede">Enter your flight number once: which plane it is, its seat map, web check-in, live tracking, a turbulence forecast and airport links. Free, no sign-up, any airline.</p>
 <form id="flightform" class="heroform" action="/go" method="get" aria-label="Find your flight">
-<label>Flight number <input id="hf" name="flight" required value="6E 197" placeholder="6E 197" autocomplete="off" maxlength="9" autocapitalize="characters"></label>
+<label>Flight number <input id="hf" name="flight" required value="6E 977" placeholder="6E 977" autocomplete="off" maxlength="9" autocapitalize="characters"></label>
 <label>Date <input id="hd" name="date" type="date"></label>
 <button type="submit" class="btn btn-yellow">Show my flight</button>
 </form>
-<p class="bandnote small">Example: <a href="/flights/6e-197/">IndiGo 6E 197</a>. Then save it and come back on the day.</p>
+<p class="bandnote small">Example: <a href="/flights/6e-977/">IndiGo 6E 977</a>. Then save it and come back on the day.</p>
 <div id="savedflights" class="savedflights" hidden></div>"""
     return shell(s, head(s, title=f"Know your flight: seat maps, check-in, tracking and turbulence | {s.name}", description=desc, path="/",
                          jsonld=[site_ld, org_ld, catalog]), body, band=band, band_cls="band-home")
@@ -926,7 +926,7 @@ def guide_page(s: "Settings", g: dict[str, str]) -> str:
     band = (f'<nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> › <a href="/guides/">Guides</a></nav>'
             f'<h1>{_e(h1)}</h1><p class="chips"><span class="chip">Updated {_e(g["updated"])}</span></p>')
     cta = ('<aside class="guide-cta"><p><strong>Check your own flight</strong>: the plane, its seat map, check-in, tracking and turbulence in one place.</p>'
-           '<form class="heroform" action="/go" method="get"><label>Flight number <input name="flight" required value="6E 197" placeholder="6E 197" maxlength="9" autocapitalize="characters"></label>'
+           '<form class="heroform" action="/go" method="get"><label>Flight number <input name="flight" required value="6E 977" placeholder="6E 977" maxlength="9" autocapitalize="characters"></label>'
            '<label>Date <input name="date" type="date"></label><button type="submit" class="btn btn-yellow">Show my flight</button></form></aside>')
     return shell(s, head(s, title=f"{g['title']} | {s.name}", description=g["description"], path=g["path"],
                          md_path=g["path"].rstrip("/") + ".md", jsonld=ld),
@@ -1118,7 +1118,7 @@ def llms_txt(s: Settings, pages: list[Page]) -> str:
     lines += ["", "## Data", "",
               f"- [Catalog (JSON)]({s.url}/api/v1/index.json): every configuration with summary facts",
               f"- [OpenAPI]({s.url}/openapi.json): JSON endpoints, including the live flight lookup",
-              f"- Flight pages: {s.url}/flights/6e-197/?date=YYYY-MM-DD (any airline) shows the aircraft, likely seat map, check-in, tracking, turbulence and airport links, plus aircraft seen on earlier days; list in {s.url}/sitemap-flights.xml",
+              f"- Flight pages: {s.url}/flights/6e-977/?date=YYYY-MM-DD (any airline) shows the aircraft, likely seat map, check-in, tracking, turbulence and airport links, plus aircraft seen on earlier days; list in {s.url}/sitemap-flights.xml",
               f"- Live flight lookup: GET {s.url}/api/lookup?flight=6E1234&date=YYYY-MM-DD returns the scheduled aircraft, registration if assigned, and the likely seat maps with probabilities (rate-limited)",
               f"- [Outbound link registry]({s.url}/api/v1/resources.json): verified URL templates for trackers, turbulence, seat-map sites and airline check-in/baggage pages",
               f"- [Full text]({s.url}/llms-full.txt): all seat maps in one Markdown file", "",
@@ -1349,7 +1349,7 @@ APP_JS = r"""(() => {
   if (hform) {
     const hd = document.getElementById('hd');
     if (hd && !hd.value) hd.value = todayIso();
-    // The flight field starts with an example (6E 197); select it on focus so typing replaces it.
+    // The flight field starts with an example (6E 977); select it on focus so typing replaces it.
     const hf = document.getElementById('hf');
     if (hf) hf.addEventListener('focus', () => { if (hf.value === hf.defaultValue) hf.select(); });
     hform.addEventListener('submit', (ev) => {
