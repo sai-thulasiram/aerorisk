@@ -10,23 +10,23 @@
   "to": "2026-08-31"
  },
  "data_through": "2026-08-31",
- "reports": 9398,
+ "reports": 9414,
  "groups": {
-  "declared_emergency": 339,
+  "declared_emergency": 340,
   "landing_gear": 203,
   "engine": 77,
   "smoke_fire": 55,
   "diversion": 818,
   "rejected_takeoff": 293,
-  "hydraulic_flight_controls": 143,
-  "bird_strike": 761,
+  "hydraulic_flight_controls": 144,
+  "bird_strike": 763,
   "turbulence": 179,
-  "medical": 636,
+  "medical": 637,
   "gnss": 422
  },
  "declared_emergencies": {
-  "count": 339,
-  "no_damage": 336,
+  "count": 340,
+  "no_damage": 337,
   "fatal": 0,
   "injured": 0
  },
@@ -241,30 +241,30 @@
   },
   {
    "month": "2026-08",
-   "reports": 706,
-   "declared_emergency": 17,
+   "reports": 722,
+   "declared_emergency": 18,
    "landing_gear": 7,
    "engine": 6,
    "smoke_fire": 4,
-   "hydraulic_flight_controls": 5
+   "hydraulic_flight_controls": 6
   }
  ],
  "airlines": [
   {
    "id": "5262",
    "name": "Air Canada",
-   "reports": 1338,
+   "reports": 1341,
    "groups": {
-    "declared_emergency": 54,
+    "declared_emergency": 55,
     "landing_gear": 13,
     "engine": 6,
     "smoke_fire": 10,
     "diversion": 64,
     "rejected_takeoff": 37,
     "hydraulic_flight_controls": 20,
-    "bird_strike": 167,
+    "bird_strike": 168,
     "turbulence": 6,
-    "medical": 81,
+    "medical": 82,
     "gnss": 35
    },
    "iata": null
@@ -290,7 +290,7 @@
   {
    "id": "15266",
    "name": "Porter Airlines",
-   "reports": 725,
+   "reports": 728,
    "groups": {
     "declared_emergency": 23,
     "landing_gear": 13,
@@ -299,7 +299,7 @@
     "diversion": 59,
     "rejected_takeoff": 18,
     "hydraulic_flight_controls": 8,
-    "bird_strike": 66,
+    "bird_strike": 67,
     "turbulence": 3,
     "medical": 100
    },
@@ -497,7 +497,7 @@
   {
    "id": "11674",
    "name": "Cargojet",
-   "reports": 127,
+   "reports": 128,
    "groups": {
     "declared_emergency": 11,
     "landing_gear": 7,
@@ -622,6 +622,20 @@
    "iata": null
   },
   {
+   "id": "3999",
+   "name": "Central Mountain Air",
+   "reports": 66,
+   "groups": {
+    "declared_emergency": 1,
+    "landing_gear": 2,
+    "diversion": 10,
+    "rejected_takeoff": 5,
+    "hydraulic_flight_controls": 2,
+    "bird_strike": 1
+   },
+   "iata": null
+  },
+  {
    "id": "8741",
    "name": "SkyWest Airlines",
    "reports": 65,
@@ -631,20 +645,6 @@
     "hydraulic_flight_controls": 1,
     "bird_strike": 6,
     "medical": 1
-   },
-   "iata": null
-  },
-  {
-   "id": "3999",
-   "name": "Central Mountain Air",
-   "reports": 64,
-   "groups": {
-    "declared_emergency": 1,
-    "landing_gear": 2,
-    "diversion": 10,
-    "rejected_takeoff": 5,
-    "hydraulic_flight_controls": 2,
-    "bird_strike": 1
    },
    "iata": null
   },
@@ -683,7 +683,7 @@
   {
    "id": "15405",
    "name": "Turkish Airlines",
-   "reports": 61,
+   "reports": 62,
    "groups": {
     "diversion": 12,
     "turbulence": 3,
@@ -695,7 +695,7 @@
   {
    "id": "1487",
    "name": "Calm Air",
-   "reports": 60,
+   "reports": 61,
    "groups": {
     "landing_gear": 2,
     "engine": 1,
@@ -825,6 +825,40 @@
    "groups": [
     "declared_emergency",
     "diversion"
+   ]
+  },
+  {
+   "cadors": "2026P2751",
+   "date": "2026-08-21",
+   "name": "Air Canada",
+   "flight": "ACA04",
+   "aircraft": "Boeing 787-9",
+   "airport": null,
+   "phase": "En Route",
+   "damage": "No Damage",
+   "events": [
+    "Medical emergency",
+    "Declared emergency/priority"
+   ],
+   "groups": [
+    "declared_emergency",
+    "medical"
+   ]
+  },
+  {
+   "cadors": "2026O2762",
+   "date": "2026-08-21",
+   "name": "Provincial Aerospace",
+   "flight": "SPR812",
+   "aircraft": "Beech 1900D",
+   "airport": "CYQT",
+   "phase": "Landing",
+   "damage": "No Damage",
+   "events": [
+    "Hydraulic problem"
+   ],
+   "groups": [
+    "hydraulic_flight_controls"
    ]
   },
   {
@@ -1418,44 +1452,28 @@
    "groups": [
     "landing_gear"
    ]
-  },
-  {
-   "cadors": "2026A1203",
-   "date": "2026-07-31",
-   "name": "PAL Airlines",
-   "flight": "PVL907",
-   "aircraft": "Dehavilland Dhc-8-101",
-   "airport": null,
-   "phase": "Takeoff",
-   "damage": "No Damage",
-   "events": [
-    "Landing gear"
-   ],
-   "groups": [
-    "landing_gear"
-   ]
-  },
-  {
-   "cadors": "2026C4331",
-   "date": "2026-07-30",
-   "name": "Virgin Atlantic",
-   "flight": "VIR20V",
-   "aircraft": "Airbus 350-1000",
-   "airport": null,
-   "phase": "En Route",
-   "damage": "No Damage",
-   "events": [
-    "Declared emergency/priority",
-    "Diversion"
-   ],
-   "groups": [
-    "declared_emergency",
-    "diversion"
-   ]
   }
  ],
  "site_airlines": {
   "AI": [
+   {
+    "cadors": "2026P2689",
+    "date": "2026-08-17",
+    "name": "Air India",
+    "flight": "AIC186",
+    "aircraft": "Boeing 777 300 Series",
+    "airport": null,
+    "phase": "En Route",
+    "damage": "No Damage",
+    "events": [
+     "Medical emergency",
+     "Diversion"
+    ],
+    "groups": [
+     "diversion",
+     "medical"
+    ]
+   },
    {
     "cadors": "2026C4925",
     "date": "2026-08-17",
@@ -1468,24 +1486,6 @@
     "events": [
      "Medical emergency",
      "Fuel - dumping",
-     "Diversion"
-    ],
-    "groups": [
-     "diversion",
-     "medical"
-    ]
-   },
-   {
-    "cadors": "2026P2689",
-    "date": "2026-08-17",
-    "name": "Air India",
-    "flight": "AIC186",
-    "aircraft": "Boeing 777 300 Series",
-    "airport": null,
-    "phase": "En Route",
-    "damage": "No Damage",
-    "events": [
-     "Medical emergency",
      "Diversion"
     ],
     "groups": [
@@ -1623,6 +1623,20 @@
     "groups": []
    },
    {
+    "cadors": "2026P0025",
+    "date": "2026-01-03",
+    "name": "Air India",
+    "flight": "AIC185",
+    "aircraft": "Boeing 777-333Er",
+    "airport": "CYVR",
+    "phase": "Taxi",
+    "damage": "No Damage",
+    "events": [
+     "Other operational incident"
+    ],
+    "groups": []
+   },
+   {
     "cadors": "2026A0015",
     "date": "2026-01-03",
     "name": "Air India",
@@ -1637,20 +1651,6 @@
     "groups": [
      "gnss"
     ]
-   },
-   {
-    "cadors": "2026P0025",
-    "date": "2026-01-03",
-    "name": "Air India",
-    "flight": "AIC185",
-    "aircraft": "Boeing 777-333Er",
-    "airport": "CYVR",
-    "phase": "Taxi",
-    "damage": "No Damage",
-    "events": [
-     "Other operational incident"
-    ],
-    "groups": []
    },
    {
     "cadors": "2025O3647",
@@ -1682,5 +1682,5 @@
    }
   ]
  },
- "collected_at": "2026-12-04T02:02:09+00:00"
+ "collected_at": "2026-12-05T09:09:29+00:00"
 }
