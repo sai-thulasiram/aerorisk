@@ -51,6 +51,12 @@ Refreshed every day at 01:17 UTC by the deploy workflow: `python -m aerorisk inc
 - `india_official.json` and `global_iata.json` are edited by hand. Add new Parliament answers or the next IATA report there, with the source link; tests check that the Indian totals add up.
 - Sources are open-licensed (Open Government Licence – Canada; UK OGL v3). Aviation Herald and ASN are deliberately not scraped: they're copyrighted and have no open licence.
 
+## Share images
+
+Seat maps and guides each have their own preview image (what WhatsApp, LinkedIn and X show) in `static/og/`. After adding or changing a seat map or guide, run `python tools/make_og.py` (needs Pillow and the Inter font) and commit the images. A test fails if one is missing; pages without one fall back to the site-wide image.
+
+When you share links, add a campaign tag so Umami shows which channel works, for example `https://myluckyseat.in/?utm_source=whatsapp`, `?utm_source=linkedin`, `?utm_source=reddit`.
+
 ## Flight dashboard, outbound links and guides
 
 - **Flight pages** (`/flights/6e-2134/?date=…`) work for any airline now. Each page shows the aircraft, the likely seat map, the airline's check-in and baggage pages, Flightradar24/FlightAware, a Turbli forecast for the route and date, airport pages, and Save/Share. People get a per-IP limit; crawlers share the daily `PAGE_LOOKUPS_PER_DAY` budget.

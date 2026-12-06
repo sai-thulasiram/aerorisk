@@ -33,6 +33,7 @@ from .fleet import load_tail_overrides
 from .layout import Cabin, build_cabin, list_configs, section_bounds
 from .research import BAND_LABEL, BANDS, BASIS, CAVEATS, EXIT_STUDY, STUDIES
 from .render import SVG_CSS, render_svg
+from .seatguide import best_seats_md, page_title, recommendations
 
 STATIC_DIR = Path(__file__).resolve().parent.parent / "static"
 ASTRO_JS = (Path(__file__).resolve().parent / "assets" / "astro.js").read_text(encoding="utf-8")
@@ -454,7 +455,7 @@ def _e(x: Any) -> str:
 
 
 def head(s: Settings, *, title: str, description: str, path: str, jsonld: list[dict] | None = None,
-         md_path: str | None = None, og_type: str = "website") -> str:
+         md_path: str | None = None, og_type: str = "website", og_image: str | None = None) -> str:
     canonical = s.url + path
     parts = [
         '<meta charset="utf-8">',
@@ -468,7 +469,7 @@ def head(s: Settings, *, title: str, description: str, path: str, jsonld: list[d
         f'<meta property="og:title" content="{_e(title)}">',
         f'<meta property="og:description" content="{_e(description)}">',
         f'<meta property="og:url" content="{_e(canonical)}">',
-        f'<meta property="og:image" content="{_e(s.url)}/assets/og.jpg">',
+        f'<meta property="og:image" content="{_e(s.url)}{_e(og_image or "/assets/og.jpg")}">',
         '<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">',
         '<meta name="twitter:card" content="summary_large_image">',
         '<meta name="theme-color" content="#0b2545" media="(prefers-color-scheme: light)">',
@@ -565,10 +566,18 @@ def seat_payload(cabin: Cabin) -> dict[str, Any]:
 
 def seatmap_page(s: Settings, p: Page, updated: str) -> str:
     f, cfg, prov = p.facts, p.cfg, p.cfg["provenance"]
-    desc = lede(p)
+    recs = recommendations(p.cabin)
+    title = page_title(f"{p.title} seat map", recs, bool(f["no_window"]))
+    best_bits = []
+    if "legroom" in recs:
+        best_bits.append("extra legroom in " + recs["legroom"]["why"].split(":")[0].split(" are exit")[0].lower())
+    if f["no_window"]:
+        best_bits.append(f'no window at {", ".join(f["no_window"])}')
+    if "smooth" in recs:
+        best_bits.append("smoothest ride over the wing")
+    desc = (f'Best seats on {p.title}: ' + "; ".join(best_bits) + ". " if best_bits else "") + lede(p)
     if len(desc) > 300:
         desc = desc[:297].rsplit(" ", 1)[0] + "…"
-    title = f'{p.title} seat map: exit rows, row numbers and seat facts'
 
     # key facts table
     rows = [
@@ -664,7 +673,7 @@ def seatmap_page(s: Settings, p: Page, updated: str) -> str:
         f'<td><span class="sw sw-{v["band"]}"></span>{_e(v["band_label"])}</td>'
         f'<td>{v["near_exit_seats"]} of {v["seats"]}</td></tr>' for name, v in secinfo.items())
     payload = json.dumps({"config": cfg["id"], "pitchRange": f["pitch_default_text"],
-                          "sections": secinfo, "seats": seat_payload(p.cabin)},
+                          "sections": secinfo, "seats": seat_payload(p.cabin), "recs": recs},
                          separators=(",", ":")).replace("</", "<\\/")
 
     body = f"""
@@ -680,6 +689,10 @@ def seatmap_page(s: Settings, p: Page, updated: str) -> str:
       <p class="small muted">{_e(BASIS)}. Front and middle don't differ consistently, so they share a colour. <a href="/research/">What the studies found</a></p></div>
     <div class="legend" data-for="near" hidden><span class="sw sw-near"></span>Within 5 rows of an exit
       <p class="small muted">The most consistent finding in evacuation research (University of Greenwich). <a href="/research/#exits">Source</a></p></div>
+    <div class="prefbar" role="group" aria-label="What matters to you?"><span class="prefq">What matters to you?</span>
+      {"".join(f'<button type="button" class="prefbtn pref-{_e(r["kind"])}" data-pref="{_e(k)}" aria-pressed="false">{_e(r["label"])}</button>' for k, r in recs.items())}
+    </div>
+    <div class="prefout" id="prefout" aria-live="polite" hidden></div>
     <div class="mapwrap view-facts" id="mapwrap">{svg}</div>
   </section>
   <aside class="panel" id="panel" aria-live="polite">
@@ -687,6 +700,11 @@ def seatmap_page(s: Settings, p: Page, updated: str) -> str:
     <p class="muted">Select a seat on the map to see its position, pitch, exit row status and distance to the nearest exits.</p>
   </aside>
 </div>
+<section class="bestseats" aria-labelledby="best-h"><h2 id="best-h">Best seats on the {_e(p.title)}</h2>
+{md_to_html(chr(10).join(best_seats_md(p.title, recs)))}
+<p class="small muted">Built only from this layout's sourced facts; "smoother ride" is pilots' rule of thumb (<a href="{_e(recs["smooth"]["source"]) if "smooth" in recs else "/guides/"}" rel="noopener">source</a>). Check the seat map at web check-in before you pay for a seat.</p>
+<p class="small">Related: <a href="/guides/which-indigo-seats-have-no-window/">Which IndiGo seats have no window?</a> · <a href="/guides/best-seats-if-you-are-afraid-of-turbulence/">Best seats if you're afraid of turbulence</a> · <a href="/guides/how-to-find-which-aircraft-your-flight-uses/">Which aircraft is my flight?</a></p>
+</section>
 <section class="lucky" id="lucky" aria-labelledby="lucky-h">
 <h2 id="lucky-h">Lucky seat <span class="badge badge-fun">Just for fun</span></h2>
 <p class="muted">Picks a lucky section and seat from your birth date. Choose Vedic (moon sign and nakshatra), Western (sun sign) or Chinese zodiac: the element of your sign picks the section, numerology picks the seat. Add your flight date to see Rahu Kalam. It's entertainment: it says nothing about comfort, exits or anything else on this page. Your birth details stay in your browser.</p>
@@ -757,7 +775,7 @@ def seatmap_page(s: Settings, p: Page, updated: str) -> str:
 <h1>{_e(p.title)} seat map</h1>
 <ul class="chips-row">{chip_html}</ul>
 <p class="bandcta"><a class="btn btn-yellow" href="#lucky">Find my lucky seat</a> <a class="btn btn-ghost" href="#mapwrap">Explore the seats</a></p>"""
-    return shell(s, head(s, title=title, description=desc, path=p.path, jsonld=[crumbs, dataset],
+    return shell(s, head(s, title=title, description=desc, path=p.path, og_image=og_for(p.slug), jsonld=[crumbs, dataset],
                          md_path=p.md_path, og_type="article"), body, band=band)
 
 
@@ -773,6 +791,12 @@ def index_page(s: Settings, pages: list[Page]) -> str:
     desc = ("Enter your flight number once: which plane it is, its seat map, web check-in, live tracking, "
             "turbulence forecast and airport links. Free, no sign-up, India first.")
     body = f"""
+<nav class="tiles hometiles" aria-label="Explore">
+<a class="tile" href="#seat-maps"><span class="tile-n">Seat maps</span><span class="tile-l">Legroom, windows and exit rows for each cabin version</span></a>
+<a class="tile" href="/guides/best-seats-if-you-are-afraid-of-turbulence/"><span class="tile-n">Turbulence</span><span class="tile-l">Where it's smoothest, and what's normal on a flight</span></a>
+<a class="tile" href="#luckyhome"><span class="tile-n">Lucky seat</span><span class="tile-l">A little travel fun from your stars</span></a>
+<a class="tile" href="/incidents/"><span class="tile-n">Is flying safe?</span><span class="tile-l">Official numbers, refreshed daily</span></a>
+</nav>
 <section class="lucky" id="luckyhome" aria-labelledby="luckyhome-h">
 <h2 id="luckyhome-h">Your lucky seat <span class="badge badge-fun">Just for fun</span></h2>
 <p class="muted">Pick your aircraft and birth date. Your Vedic moon sign, Western sun sign or Chinese zodiac, plus numerology, picks a lucky section and seat. Your birth details stay in your browser.</p>
@@ -781,14 +805,7 @@ def index_page(s: Settings, pages: list[Page]) -> str:
 __LUCKY_FIELDS__
 </form>
 </section>
-<section class="calm" aria-labelledby="calm-h">
-<h2 id="calm-h">Nervous about flying?</h2>
-<div class="three">
-<div><h3>What's normal on a flight</h3><p>The barking noise, the drop after takeoff, the thud of the wheels: what each one is. <a href="/guides/normal-sounds-and-feelings-on-a-flight/">Read the guide</a></p></div>
-<div><h3>Is flying safe? The numbers</h3><p>Emergencies, landing-gear problems and engine shutdowns from official data, refreshed daily. <a href="/incidents/">See the numbers</a></p></div>
-<div><h3>Will it be bumpy?</h3><p>Open your flight above for a free turbulence forecast on your route and date.</p></div>
-</div>
-</section>
+
 {sponsor_html("home", load_sponsors())}
 <section id="seat-maps">
 <div class="searchrow"><h2>Seat maps</h2>
@@ -929,8 +946,13 @@ def guide_page(s: "Settings", g: dict[str, str]) -> str:
            '<form class="heroform" action="/go" method="get"><label>Flight number <input name="flight" required value="6E 977" placeholder="6E 977" maxlength="9" autocapitalize="characters"></label>'
            '<label>Date <input name="date" type="date"></label><button type="submit" class="btn btn-yellow">Show my flight</button></form></aside>')
     return shell(s, head(s, title=f"{g['title']} | {s.name}", description=g["description"], path=g["path"],
-                         md_path=g["path"].rstrip("/") + ".md", jsonld=ld),
+                         md_path=g["path"].rstrip("/") + ".md", jsonld=ld, og_image=og_for(f"guide-{g['slug']}")),
                  f'<article class="prose">{md_to_html(rest)}</article>{cta}', band=band)
+
+
+def og_for(key: str) -> str | None:
+    """Per-page share image made by tools/make_og.py, if there is one."""
+    return f"/assets/og/{key}.jpg" if (STATIC_DIR / "og" / f"{key}.jpg").exists() else None
 
 
 def guides_index(s: "Settings", guides: list[dict[str, str]]) -> str:
@@ -1046,7 +1068,8 @@ def text_page(s: Settings, md: str, path: str, title: str, description: str) -> 
 
 def seatmap_md(s: Settings, p: Page, updated: str) -> str:
     f, cfg, prov = p.facts, p.cfg, p.cfg["provenance"]
-    lines = [f"# {p.title} seat map", "", lede(p), "",
+    lines = [f"# {p.title} seat map", "", lede(p), "", f"## Best seats on the {p.title}", "",
+             *best_seats_md(p.title, recommendations(p.cabin)), "",
              f"- Status: {prov['status'].replace('_', ' ')} (first-party check: {prov.get('primary_source_check', 'not done')})",
              f"- Updated: {updated}", f"- Canonical: {s.url}{p.path}",
              f"- JSON: {s.url}/api/v1/seatmaps/{cfg['id']}.json",
@@ -1167,6 +1190,8 @@ def api_record(s: Settings, p: Page, updated: str, *, with_seats: bool) -> dict[
         "seat_safety": {"estimable": False,
                         "reason": "No validated occupant-level dataset supports a per-seat survival probability."},
         "sections": sections_info(p),
+        "recommendations": {k: {kk: vv for kk, vv in v.items() if kk != "seats"} | {"seats": v["seats"]}
+                            for k, v in recommendations(p.cabin).items()},
         "aircraft": aircraft_info(cfg["aircraft"]["icao"]),
         "engine_on_this_fleet": cfg.get("engine_on_this_fleet"),
         "section_pattern": {"basis": BASIS, "studies": [x["id"] for x in STUDIES], "research": s.url + "/research/",
@@ -1392,8 +1417,40 @@ APP_JS = r"""(() => {
     }
     a.addEventListener('click', () => track('flight_share', { via: 'whatsapp' }));
   });
+  const fm = document.getElementById('flightmeta');
+  if (fm) track('flight_page_view', { status: fm.dataset.status, carrier: fm.dataset.carrier, dated: fm.dataset.dated });
   document.querySelectorAll('a[data-out]').forEach(a => a.addEventListener('click', () =>
     track('outbound_click', { id: a.dataset.out, page: location.pathname.split('/')[1] || 'home' })));
+
+  // 4b. "What matters to you?" seat preferences on seat-map pages
+  const prefOut = document.getElementById('prefout');
+  const sdEl = document.getElementById('seatdata');
+  if (prefOut && sdEl) {
+    const recs = (JSON.parse(sdEl.textContent).recs) || {};
+    const cfgId = JSON.parse(sdEl.textContent).config;
+    const clear = () => document.querySelectorAll('.seat.rec,.seat.avoid').forEach(r => r.classList.remove('rec', 'avoid'));
+    document.querySelectorAll('.prefbtn').forEach(btn => btn.addEventListener('click', () => {
+      const on = btn.getAttribute('aria-pressed') !== 'true';
+      document.querySelectorAll('.prefbtn').forEach(b => b.setAttribute('aria-pressed', 'false'));
+      clear();
+      if (!on) { prefOut.hidden = true; return; }
+      btn.setAttribute('aria-pressed', 'true');
+      const r = recs[btn.dataset.pref];
+      let first = null;
+      (r.seats || []).forEach(seat => {
+        const g = document.querySelector('g[data-seat="' + seat + '"]');
+        const rect = g && g.querySelector('rect');
+        if (rect) { rect.classList.add(r.kind === 'avoid' ? 'avoid' : 'rec'); first = first || g; }
+      });
+      if (first && first.getBoundingClientRect().top > window.innerHeight) first.scrollIntoView({ block: 'center', behavior: 'smooth' });
+      prefOut.innerHTML = '<p><strong>' + esc2(r.label) + ':</strong> ' + esc2(r.why) + '</p>' +
+        (r.caveat ? '<p class="small muted">' + esc2(r.caveat) + '</p>' : '') +
+        '<p class="small"><span class="sw ' + (r.kind === 'avoid' ? 'sw-avoid' : 'sw-rec') + '"></span>' +
+        (r.kind === 'avoid' ? 'Seats to avoid' : 'Suggested seats') + '</p>';
+      prefOut.hidden = false;
+      track('seat_pref', { pref: btn.dataset.pref, config: cfgId });
+    }));
+  }
 
   // 5. Seat inspector
   const dataEl = document.getElementById('seatdata');
@@ -1554,11 +1611,40 @@ LUCKY_JS = r"""(() => {
     const msg = 'My lucky seat on the ' + document.querySelector('h1').textContent.replace(/ seat map$/, '') + ' is ' + top.seat +
       ' (' + r.key + ', ' + luckySection + ' section) on MyLuckySeat. Find yours: ' + pageUrl + '#lucky';
     out.insertAdjacentHTML('beforeend', '<div class="sharebar">' +
+      '<button type="button" class="share-image">Share as image</button>' +
       (navigator.share ? '<button type="button" class="share-native">Share</button>' : '') +
       '<a class="share-wa" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(msg) + '">Share on WhatsApp</a></div>');
     const nb = out.querySelector('.share-native');
     if (nb) nb.addEventListener('click', () => { navigator.share({ title: 'My lucky seat', text: msg, url: pageUrl + '#lucky' }).catch(() => {}); track('lucky_share', { via: 'native' }); });
     out.querySelector('.share-wa').addEventListener('click', () => track('lucky_share', { via: 'whatsapp' }));
+    const plane = document.querySelector('h1').textContent.replace(/ seat map.*$/, '');
+    out.querySelector('.share-image').addEventListener('click', () => {
+      // A picture card with the seat and aircraft only: no birth details, no sign.
+      const c = document.createElement('canvas'); c.width = 1080; c.height = 1080;
+      const x = c.getContext('2d');
+      const g = x.createLinearGradient(0, 0, 0, 1080); g.addColorStop(0, '#0b2545'); g.addColorStop(1, '#13315c');
+      x.fillStyle = g; x.fillRect(0, 0, 1080, 1080);
+      x.fillStyle = '#ffc828'; x.beginPath(); x.roundRect ? x.roundRect(90, 96, 36, 36, 8) : x.rect(90, 96, 36, 36); x.fill();
+      x.fillStyle = '#ffffff'; x.font = '700 40px system-ui, sans-serif'; x.fillText('MYLUCKYSEAT.IN', 146, 128);
+      x.fillStyle = '#c8d6eb'; x.font = '600 56px system-ui, sans-serif'; x.fillText('My lucky seat', 90, 330);
+      x.fillStyle = '#ffc828'; x.font = '800 300px system-ui, sans-serif'; x.fillText(top.seat, 80, 620);
+      x.fillStyle = '#ffffff'; x.font = '600 48px system-ui, sans-serif';
+      const words = plane.split(' '); let line = '', y = 740;
+      for (const w of words) { const t = (line + ' ' + w).trim(); if (x.measureText(t).width > 900 && line) { x.fillText(line, 90, y); y += 62; line = w; } else line = t; }
+      x.fillText(line, 90, y);
+      x.fillStyle = '#c8d6eb'; x.font = '500 40px system-ui, sans-serif'; x.fillText('Find yours: myluckyseat.in', 90, 980);
+      c.toBlob((blob) => {
+        if (!blob) return;
+        const file = new File([blob], 'my-lucky-seat.png', { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          navigator.share({ files: [file], text: msg }).catch(() => {});
+        } else {
+          const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'my-lucky-seat.png';
+          document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+        }
+        track('lucky_share', { via: 'image' });
+      }, 'image/png');
+    });
     track('lucky_seat', { config: data.config, system: sys, sign: r.key, pref, rahu: Boolean(val('fdate')) });
   });
 
@@ -1670,12 +1756,13 @@ details>summary{cursor:pointer;font-weight:600}details.rows{padding:0;overflow-x
 .btn-ghost{color:#fff;border:1.5px solid rgba(255,255,255,.6)}.btn-ghost:hover{background:rgba(255,255,255,.12)}
 .luckylink{color:var(--lucky-ink);font-weight:600;font-size:14px}
 .sharebar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.sharebar a,.sharebar button{font:inherit;font-weight:700;font-size:14px;border-radius:10px;padding:8px 14px;border:0;cursor:pointer;text-decoration:none}
-.share-wa{background:#25d366;color:#06281a}.share-native{background:var(--accent);color:#fff}
+.share-wa{background:#25d366;color:#06281a}.share-native{background:var(--accent);color:#fff}.share-image{background:var(--yellow);color:var(--yellow-ink)}
 @media(max-width:700px){.mapcard{overflow-x:hidden}.mapcard svg{width:150%;max-width:none;margin-left:-25%}}
 .tablewrap{overflow-x:auto}main a{overflow-wrap:anywhere}.cite{font-size:12px;margin-left:4px;color:var(--muted)}.aircraft{border-top:4px solid var(--navy);background:var(--card);border-radius:14px;padding:16px;margin-top:24px}.aircraft h2{margin-top:0}.suppliers td:first-child{font-weight:600}.sections td{white-space:normal}
 .lucky .inline-form button{background:var(--yellow);color:var(--yellow-ink)}
 .sponsor,.adslot{margin-top:24px;background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:14px 16px}.sponsor-tag{margin:0 0 8px;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}.sponsor-items{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}.sponsor-item{display:flex;flex-direction:column;gap:4px;padding:12px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink)}.sponsor-item:hover{border-color:var(--accent)}.sponsor-cta{color:var(--accent);font-weight:600;font-size:14px}ins.adsbygoogle{display:block;min-height:90px}
-.heroform{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:22px 0 8px;max-width:640px}.heroform label{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:600;color:rgba(255,255,255,.88);min-width:0;flex:1 1 150px}.heroform input{box-sizing:border-box;font:inherit;font-size:18px;color:#0b1b33;background:#fff;border:0;border-radius:12px;padding:13px 14px;min-width:0;width:100%}.heroform button{font:inherit;font-weight:700;font-size:18px;border:0;cursor:pointer;padding:13px 22px;flex:0 0 auto}.bandnote{color:rgba(255,255,255,.85)}.bandnote a{color:#fff}.savedflights{margin-top:14px;background:rgba(255,255,255,.12);border-radius:12px;padding:10px 14px;max-width:640px}.savedflights ul{margin:4px 0 0;padding-left:18px}.savedflights a{color:#fff;font-weight:600}.saved-h{margin:0;font-weight:700;color:#fff}.flightactions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}.flightactions button{font:inherit;font-weight:700;cursor:pointer;border:0}@media (max-width:520px){.heroform label{flex-basis:100%}.heroform button{width:100%}}.flightactions .btn-ghost{background:transparent}.dash h2{margin-bottom:10px}.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.dcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.dcard h3{margin:0 0 6px;font-size:17px}.dcard p{margin:6px 0}.guide-cta{margin:28px 0;background:var(--navy);color:#fff;border-radius:16px;padding:18px 20px}.guide-cta p{margin:0 0 4px}.prose ol{padding-left:22px}.prose li{margin:4px 0}.cards.guides .ac{font-size:17px}
+.prefbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:10px 0 6px}.prefq{font-weight:700;font-size:14px;margin-right:4px}.prefbtn{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;padding:5px 11px;cursor:pointer}.prefbtn[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:#fff}.prefbtn.pref-avoid[aria-pressed="true"]{background:#b91c1c;border-color:#b91c1c}.prefout{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin:6px 0 8px}.prefout p{margin:4px 0}.mapwrap svg .seat.rec{fill:#86efac !important;stroke:#15803d !important;stroke-width:2}.mapwrap svg .seat.avoid{fill:#fca5a5 !important;stroke:#b91c1c !important;stroke-width:2}.sw-rec{background:#86efac;border:1px solid #15803d}.sw-avoid{background:#fca5a5;border:1px solid #b91c1c}.bestseats ul{padding-left:20px}.bestseats li{margin:6px 0}
+.heroform{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin:22px 0 8px;max-width:640px}.heroform label{display:flex;flex-direction:column;gap:5px;font-size:14px;font-weight:600;color:rgba(255,255,255,.88);min-width:0;flex:1 1 150px}.heroform input{box-sizing:border-box;font:inherit;font-size:18px;color:#0b1b33;background:#fff;border:0;border-radius:12px;padding:13px 14px;min-width:0;width:100%}.heroform button{font:inherit;font-weight:700;font-size:18px;border:0;cursor:pointer;padding:13px 22px;flex:0 0 auto}.bandnote{color:rgba(255,255,255,.85)}.bandnote a{color:#fff}.savedflights{margin-top:14px;background:rgba(255,255,255,.12);border-radius:12px;padding:10px 14px;max-width:640px}.savedflights ul{margin:4px 0 0;padding-left:18px}.savedflights a{color:#fff;font-weight:600}.saved-h{margin:0;font-weight:700;color:#fff}.flightactions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}.flightactions button{font:inherit;font-weight:700;cursor:pointer;border:0}@media (max-width:520px){.heroform label{flex-basis:100%}.heroform button{width:100%}}.flightactions .btn-ghost{background:transparent}.dash h2{margin-bottom:10px}.dgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}.dcard{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}.dcard h3{margin:0 0 6px;font-size:17px}.dcard p{margin:6px 0}.guide-cta{margin:28px 0;background:var(--navy);color:#fff;border-radius:16px;padding:18px 20px}.guide-cta p{margin:0 0 4px}.prose ol{padding-left:22px}.prose li{margin:4px 0}.cards.guides .ac{font-size:17px}.hometiles{margin-top:22px}.hometiles .tile{text-decoration:none}.hometiles .tile-n{font-size:20px}.hometiles .tile:hover{border-color:var(--accent)}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:14px 0}.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}.tile.ok{background:var(--okbg);border-color:transparent}.tile.ok .tile-n{color:var(--ok)}.tile-n{font-size:28px;font-weight:800;line-height:1.1;color:var(--navy)}.tile-l{font-size:14px;color:var(--muted)}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .tile-n{color:var(--ink)}}:root[data-theme="dark"] .tile-n{color:var(--ink)}svg.hbars,svg.trend{width:100%;height:auto;max-width:720px;display:block;margin:8px 0}.ch-label,.ch-val,.ch-axis{font:13px system-ui,sans-serif;fill:var(--ink)}.ch-axis{fill:var(--muted);font-size:11px}.ch-bar{fill:var(--accent)}.ch-grid{stroke:var(--line);stroke-width:1}.ch-line{fill:none;stroke-width:2.2;stroke-linejoin:round}.ch-line.ch-s0{stroke:var(--accent)}.ch-line.ch-s1{stroke:#d97706}.ch-line.ch-s2{stroke:var(--exit)}.legend-row{display:flex;gap:16px;flex-wrap:wrap}.lg{display:inline-flex;align-items:center;gap:6px}.lg-sw{width:14px;height:4px;border-radius:2px;display:inline-block}.lg-sw.ch-s0{background:var(--accent)}.lg-sw.ch-s1{background:#d97706}.lg-sw.ch-s2{background:var(--exit)}.srcbadge{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:1px 7px;border-radius:999px;margin-right:4px}.src-official{background:var(--okbg);color:var(--ok)}.src-press{background:var(--warnbg);color:var(--warn)}.evlist{list-style:none;padding:0;margin:8px 0}.evlist li{padding:10px 0;border-bottom:1px solid var(--line)}.chip-s{display:inline-block;font-size:11px;padding:1px 8px;border-radius:999px;background:var(--seat);color:var(--ink);margin-left:4px}table.num td{text-align:right;font-variant-numeric:tabular-nums}tr.hl{background:var(--lucky-bg)}tr.total{font-weight:700}.toc{margin:4px 0 8px}.toc a{color:var(--accent)}h3.h4{font-size:17px;margin-top:22px}
 .tablewrap{overflow-x:auto}.hist{min-width:560px}.hist a{overflow-wrap:normal}.hist td:last-child{min-width:13em}
 .inline-form details.more{flex-basis:100%;width:100%}.inline-form details.more summary{cursor:pointer;color:var(--accent);font-weight:600;font-size:14px}.more-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:10px}.more-grid label{display:flex;flex-direction:column;gap:4px;font-size:14px}

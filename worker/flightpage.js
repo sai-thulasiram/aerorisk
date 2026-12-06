@@ -141,7 +141,8 @@ export function renderFlightPage(tpl, { flight, date, today, result, history, in
   const links = resources ? resourceLinks(resources, flight, { origin: first && first.origin, destination: first && first.destination, date }) : null;
   const indianSet = new Set(["6E", "AI", "IX", "QP", "SG"]);
   const indian = Boolean(links && links.key && indianSet.has(links.key));
-  const shareText = `My flight ${code}${route} on ${date}: plane, seat map, check-in and tracking`;
+  const plane = legs[0] && legs[0].aircraft_model ? `, ${legs[0].aircraft_model}` : "";
+  const shareText = `My next flight: ${code}${route}${plane}. Plane, seat map, check-in and tracking:`;
   const actions = `<div class="flightactions"><button type="button" class="btn btn-yellow" data-save-flight data-code="${esc(code)}" data-slug="${esc(slug)}" data-date="${esc(date)}" data-route="${esc(route.trim())}">Save this flight</button>
 <a class="btn btn-ghost" data-share-wa href="https://wa.me/?text=${esc(encodeURIComponent(`${shareText} ${origin}/flights/${slug}/?date=${date}`))}" target="_blank" rel="noopener">Share on WhatsApp</a></div>`;
 
@@ -154,7 +155,14 @@ export function renderFlightPage(tpl, { flight, date, today, result, history, in
 <h1>${esc(code)}${esc(route)}</h1>
 <p class="lede">${esc(airlineName)} flight ${esc(code)}: which plane it is, its seat map, check-in, tracking and turbulence, in one place. Save it and come back on the day.</p>
 ${actions}`;
-  const body = `<section class="lookup"><h2>${date === today ? "Today" : esc(date)}: ${esc(code)}</h2>
+  const status = legs.length ? "found" : history.length ? "history" : "none";
+  const meta = `<div id="flightmeta" hidden data-status="${status}" data-carrier="${esc(flight.carrier)}" data-dated="${date === today ? "today" : "other"}"></div>`;
+  const guides = [`<a href="/guides/how-to-find-which-aircraft-your-flight-uses/">Which aircraft is my flight?</a>`,
+    `<a href="/guides/best-seats-if-you-are-afraid-of-turbulence/">Best seats if you're afraid of turbulence</a>`,
+    ...(links && links.key === "6E" ? [`<a href="/guides/best-seats-on-indigo-a320neo-and-a321neo/">Best seats on IndiGo A320neo and A321neo</a>`,
+      `<a href="/guides/which-indigo-seats-have-no-window/">Which IndiGo seats have no window?</a>`] : []),
+    ...(indian ? [`<a href="/guides/first-flight-checklist-india/">First flight in India: checklist</a>`] : [])];
+  const body = `${meta}<section class="lookup"><h2>${date === today ? "Today" : esc(date)}: ${esc(code)}</h2>
 ${live}
 <form class="inline-form" method="get" action="/flights/${esc(slug)}/">
 <label>Check another date <input type="date" name="date" value="${esc(date)}" required></label>
@@ -162,7 +170,8 @@ ${live}
 <p class="muted small">Flight data: AeroDataBox. Airlines swap aircraft on the day; the seat map at check-in is final.</p></section>
 ${dashboardHtml(links, { flight, code, date, route, seatPath, indian })}
 ${historyHtml(history, index)}
-${seatMaps ? `<section><h2>${esc(airlineName)} seat maps</h2><ul>${seatMaps}</ul></section>` : ""}`;
+${seatMaps ? `<section><h2>${esc(airlineName)} seat maps</h2><ul>${seatMaps}</ul></section>` : ""}
+<section><h2>Guides for this trip</h2><ul>${guides.map((g) => `<li>${g}</li>`).join("")}</ul></section>`;
 
   const jsonld = [{
     "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [

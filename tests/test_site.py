@@ -297,3 +297,26 @@ def test_guides_and_resources(site):
     for code, a in res["airlines"].items():
         assert a["checkin"]["url"].startswith("https://") and a["checkin"]["source"].startswith("https://"), code
     assert "/guides/" in (out / "llms.txt").read_text()
+
+
+def test_seat_guides_and_share_images(site):
+    out, _ = site
+    from aerorisk.seatguide import recommendations
+    from aerorisk.layout import build_cabin
+    from aerorisk.site import slug_for
+    for cfg in list_configs():
+        slug = slug_for(cfg)
+        page = (out / "seat-maps" / slug / "index.html").read_text()
+        assert "best seats" in page.split("</title>")[0].lower(), slug
+        assert 'class="prefbar"' in page and "Best seats on the" in page
+        assert (out / "assets" / "og" / f"{slug}.jpg").exists(), f"run tools/make_og.py ({slug})"
+        recs = recommendations(build_cabin(cfg))
+        for key, r in recs.items():
+            assert r["seats"] and r["why"], (slug, key)
+        if cfg.get("detail") == "sections_only":   # no seat-level claims on section maps
+            assert "window" not in recs and "toilets" not in recs
+    for g in load_guides():
+        assert (out / "assets" / "og" / f"guide-{g['slug']}.jpg").exists(), f"run tools/make_og.py ({g['slug']})"
+    home = (out / "index.html").read_text()
+    assert 'class="tiles hometiles"' in home and home.index("hometiles") < home.index('id="luckyhome"')
+    assert "share-image" in (out / "assets/lucky.js").read_text()
