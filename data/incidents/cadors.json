@@ -10,23 +10,23 @@
   "to": "2026-08-31"
  },
  "data_through": "2026-08-31",
- "reports": 9414,
+ "reports": 9424,
  "groups": {
-  "declared_emergency": 340,
+  "declared_emergency": 341,
   "landing_gear": 203,
   "engine": 77,
   "smoke_fire": 55,
-  "diversion": 818,
+  "diversion": 820,
   "rejected_takeoff": 293,
   "hydraulic_flight_controls": 144,
-  "bird_strike": 763,
+  "bird_strike": 764,
   "turbulence": 179,
-  "medical": 637,
+  "medical": 639,
   "gnss": 422
  },
  "declared_emergencies": {
-  "count": 340,
-  "no_damage": 337,
+  "count": 341,
+  "no_damage": 338,
   "fatal": 0,
   "injured": 0
  },
@@ -241,8 +241,8 @@
   },
   {
    "month": "2026-08",
-   "reports": 722,
-   "declared_emergency": 18,
+   "reports": 732,
+   "declared_emergency": 19,
    "landing_gear": 7,
    "engine": 6,
    "smoke_fire": 4,
@@ -253,7 +253,7 @@
   {
    "id": "5262",
    "name": "Air Canada",
-   "reports": 1341,
+   "reports": 1342,
    "groups": {
     "declared_emergency": 55,
     "landing_gear": 13,
@@ -272,7 +272,7 @@
   {
    "id": "8893",
    "name": "WestJet",
-   "reports": 1009,
+   "reports": 1010,
    "groups": {
     "declared_emergency": 34,
     "landing_gear": 13,
@@ -290,7 +290,7 @@
   {
    "id": "15266",
    "name": "Porter Airlines",
-   "reports": 728,
+   "reports": 729,
    "groups": {
     "declared_emergency": 23,
     "landing_gear": 13,
@@ -301,14 +301,14 @@
     "hydraulic_flight_controls": 8,
     "bird_strike": 67,
     "turbulence": 3,
-    "medical": 100
+    "medical": 101
    },
    "iata": null
   },
   {
    "id": "5002",
    "name": "Jazz (Air Canada Express)",
-   "reports": 710,
+   "reports": 711,
    "groups": {
     "declared_emergency": 45,
     "landing_gear": 31,
@@ -317,7 +317,7 @@
     "diversion": 75,
     "rejected_takeoff": 31,
     "hydraulic_flight_controls": 20,
-    "bird_strike": 120,
+    "bird_strike": 121,
     "turbulence": 7,
     "medical": 16,
     "gnss": 1
@@ -360,7 +360,7 @@
   {
    "id": "17978",
    "name": "Air Canada Rouge",
-   "reports": 245,
+   "reports": 246,
    "groups": {
     "declared_emergency": 18,
     "landing_gear": 1,
@@ -514,7 +514,7 @@
   {
    "id": "107",
    "name": "Canadian North",
-   "reports": 120,
+   "reports": 121,
    "groups": {
     "declared_emergency": 11,
     "landing_gear": 4,
@@ -636,22 +636,9 @@
    "iata": null
   },
   {
-   "id": "8741",
-   "name": "SkyWest Airlines",
-   "reports": 65,
-   "groups": {
-    "diversion": 1,
-    "rejected_takeoff": 3,
-    "hydraulic_flight_controls": 1,
-    "bird_strike": 6,
-    "medical": 1
-   },
-   "iata": null
-  },
-  {
    "id": "8982",
    "name": "Air Creebec",
-   "reports": 64,
+   "reports": 65,
    "groups": {
     "declared_emergency": 2,
     "landing_gear": 1,
@@ -661,6 +648,19 @@
     "hydraulic_flight_controls": 2,
     "bird_strike": 8,
     "medical": 5
+   },
+   "iata": null
+  },
+  {
+   "id": "8741",
+   "name": "SkyWest Airlines",
+   "reports": 65,
+   "groups": {
+    "diversion": 1,
+    "rejected_takeoff": 3,
+    "hydraulic_flight_controls": 1,
+    "bird_strike": 6,
+    "medical": 1
    },
    "iata": null
   },
@@ -806,6 +806,25 @@
    ],
    "groups": [
     "smoke_fire"
+   ]
+  },
+  {
+   "cadors": "2026O2769",
+   "date": "2026-08-22",
+   "name": "North Star Air",
+   "flight": "BF708",
+   "aircraft": "Pilatus Pc-12/45",
+   "airport": "CYPL",
+   "phase": "Takeoff",
+   "damage": "No Damage",
+   "events": [
+    "Fuel - other",
+    "Declared emergency/priority",
+    "Diversion"
+   ],
+   "groups": [
+    "declared_emergency",
+    "diversion"
    ]
   },
   {
@@ -1436,22 +1455,6 @@
     "diversion",
     "hydraulic_flight_controls"
    ]
-  },
-  {
-   "cadors": "2026C4513",
-   "date": "2026-07-31",
-   "name": "WestJet",
-   "flight": "WJA240",
-   "aircraft": "Boeing 737 700",
-   "airport": null,
-   "phase": "En Route",
-   "damage": "No Damage",
-   "events": [
-    "Landing gear"
-   ],
-   "groups": [
-    "landing_gear"
-   ]
   }
  ],
  "site_airlines": {
@@ -1682,5 +1685,5 @@
    }
   ]
  },
- "collected_at": "2026-12-05T09:09:29+00:00"
+ "collected_at": "2026-12-06T08:55:50+00:00"
 }
