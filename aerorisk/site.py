@@ -88,6 +88,13 @@ def ad_html(s: "Settings") -> str:
             f'data-full-width-responsive="true"></ins></div>')
 
 
+# Umami: the tracker script is served from our domain (/u/s.js, so ad blockers don't stop it loading), but
+# visits are sent straight to Umami Cloud. Sending them through our Worker made every visitor look like the
+# same Cloudflare IP to Umami (its collector is itself behind Cloudflare), which undercounted unique visitors
+# and broke country data.
+UMAMI_COLLECT = "https://gateway.umami.is"
+
+
 def lucky_fields(prefix: str) -> str:
     """The lucky-seat inputs shared by the seat page (prefix "") and the home shortcut (prefix "lh-")."""
     i = lambda name: prefix + name
@@ -484,10 +491,10 @@ def head(s: Settings, *, title: str, description: str, path: str, jsonld: list[d
         parts.append('<script type="application/ld+json">' +
                      json.dumps(block, ensure_ascii=False).replace("</", "<\\/") + "</script>")
     if s.umami_website_id:
-        # Served through our Worker (/u/*) so ad blockers and the CSP don't stop it; counts apex and www.
+        # Script from our domain, visits straight to Umami Cloud (see UMAMI_COLLECT); counts apex and www.
         domains = s.host if s.host.startswith("www.") or s.host.endswith("workers.dev") else f"{s.host},www.{s.host}"
         parts.append(f'<script defer src="/u/s.js" data-website-id="{_e(s.umami_website_id)}" '
-                     f'data-host-url="{_e(s.url)}/u" data-domains="{_e(domains)}"></script>')
+                     f'data-host-url="{UMAMI_COLLECT}" data-domains="{_e(domains)}"></script>')
     if s.cf_beacon_token:
         parts.append('<script defer src="https://static.cloudflareinsights.com/beacon.min.js" '
                      f'data-cf-beacon=\'{{"token":"{_e(s.cf_beacon_token)}"}}\'></script>')
@@ -1239,6 +1246,8 @@ def openapi(s: Settings) -> dict[str, Any]:
 def headers_file(s: Settings, md_paths: list[str]) -> str:
     script_src = ["'self'", "https://static.cloudflareinsights.com"]
     connect_src = ["'self'", "https://cloudflareinsights.com"]
+    if s.umami_website_id:
+        connect_src.append(UMAMI_COLLECT)
     img_src, style_src, frame_src = ["'self'", "data:"], ["'self'"], []
     if s.adsense_client:
         # AdSense and Google's consent message load from these hosts and inject styles; this loosens the policy.

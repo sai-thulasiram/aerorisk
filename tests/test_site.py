@@ -129,9 +129,9 @@ def test_analytics_wiring(site):
     page = (out / "index.html").read_text()
     assert 'data-website-id="00000000-0000-0000-0000-000000000000"' in page
     headers = (out / "_headers").read_text()
-    assert "umami" not in headers and "static.cloudflareinsights.com" in headers   # Umami is proxied, first-party
+    assert "https://gateway.umami.is" in headers and "static.cloudflareinsights.com" in headers
     home = (out / "index.html").read_text()
-    assert 'src="/u/s.js"' in home and 'data-host-url="https://seatfacts.test/u"' in home
+    assert 'src="/u/s.js"' in home and 'data-host-url="https://gateway.umami.is"' in home
     assert 'data-domains="seatfacts.test,www.seatfacts.test"' in home
     js = (out / "assets/app.js").read_text()
     for ev in ["ai_referral", "seat_click", "seatmap_view", "seatmap_filter"]:
