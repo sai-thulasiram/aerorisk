@@ -180,6 +180,13 @@ async function loadResources(env, request) {
   } catch (_) { return null; }
 }
 
+async function loadPartners(env, request) {
+  try {
+    const res = await env.ASSETS.fetch(new Request(new URL("/_tpl/partners.json", request.url)));
+    return res.ok ? await res.json() : null;
+  } catch (_) { return null; }
+}
+
 // No-JS fallback for the home page form: /go?flight=6E2134&date=2026-12-01 -> /flights/6e-2134/?date=...
 function go(request) {
   const url = new URL(request.url);
@@ -228,8 +235,8 @@ async function flightPage(request, env, ctx) {
   let history = [];
   if (log) { try { history = await log.history(flight.code); } catch (_) { history = []; } }
 
-  const resources = await loadResources(env, request);
-  const page = renderFlightPage(tpl, { flight, date, today, result, history, index, liveNote, slug, origin: `https://${url.host}`, resources });
+  const [resources, partners] = await Promise.all([loadResources(env, request), loadPartners(env, request)]);
+  const page = renderFlightPage(tpl, { flight, date, today, result, history, index, liveNote, slug, origin: `https://${url.host}`, resources, partners });
   const status = page.indexable || (result && result.legs.length) || history.length ? 200 : 404;
   return new Response(page.html, { status, headers: { ...HTML_HEADERS, "cache-control": "public, max-age=1800",
     ...(page.indexable ? {} : { "x-robots-tag": "noindex" }) } });

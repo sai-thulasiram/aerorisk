@@ -102,3 +102,45 @@ test("flight page shows the dashboard, save and share", () => {
                    "https://turbli.com/KWI/HYD/2026-11-11/", "data-out=\"fr24\"", "AirSewa"]) assert.ok(p.html.includes(s), s);
   assert.ok(!/ style="/.test(p.html));
 });
+
+test("partner card: hidden without an enabled https link, one card max, international entries only on international routes", async () => {
+  const { pickPartner, partnerHtml, routeScope } = await import("./flightpage.js");
+  const intl = { origin_country: "KW", destination_country: "IN" };
+  const dom = { origin_country: "IN", destination_country: "in" };
+  assert.equal(routeScope(intl), "international");
+  assert.equal(routeScope(dom), "domestic");
+  assert.equal(routeScope({ origin_country: "IN" }), "unknown");
+  assert.equal(routeScope(undefined), "unknown");
+  const off = { items: [
+    { id: "esim", enabled: false, url: "https://p.example/e", where: ["flight-intl"] },
+    { id: "nolink", enabled: true, url: "", where: ["flight"] },
+    { id: "http", enabled: true, url: "http://p.example/x", where: ["flight"] }] };
+  assert.equal(pickPartner(off, "international"), null);
+  assert.equal(pickPartner(null, "international"), null);
+  assert.equal(partnerHtml(null), "");
+  const on = { items: [
+    { id: "esim", enabled: true, title: "eSIM", url: "https://p.example/e", where: ["flight-intl"] },
+    { id: "hotels", enabled: true, title: "Hotels", url: "https://p.example/h", where: ["flight"] }] };
+  assert.equal(pickPartner(on, "international").id, "esim");
+  assert.equal(pickPartner(on, "domestic").id, "hotels");
+  assert.equal(pickPartner(on, "unknown").id, "hotels");
+  assert.equal(pickPartner({ items: [on.items[0]] }, "domestic"), null);
+  assert.match(partnerHtml(on.items[0]), /rel="sponsored noopener"/);
+  assert.match(partnerHtml(on.items[0]), /we may earn a commission/);
+});
+
+test("flight page shows exactly one partner card, after the guides", () => {
+  const flight = parseSlug("6e-1234");
+  const intlAdb = [{ ...adb[0], departure: { ...adb[0].departure, airport: { iata: "KWI", countryCode: "KW" } },
+    arrival: { airport: { iata: "HYD", countryCode: "IN" } } }];
+  const result = buildResult({ flight: "6E1234", date: "2026-11-11" }, parseAdb(intlAdb), index);
+  const partners = { items: [
+    { id: "esim", enabled: true, title: "eSIM", url: "https://p.example/e", where: ["flight-intl"] },
+    { id: "insurance", enabled: true, title: "Insurance", url: "https://p.example/i", where: ["flight-intl"] }] };
+  const p = renderFlightPage(tpl, { flight, date: "2026-11-11", today: "2026-11-11", result, history: [], index, slug: "6e-1234", partners });
+  assert.equal((p.html.match(/data-sponsor=/g) || []).length, 1);
+  assert.ok(p.html.indexOf("data-sponsor") > p.html.indexOf("Guides for this trip"));
+  const none = renderFlightPage(tpl, { flight, date: "2026-11-11", today: "2026-11-11", result, history: [], index, slug: "6e-1234" });
+  assert.ok(!none.html.includes("data-sponsor"));
+  assert.ok(!/ style="/.test(p.html));
+});

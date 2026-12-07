@@ -55,6 +55,8 @@ export function parseAdb(payload) {
       operator: { iata: airline.iata || null, icao: airline.icao || null, name: airline.name || null },
       origin: (dep.airport && (dep.airport.iata || dep.airport.icao)) || null,
       destination: (arr.airport && (arr.airport.iata || arr.airport.icao)) || null,
+      origin_country: (dep.airport && dep.airport.countryCode) || null,
+      destination_country: (arr.airport && arr.airport.countryCode) || null,
       departure_local: time(dep),
       aircraft_model: aircraft.model || null,
       aircraft_icao: modelToIcao(aircraft.model),
@@ -117,6 +119,7 @@ export function buildResult(query, legs, index) {
     query,
     legs: use.map((leg) => ({
       origin: leg.origin, destination: leg.destination, departure_local: leg.departure_local,
+      origin_country: leg.origin_country || null, destination_country: leg.destination_country || null,
       operator: leg.operator, aircraft_model: leg.aircraft_model, registration: leg.registration, status: leg.status,
       match: matchLeg(leg, index),
     })),

@@ -75,7 +75,7 @@ Every covered flight number has a page, rendered by the Worker: today's aircraft
 
 Both are off until you configure them.
 
-**Sponsored (affiliate) links.** Edit `sponsors.json` in the repo: paste your tracking link into `url`, set `enabled` to `true`, commit. They show as one card labelled "Sponsored" on the home page and under the lucky seat on seat maps, never inside the crash-study section. Clicks are counted in Umami as `sponsor_click`.
+**Sponsored (affiliate) links.** Edit `sponsors.json`: paste your tracking link (Travelpayouts, Airalo, etc.) into `url`, set `enabled` to `true`, commit. Nothing shows until both are set. Placement is deliberately narrow: at most **one** card per flight page, below the guides. `flight-intl` entries (eSIM, insurance) show only when AeroDataBox reports different countries for the two airports; otherwise the first `flight` entry (hotels) shows. Home and seat-map pages stay clean. Clicks are counted in Umami as `sponsor_click`; the privacy page gains a "Sponsored links" note automatically.
 - India: Cuelinks or vCommission give one account for MakeMyTrip, Goibibo, Skyscanner India and hotel sites.
 - Worldwide: Travelpayouts (Aviasales, Kiwi.com, hotels).
 - Avoid anything selling on fear of flying or crashes next to this site's content.

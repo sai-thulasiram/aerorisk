@@ -254,6 +254,37 @@ def test_adsense_and_sponsors_when_configured(tmp_path, monkeypatch):
     assert "pagead2.googlesyndication.com" in headers and "frame-src" in headers
     privacy = (out / "privacy/index.html").read_text()
     assert "Google AdSense" in privacy and "Sponsored" in privacy
+    assert json.loads((out / "_tpl/partners.json").read_text()) == {"items": []}   # none of these target flight pages
+
+
+def test_shipped_sponsors_are_all_off_and_flight_only(tmp_path):
+    """The repo's sponsors.json must not show anything until a real link is added, and never on home or seat maps."""
+    import aerorisk.site as site_mod
+    data = json.loads(site_mod.SPONSORS_FILE.read_text())
+    for it in data["items"]:
+        assert set(it["where"]) <= {"flight", "flight-intl"}, it["id"]
+        assert not (it["enabled"] and str(it["url"]).startswith("https://") and "example" in it["url"]), it["id"]
+    out = tmp_path / "out"
+    build(out, Settings(url=URL))
+    partners = json.loads((out / "_tpl/partners.json").read_text())
+    for it in partners["items"]:
+        assert it["enabled"] and it["url"].startswith("https://")
+    for page in ("index.html", "seat-maps/ryanair-boeing-737-800-189-seats/index.html"):
+        assert "data-sponsor" not in (out / page).read_text()
+
+
+def test_flight_partners_written_only_when_enabled(tmp_path, monkeypatch):
+    import aerorisk.site as site_mod
+    sp = tmp_path / "sponsors.json"
+    sp.write_text(json.dumps({"items": [
+        {"id": "esim", "enabled": True, "title": "eSIM", "url": "https://partner.example/e", "where": ["flight-intl"]},
+        {"id": "off", "enabled": False, "title": "Off", "url": "https://partner.example/o", "where": ["flight"]},
+        {"id": "nourl", "enabled": True, "title": "No link", "url": "", "where": ["flight"]}]}))
+    monkeypatch.setattr(site_mod, "SPONSORS_FILE", sp)
+    out = tmp_path / "out"
+    build(out, Settings(url=URL))
+    assert [it["id"] for it in json.loads((out / "_tpl/partners.json").read_text())["items"]] == ["esim"]
+    assert "data-sponsor" not in (out / "index.html").read_text()
 
 
 def test_bad_adsense_client_is_rejected(monkeypatch):

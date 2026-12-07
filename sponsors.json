@@ -1,32 +1,32 @@
 {
-  "_readme": "Affiliate links shown in one card labelled 'Sponsored'. Paste your own tracking link into url and set enabled to true. Links without https:// stay hidden. 'where' is home and/or seatmap. At most 3 show at a time.",
+  "_readme": "Partner links. A card shows only when enabled is true AND url starts with https://. At most ONE card per flight page, below everything useful. where: 'flight-intl' = flight pages for international routes only (preferred there), 'flight' = any flight page (fallback). 'home', 'seatmap' are supported but deliberately unused: keep the core pages clean. Paste your Travelpayouts/Airalo tracking link into url, set enabled to true, push.",
   "items": [
     {
-      "id": "flights",
+      "id": "esim",
       "enabled": false,
-      "title": "Compare fares",
-      "text": "Search fares across airlines for your next trip.",
-      "cta": "Search flights",
+      "title": "Mobile data when you land",
+      "text": "A travel eSIM: set it up before you fly, skip roaming charges and airport SIM queues.",
+      "cta": "See eSIM plans",
       "url": "",
-      "where": ["home", "seatmap"]
-    },
-    {
-      "id": "hotels",
-      "enabled": false,
-      "title": "Stay near the airport",
-      "text": "Hotels for early departures and late arrivals.",
-      "cta": "Find a hotel",
-      "url": "",
-      "where": ["home", "seatmap"]
+      "where": ["flight-intl"]
     },
     {
       "id": "insurance",
       "enabled": false,
       "title": "Travel insurance",
-      "text": "Cover for delays, missed connections and lost bags.",
+      "text": "Cover for delays, missed connections, lost bags and medical costs abroad.",
       "cta": "Get a quote",
       "url": "",
-      "where": ["home"]
+      "where": ["flight-intl"]
+    },
+    {
+      "id": "hotels",
+      "enabled": false,
+      "title": "Where are you staying?",
+      "text": "Compare hotels at your destination.",
+      "cta": "Find a hotel",
+      "url": "",
+      "where": ["flight"]
     }
   ]
 }

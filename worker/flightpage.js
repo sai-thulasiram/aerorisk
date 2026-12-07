@@ -94,6 +94,28 @@ ${indian ? `<p>${out(links.india[0].url, links.india[0].name, links.india[0].id)
 <p class="small muted">Links open other sites. We don't get paid for them.</p></section>`;
 }
 
+// ---------------------------------------------------------------- partner card (sponsors.json, built to /_tpl/partners.json)
+// At most one card, below everything useful. Nothing shows unless an entry is enabled with an https link (checked at
+// build time and again here). "flight-intl" entries need both airport countries known and different.
+export function routeScope(leg) {
+  const a = leg && leg.origin_country, b = leg && leg.destination_country;
+  if (!a || !b) return "unknown";
+  return String(a).toUpperCase() === String(b).toUpperCase() ? "domestic" : "international";
+}
+
+export function pickPartner(partners, scope) {
+  const items = ((partners && partners.items) || []).filter((it) => it && it.enabled && /^https:\/\//.test(String(it.url || "")));
+  const has = (it, w) => Array.isArray(it.where) && it.where.includes(w);
+  return (scope === "international" && items.find((it) => has(it, "flight-intl"))) || items.find((it) => has(it, "flight")) || null;
+}
+
+export function partnerHtml(it) {
+  if (!it) return "";
+  return `<aside class="sponsor" aria-label="Sponsored link"><p class="sponsor-tag">Sponsored · we may earn a commission, at no cost to you</p>
+<div class="sponsor-items"><a class="sponsor-item" href="${esc(it.url)}" target="_blank" rel="sponsored noopener" data-sponsor="${esc(it.id)}">
+<strong>${esc(it.title)}</strong><span class="muted small">${esc(it.text || "")}</span><span class="sponsor-cta">${esc(it.cta || "Open")} →</span></a></div></aside>`;
+}
+
 const TIER = { exact: "Exact match", likely: "Likely", unavailable: "Not covered yet" };
 
 function legHtml(code, leg) {
@@ -123,7 +145,7 @@ function historyHtml(history, index) {
 }
 
 // Returns { html, indexable, title }. A page is indexable only when it has real content about the flight.
-export function renderFlightPage(tpl, { flight, date, today, result, history, index, liveNote, slug, origin = "", resources = null }) {
+export function renderFlightPage(tpl, { flight, date, today, result, history, index, liveNote, slug, origin = "", resources = null, partners = null }) {
   const code = displayCode(flight);
   const legs = (result && result.legs) || [];
   const first = legs[0] || history[0] || null;
@@ -171,7 +193,8 @@ ${live}
 ${dashboardHtml(links, { flight, code, date, route, seatPath, indian })}
 ${historyHtml(history, index)}
 ${seatMaps ? `<section><h2>${esc(airlineName)} seat maps</h2><ul>${seatMaps}</ul></section>` : ""}
-<section><h2>Guides for this trip</h2><ul>${guides.map((g) => `<li>${g}</li>`).join("")}</ul></section>`;
+<section><h2>Guides for this trip</h2><ul>${guides.map((g) => `<li>${g}</li>`).join("")}</ul></section>
+${partnerHtml(pickPartner(partners, routeScope(legs[0])))}`;
 
   const jsonld = [{
     "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [

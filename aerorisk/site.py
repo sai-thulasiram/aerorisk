@@ -69,7 +69,7 @@ def load_sponsors(path: Path | None = None) -> list[dict[str, Any]]:
 
 
 def sponsor_html(where: str, sponsors: list[dict[str, Any]]) -> str:
-    items = [it for it in sponsors if where in it.get("where", ["home", "seatmap"])][:3]
+    items = [it for it in sponsors if where in it.get("where", [])][:3]
     if not items:
         return ""
     cards = "".join(
@@ -1911,6 +1911,9 @@ def build(out: str | Path, settings: Settings | None = None, configs: list[dict[
     write("/assets/lucky.js", LUCKY_JS)
     write("/assets/astro.js", ASTRO_JS)
     write("/_tpl/flight.tpl", flight_template(s))
+    flight_partners = [{k: it.get(k) for k in ("id", "enabled", "title", "text", "cta", "url", "where")}
+                       for it in load_sponsors() if {"flight", "flight-intl"} & set(it.get("where", []))]
+    write("/_tpl/partners.json", json.dumps({"items": flight_partners}, indent=1))
     if s.adsense_client:
         write("/ads.txt", f"google.com, {s.adsense_client.replace('ca-', '', 1)}, DIRECT, f08c47fec0942fa0\n")
     write("/assets/favicon.svg", FAVICON)
