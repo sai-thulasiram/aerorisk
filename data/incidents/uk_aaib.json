@@ -7,6 +7,28 @@
  "scope": "Reports on commercial fixed-wing aircraft (airliners and cargo), newest first.",
  "reports": [
   {
+   "title": "AAIB investigation to Bombardier BD-700-1A11 (Global 5000), OE-ILS",
+   "url": "https://www.gov.uk/aaib-reports/aaib-investigation-to-bombardier-bd-700-1a11-global-5000-oe-ils",
+   "published": "2026-12-10",
+   "occurred": "2026-01-22",
+   "aircraft": "Bombardier BD-700-1A11 (Global 5000)",
+   "location": "Oxford Airport",
+   "summary": "Aircraft chock struck foot of marshaller, Oxford Airport, 22 January 2026",
+   "report_type": "correspondence-investigation",
+   "tags": []
+  },
+  {
+   "title": "AAIB investigation to ATR 72-212 A, G-LMTJ",
+   "url": "https://www.gov.uk/aaib-reports/aaib-investigation-to-atr-72-212-a-g-lmtj",
+   "published": "2026-12-10",
+   "occurred": "2026-02-19",
+   "aircraft": "ATR 72-212 A",
+   "location": "Jersey Airport",
+   "summary": "Tail scrape, Jersey Airport, 19 February 2026",
+   "report_type": "correspondence-investigation",
+   "tags": []
+  },
+  {
    "title": "AAIB investigation to Airbus A300-600F, D-AEAG",
    "url": "https://www.gov.uk/aaib-reports/aaib-investigation-to-airbus-a300-600f-d-aeag",
    "published": "2026-11-12",
@@ -429,29 +451,7 @@
    "summary": "LBL 90A (G-JEMI), heavy landing, Forncett End, Norfolk, 10 August 2024",
    "report_type": "correspondence-investigation",
    "tags": []
-  },
-  {
-   "title": "AAIB investigation to Rans S6-ES, G-BZKO",
-   "url": "https://www.gov.uk/aaib-reports/aaib-investigation-to-rans-s6-es-g-bzko",
-   "published": "2024-12-12",
-   "occurred": "2024-02-26",
-   "aircraft": "Rans S6-ES",
-   "location": "Near Newtownards Airport, County Down",
-   "summary": "Rans S6-ES (G-BZKO), windscreen and skylight assemblies shattered in-flight, near Newtownards Airport, County Down, 26 February 2024",
-   "report_type": "correspondence-investigation",
-   "tags": []
-  },
-  {
-   "title": "AAIB investigation Diamond DA 40 NG, G-LDGB",
-   "url": "https://www.gov.uk/aaib-reports/aaib-investigation-diamond-da-40-ng-g-ldgb",
-   "published": "2024-12-12",
-   "occurred": "2024-05-16",
-   "aircraft": "Diamond DA 40 NG",
-   "location": "3 nm north-west of Oxford Airport",
-   "summary": "Diamond DA 40 NG (G-LDGB), rear passenger door detached from aircraft, 3 nm north-west of Oxford Airport, 16 May 2023",
-   "report_type": "correspondence-investigation",
-   "tags": []
   }
  ],
- "collected_at": "2026-12-09T12:52:17+00:00"
+ "collected_at": "2026-12-10T15:26:18+00:00"
 }

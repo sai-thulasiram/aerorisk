@@ -10,249 +10,1682 @@
   "to": "2026-08-31"
  },
  "data_through": "2026-08-31",
- "reports": 0,
+ "reports": 9489,
  "groups": {
-  "declared_emergency": 0,
-  "landing_gear": 0,
-  "engine": 0,
-  "smoke_fire": 0,
-  "diversion": 0,
-  "rejected_takeoff": 0,
-  "hydraulic_flight_controls": 0,
-  "bird_strike": 0,
-  "turbulence": 0,
-  "medical": 0,
-  "gnss": 0
+  "declared_emergency": 342,
+  "landing_gear": 203,
+  "engine": 77,
+  "smoke_fire": 56,
+  "diversion": 824,
+  "rejected_takeoff": 294,
+  "hydraulic_flight_controls": 144,
+  "bird_strike": 774,
+  "turbulence": 179,
+  "medical": 642,
+  "gnss": 425
  },
  "declared_emergencies": {
-  "count": 0,
-  "no_damage": 0,
+  "count": 342,
+  "no_damage": 339,
   "fatal": 0,
   "injured": 0
  },
- "fatal_reports": 0,
+ "fatal_reports": 1,
  "monthly": [
   {
    "month": "2024-09",
-   "reports": 0,
-   "declared_emergency": 0,
-   "landing_gear": 0,
-   "engine": 0,
-   "smoke_fire": 0,
-   "hydraulic_flight_controls": 0
+   "reports": 765,
+   "declared_emergency": 27,
+   "landing_gear": 13,
+   "engine": 2,
+   "smoke_fire": 5,
+   "hydraulic_flight_controls": 7
   },
   {
    "month": "2024-10",
-   "reports": 0,
-   "declared_emergency": 0,
-   "landing_gear": 0,
-   "engine": 0,
-   "smoke_fire": 0,
-   "hydraulic_flight_controls": 0
+   "reports": 716,
+   "declared_emergency": 30,
+   "landing_gear": 10,
+   "engine": 8,
+   "smoke_fire": 4,
+   "hydraulic_flight_controls": 19
   },
   {
    "month": "2024-11",
-   "reports": 0,
-   "declared_emergency": 0,
-   "landing_gear": 0,
-   "engine": 0,
-   "smoke_fire": 0,
-   "hydraulic_flight_controls": 0
+   "reports": 665,
+   "declared_emergency": 35,
+   "landing_gear": 15,
+   "engine": 13,
+   "smoke_fire": 10,
+   "hydraulic_flight_controls": 18
   },
   {
    "month": "2024-12",
-   "reports": 0,
-   "declared_emergency": 0,
-   "landing_gear": 0,
-   "engine": 0,
-   "smoke_fire": 0,
-   "hydraulic_flight_controls": 0
+   "reports": 729,
+   "declared_emergency": 34,
+   "landing_gear": 12,
+   "engine": 5,
+   "smoke_fire": 6,
+   "hydraulic_flight_controls": 12
   },
   {
    "month": "2025-01",
-   "reports": 0,
-   "declared_emergency": 0,
-   "landing_gear": 0,
-   "engine": 0,
-   "smoke_fire": 0,
-   "hydraulic_flight_controls": 0
+   "reports": 657,
+   "declared_emergency": 28,
+   "landing_gear": 18,
+   "engine": 10,
+   "smoke_fire": 6,
+   "hydraulic_flight_controls": 16
   },
   {
    "month": "2025-02",
-   "reports": 0,
-   "declared_emergency": 0,
-   "landing_gear": 0,
-   "engine": 0,
-   "smoke_fire": 0,
-   "hydraulic_flight_controls": 0
+   "reports": 612,
+   "declared_emergency": 40,
+   "landing_gear": 12,
+   "engine": 7,
+   "smoke_fire": 9,
+   "hydraulic_flight_controls": 11
   },
   {
    "month": "2025-03",
-   "reports": 0,
-   "declared_emergency": 0,
-   "landing_gear": 0,
-   "engine": 0,
-   "smoke_fire": 0,
-   "hydraulic_flight_controls": 0
+   "reports": 853,
+   "declared_emergency": 34,
+   "landing_gear": 10,
+   "engine": 10,
+   "smoke_fire": 10,
+   "hydraulic_flight_controls": 12
   },
   {
    "month": "2025-04",
-   "reports": 0,
-   "declared_emergency": 0,
-   "landing_gear": 0,
-   "engine": 0,
-   "smoke_fire": 0,
-   "hydraulic_flight_controls": 0
+   "reports": 1166,
+   "declared_emergency": 22,
+   "landing_gear": 8,
+   "engine": 8,
+   "smoke_fire": 6,
+   "hydraulic_flight_controls": 9
   },
   {
    "month": "2025-05",
-   "reports": 0,
-   "declared_emergency": 0,
-   "landing_gear": 0,
-   "engine": 0,
-   "smoke_fire": 0,
-   "hydraulic_flight_controls": 0
+   "reports": 1245,
+   "declared_emergency": 25,
+   "landing_gear": 11,
+   "engine": 7,
+   "smoke_fire": 6,
+   "hydraulic_flight_controls": 13
   },
   {
    "month": "2025-06",
-   "reports": 0,
-   "declared_emergency": 0,
-   "landing_gear": 0,
-   "engine": 0,
-   "smoke_fire": 0,
-   "hydraulic_flight_controls": 0
+   "reports": 996,
+   "declared_emergency": 28,
+   "landing_gear": 17,
+   "engine": 6,
+   "smoke_fire": 3,
+   "hydraulic_flight_controls": 7
   },
   {
    "month": "2025-07",
-   "reports": 0,
-   "declared_emergency": 0,
-   "landing_gear": 0,
-   "engine": 0,
-   "smoke_fire": 0,
-   "hydraulic_flight_controls": 0
+   "reports": 1064,
+   "declared_emergency": 37,
+   "landing_gear": 10,
+   "engine": 6,
+   "smoke_fire": 14,
+   "hydraulic_flight_controls": 17
   },
   {
    "month": "2025-08",
-   "reports": 0,
-   "declared_emergency": 0,
-   "landing_gear": 0,
-   "engine": 0,
-   "smoke_fire": 0,
-   "hydraulic_flight_controls": 0
+   "reports": 1035,
+   "declared_emergency": 29,
+   "landing_gear": 21,
+   "engine": 7,
+   "smoke_fire": 5,
+   "hydraulic_flight_controls": 14
   },
   {
    "month": "2025-09",
-   "reports": 0,
-   "declared_emergency": 0,
-   "landing_gear": 0,
-   "engine": 0,
-   "smoke_fire": 0,
-   "hydraulic_flight_controls": 0
+   "reports": 948,
+   "declared_emergency": 42,
+   "landing_gear": 24,
+   "engine": 8,
+   "smoke_fire": 6,
+   "hydraulic_flight_controls": 11
   },
   {
    "month": "2025-10",
-   "reports": 0,
-   "declared_emergency": 0,
-   "landing_gear": 0,
-   "engine": 0,
-   "smoke_fire": 0,
-   "hydraulic_flight_controls": 0
+   "reports": 762,
+   "declared_emergency": 33,
+   "landing_gear": 11,
+   "engine": 6,
+   "smoke_fire": 3,
+   "hydraulic_flight_controls": 12
   },
   {
    "month": "2025-11",
-   "reports": 0,
-   "declared_emergency": 0,
-   "landing_gear": 0,
-   "engine": 0,
-   "smoke_fire": 0,
-   "hydraulic_flight_controls": 0
+   "reports": 758,
+   "declared_emergency": 28,
+   "landing_gear": 12,
+   "engine": 6,
+   "smoke_fire": 5,
+   "hydraulic_flight_controls": 14
   },
   {
    "month": "2025-12",
-   "reports": 0,
-   "declared_emergency": 0,
-   "landing_gear": 0,
-   "engine": 0,
-   "smoke_fire": 0,
-   "hydraulic_flight_controls": 0
+   "reports": 796,
+   "declared_emergency": 35,
+   "landing_gear": 19,
+   "engine": 9,
+   "smoke_fire": 5,
+   "hydraulic_flight_controls": 13
   },
   {
    "month": "2026-01",
-   "reports": 0,
-   "declared_emergency": 0,
-   "landing_gear": 0,
-   "engine": 0,
-   "smoke_fire": 0,
-   "hydraulic_flight_controls": 0
+   "reports": 753,
+   "declared_emergency": 29,
+   "landing_gear": 25,
+   "engine": 8,
+   "smoke_fire": 3,
+   "hydraulic_flight_controls": 12
   },
   {
    "month": "2026-02",
-   "reports": 0,
-   "declared_emergency": 0,
-   "landing_gear": 0,
-   "engine": 0,
-   "smoke_fire": 0,
-   "hydraulic_flight_controls": 0
+   "reports": 622,
+   "declared_emergency": 33,
+   "landing_gear": 21,
+   "engine": 6,
+   "smoke_fire": 5,
+   "hydraulic_flight_controls": 8
   },
   {
    "month": "2026-03",
-   "reports": 0,
-   "declared_emergency": 0,
-   "landing_gear": 0,
-   "engine": 0,
-   "smoke_fire": 0,
-   "hydraulic_flight_controls": 0
+   "reports": 744,
+   "declared_emergency": 26,
+   "landing_gear": 20,
+   "engine": 5,
+   "smoke_fire": 4,
+   "hydraulic_flight_controls": 16
   },
   {
    "month": "2026-04",
-   "reports": 0,
-   "declared_emergency": 0,
-   "landing_gear": 0,
-   "engine": 0,
-   "smoke_fire": 0,
-   "hydraulic_flight_controls": 0
+   "reports": 760,
+   "declared_emergency": 14,
+   "landing_gear": 9,
+   "engine": 5,
+   "smoke_fire": 4,
+   "hydraulic_flight_controls": 6
   },
   {
    "month": "2026-05",
-   "reports": 0,
-   "declared_emergency": 0,
-   "landing_gear": 0,
-   "engine": 0,
-   "smoke_fire": 0,
-   "hydraulic_flight_controls": 0
+   "reports": 754,
+   "declared_emergency": 27,
+   "landing_gear": 14,
+   "engine": 3,
+   "smoke_fire": 3,
+   "hydraulic_flight_controls": 13
   },
   {
    "month": "2026-06",
-   "reports": 0,
-   "declared_emergency": 0,
-   "landing_gear": 0,
-   "engine": 0,
-   "smoke_fire": 0,
-   "hydraulic_flight_controls": 0
+   "reports": 846,
+   "declared_emergency": 26,
+   "landing_gear": 20,
+   "engine": 10,
+   "smoke_fire": 8,
+   "hydraulic_flight_controls": 20
   },
   {
    "month": "2026-07",
-   "reports": 0,
-   "declared_emergency": 0,
-   "landing_gear": 0,
-   "engine": 0,
-   "smoke_fire": 0,
-   "hydraulic_flight_controls": 0
+   "reports": 951,
+   "declared_emergency": 29,
+   "landing_gear": 21,
+   "engine": 5,
+   "smoke_fire": 5,
+   "hydraulic_flight_controls": 13
   },
   {
    "month": "2026-08",
-   "reports": 0,
-   "declared_emergency": 0,
-   "landing_gear": 0,
-   "engine": 0,
-   "smoke_fire": 0,
-   "hydraulic_flight_controls": 0
+   "reports": 795,
+   "declared_emergency": 20,
+   "landing_gear": 7,
+   "engine": 6,
+   "smoke_fire": 5,
+   "hydraulic_flight_controls": 6
   }
  ],
- "airlines": [],
- "notable": [],
+ "airlines": [
+  {
+   "id": "5262",
+   "name": "Air Canada",
+   "reports": 1348,
+   "groups": {
+    "declared_emergency": 55,
+    "landing_gear": 13,
+    "engine": 6,
+    "smoke_fire": 10,
+    "diversion": 64,
+    "rejected_takeoff": 37,
+    "hydraulic_flight_controls": 20,
+    "bird_strike": 168,
+    "turbulence": 6,
+    "medical": 82,
+    "gnss": 35
+   },
+   "iata": null
+  },
+  {
+   "id": "8893",
+   "name": "WestJet",
+   "reports": 1016,
+   "groups": {
+    "declared_emergency": 34,
+    "landing_gear": 13,
+    "engine": 12,
+    "smoke_fire": 3,
+    "diversion": 61,
+    "rejected_takeoff": 25,
+    "hydraulic_flight_controls": 5,
+    "bird_strike": 117,
+    "turbulence": 5,
+    "medical": 100
+   },
+   "iata": null
+  },
+  {
+   "id": "15266",
+   "name": "Porter Airlines",
+   "reports": 734,
+   "groups": {
+    "declared_emergency": 23,
+    "landing_gear": 13,
+    "engine": 2,
+    "smoke_fire": 7,
+    "diversion": 59,
+    "rejected_takeoff": 18,
+    "hydraulic_flight_controls": 8,
+    "bird_strike": 69,
+    "turbulence": 3,
+    "medical": 101
+   },
+   "iata": null
+  },
+  {
+   "id": "5002",
+   "name": "Jazz (Air Canada Express)",
+   "reports": 716,
+   "groups": {
+    "declared_emergency": 45,
+    "landing_gear": 31,
+    "engine": 5,
+    "smoke_fire": 5,
+    "diversion": 75,
+    "rejected_takeoff": 31,
+    "hydraulic_flight_controls": 20,
+    "bird_strike": 124,
+    "turbulence": 7,
+    "medical": 17,
+    "gnss": 1
+   },
+   "iata": null
+  },
+  {
+   "id": "17903",
+   "name": "WestJet Encore",
+   "reports": 607,
+   "groups": {
+    "declared_emergency": 29,
+    "landing_gear": 29,
+    "engine": 6,
+    "smoke_fire": 2,
+    "diversion": 59,
+    "rejected_takeoff": 25,
+    "hydraulic_flight_controls": 10,
+    "bird_strike": 75,
+    "turbulence": 10,
+    "medical": 42,
+    "gnss": 1
+   },
+   "iata": null
+  },
+  {
+   "id": "5421",
+   "name": "Air France",
+   "reports": 293,
+   "groups": {
+    "declared_emergency": 2,
+    "diversion": 8,
+    "rejected_takeoff": 1,
+    "bird_strike": 2,
+    "turbulence": 13,
+    "medical": 8
+   },
+   "iata": null
+  },
+  {
+   "id": "17978",
+   "name": "Air Canada Rouge",
+   "reports": 249,
+   "groups": {
+    "declared_emergency": 18,
+    "landing_gear": 1,
+    "engine": 3,
+    "smoke_fire": 7,
+    "diversion": 15,
+    "rejected_takeoff": 3,
+    "hydraulic_flight_controls": 5,
+    "bird_strike": 40,
+    "turbulence": 1,
+    "medical": 23
+   },
+   "iata": null
+  },
+  {
+   "id": "4881",
+   "name": "United Airlines",
+   "reports": 229,
+   "groups": {
+    "declared_emergency": 4,
+    "engine": 3,
+    "diversion": 34,
+    "rejected_takeoff": 1,
+    "hydraulic_flight_controls": 2,
+    "bird_strike": 3,
+    "turbulence": 5,
+    "medical": 26,
+    "gnss": 16
+   },
+   "iata": null
+  },
+  {
+   "id": "14941",
+   "name": "Flair Airlines",
+   "reports": 211,
+   "groups": {
+    "declared_emergency": 5,
+    "landing_gear": 2,
+    "diversion": 7,
+    "rejected_takeoff": 2,
+    "bird_strike": 26,
+    "turbulence": 1,
+    "medical": 29
+   },
+   "iata": null
+  },
+  {
+   "id": "624",
+   "name": "Delta Air Lines",
+   "reports": 209,
+   "groups": {
+    "declared_emergency": 11,
+    "landing_gear": 1,
+    "engine": 5,
+    "smoke_fire": 3,
+    "diversion": 30,
+    "rejected_takeoff": 2,
+    "bird_strike": 2,
+    "turbulence": 1,
+    "medical": 14
+   },
+   "iata": null
+  },
+  {
+   "id": "2659",
+   "name": "PAL Airlines",
+   "reports": 164,
+   "groups": {
+    "declared_emergency": 5,
+    "landing_gear": 12,
+    "engine": 2,
+    "diversion": 45,
+    "rejected_takeoff": 16,
+    "hydraulic_flight_controls": 7,
+    "bird_strike": 12,
+    "medical": 13,
+    "gnss": 1
+   },
+   "iata": null
+  },
+  {
+   "id": "15150",
+   "name": "Etihad Airways",
+   "reports": 163,
+   "groups": {
+    "diversion": 1,
+    "turbulence": 1,
+    "medical": 1,
+    "gnss": 121
+   },
+   "iata": null
+  },
+  {
+   "id": "5311",
+   "name": "Air Transat",
+   "reports": 146,
+   "groups": {
+    "declared_emergency": 9,
+    "landing_gear": 5,
+    "engine": 1,
+    "smoke_fire": 1,
+    "diversion": 9,
+    "rejected_takeoff": 3,
+    "hydraulic_flight_controls": 1,
+    "bird_strike": 7,
+    "turbulence": 2,
+    "medical": 11
+   },
+   "iata": null
+  },
+  {
+   "id": "17640",
+   "name": "Qatar Airways",
+   "reports": 146,
+   "groups": {
+    "turbulence": 3,
+    "medical": 2,
+    "gnss": 81
+   },
+   "iata": null
+  },
+  {
+   "id": "15711",
+   "name": "Emirates",
+   "reports": 142,
+   "groups": {
+    "diversion": 2,
+    "turbulence": 2,
+    "medical": 2,
+    "gnss": 84
+   },
+   "iata": null
+  },
+  {
+   "id": "11674",
+   "name": "Cargojet",
+   "reports": 129,
+   "groups": {
+    "declared_emergency": 11,
+    "landing_gear": 7,
+    "engine": 5,
+    "smoke_fire": 1,
+    "diversion": 4,
+    "rejected_takeoff": 10,
+    "hydraulic_flight_controls": 6,
+    "bird_strike": 13,
+    "turbulence": 2
+   },
+   "iata": null
+  },
+  {
+   "id": "107",
+   "name": "Canadian North",
+   "reports": 121,
+   "groups": {
+    "declared_emergency": 11,
+    "landing_gear": 4,
+    "engine": 1,
+    "smoke_fire": 6,
+    "diversion": 31,
+    "rejected_takeoff": 7,
+    "hydraulic_flight_controls": 5,
+    "bird_strike": 7,
+    "medical": 18,
+    "gnss": 3
+   },
+   "iata": null
+  },
+  {
+   "id": "1861",
+   "name": "Perimeter Aviation",
+   "reports": 119,
+   "groups": {
+    "declared_emergency": 4,
+    "landing_gear": 3,
+    "engine": 4,
+    "diversion": 33,
+    "rejected_takeoff": 19,
+    "hydraulic_flight_controls": 7,
+    "bird_strike": 6,
+    "medical": 9
+   },
+   "iata": null
+  },
+  {
+   "id": "1298",
+   "name": "Lufthansa",
+   "reports": 98,
+   "groups": {
+    "declared_emergency": 2,
+    "diversion": 10,
+    "rejected_takeoff": 1,
+    "bird_strike": 2,
+    "turbulence": 2,
+    "medical": 10
+   },
+   "iata": null
+  },
+  {
+   "id": "2955",
+   "name": "Air Inuit",
+   "reports": 91,
+   "groups": {
+    "declared_emergency": 8,
+    "landing_gear": 6,
+    "engine": 1,
+    "diversion": 20,
+    "rejected_takeoff": 9,
+    "hydraulic_flight_controls": 7,
+    "bird_strike": 6,
+    "turbulence": 1,
+    "medical": 5
+   },
+   "iata": null
+  },
+  {
+   "id": "5412",
+   "name": "American Airlines",
+   "reports": 87,
+   "groups": {
+    "declared_emergency": 6,
+    "landing_gear": 2,
+    "smoke_fire": 1,
+    "diversion": 19,
+    "rejected_takeoff": 1,
+    "hydraulic_flight_controls": 4,
+    "bird_strike": 3,
+    "turbulence": 1,
+    "medical": 15,
+    "gnss": 23
+   },
+   "iata": null
+  },
+  {
+   "id": "15690",
+   "name": "Republic Airways",
+   "reports": 84,
+   "groups": {
+    "declared_emergency": 1,
+    "landing_gear": 2,
+    "diversion": 2,
+    "rejected_takeoff": 1,
+    "bird_strike": 4,
+    "medical": 4
+   },
+   "iata": null
+  },
+  {
+   "id": "358",
+   "name": "KLM",
+   "reports": 70,
+   "groups": {
+    "engine": 1,
+    "diversion": 4,
+    "bird_strike": 1,
+    "turbulence": 2,
+    "medical": 3
+   },
+   "iata": null
+  },
+  {
+   "id": "8741",
+   "name": "SkyWest Airlines",
+   "reports": 67,
+   "groups": {
+    "diversion": 1,
+    "rejected_takeoff": 3,
+    "hydraulic_flight_controls": 1,
+    "bird_strike": 6,
+    "medical": 1
+   },
+   "iata": null
+  },
+  {
+   "id": "3999",
+   "name": "Central Mountain Air",
+   "reports": 66,
+   "groups": {
+    "declared_emergency": 1,
+    "landing_gear": 2,
+    "diversion": 10,
+    "rejected_takeoff": 5,
+    "hydraulic_flight_controls": 2,
+    "bird_strike": 1
+   },
+   "iata": null
+  },
+  {
+   "id": "8982",
+   "name": "Air Creebec",
+   "reports": 65,
+   "groups": {
+    "declared_emergency": 2,
+    "landing_gear": 1,
+    "engine": 2,
+    "diversion": 10,
+    "rejected_takeoff": 5,
+    "hydraulic_flight_controls": 2,
+    "bird_strike": 8,
+    "medical": 5
+   },
+   "iata": null
+  },
+  {
+   "id": "17940",
+   "name": "Summit Air",
+   "reports": 63,
+   "groups": {
+    "declared_emergency": 3,
+    "landing_gear": 9,
+    "engine": 2,
+    "diversion": 21,
+    "rejected_takeoff": 5,
+    "hydraulic_flight_controls": 1,
+    "bird_strike": 2,
+    "medical": 1
+   },
+   "iata": null
+  },
+  {
+   "id": "15405",
+   "name": "Turkish Airlines",
+   "reports": 62,
+   "groups": {
+    "diversion": 12,
+    "turbulence": 3,
+    "medical": 12,
+    "gnss": 16
+   },
+   "iata": null
+  },
+  {
+   "id": "1487",
+   "name": "Calm Air",
+   "reports": 61,
+   "groups": {
+    "landing_gear": 2,
+    "engine": 1,
+    "smoke_fire": 1,
+    "diversion": 17,
+    "rejected_takeoff": 3,
+    "bird_strike": 4,
+    "medical": 4,
+    "gnss": 1
+   },
+   "iata": null
+  },
+  {
+   "id": "5430",
+   "name": "British Airways",
+   "reports": 60,
+   "groups": {
+    "declared_emergency": 4,
+    "engine": 2,
+    "smoke_fire": 1,
+    "diversion": 8,
+    "rejected_takeoff": 1,
+    "bird_strike": 1,
+    "turbulence": 13,
+    "medical": 10
+   },
+   "iata": null
+  },
+  {
+   "id": "1743",
+   "name": "Air India",
+   "reports": 26,
+   "groups": {
+    "diversion": 2,
+    "turbulence": 3,
+    "medical": 2,
+    "gnss": 3
+   },
+   "iata": "AI"
+  }
+ ],
+ "notable": [
+  {
+   "cadors": "2026U0057",
+   "date": "2026-11-12",
+   "name": "PAL Airlines",
+   "flight": "PVL411",
+   "aircraft": "Dehavilland Dhc-8-402",
+   "airport": null,
+   "phase": "En Route",
+   "damage": "No Damage",
+   "events": [
+    "Blown tire/wheel failure",
+    "Diversion"
+   ],
+   "groups": [
+    "diversion",
+    "landing_gear"
+   ]
+  },
+  {
+   "cadors": "2026A1429",
+   "date": "2026-08-25",
+   "name": "Swiss International Air Lines",
+   "flight": "SWR9G",
+   "aircraft": "Boeing 777-333Er",
+   "airport": null,
+   "phase": "En Route",
+   "damage": "No Damage",
+   "events": [
+    "Smoke/fumes - aircraft",
+    "Declared emergency/priority",
+    "Diversion"
+   ],
+   "groups": [
+    "declared_emergency",
+    "diversion",
+    "smoke_fire"
+   ]
+  },
+  {
+   "cadors": "2026Q3559",
+   "date": "2026-08-23",
+   "name": "Jazz (Air Canada Express)",
+   "flight": "JZA7903",
+   "aircraft": "Bombardier Cl-600-2D24 (Series 900)",
+   "airport": null,
+   "phase": "En Route",
+   "damage": "No Damage",
+   "events": [
+    "Declared emergency/priority",
+    "Engine - malfunction"
+   ],
+   "groups": [
+    "declared_emergency",
+    "engine"
+   ]
+  },
+  {
+   "cadors": "2026Q3558",
+   "date": "2026-08-23",
+   "name": "Air Canada",
+   "flight": "ACA374",
+   "aircraft": "Airbus Bd-500-1A11",
+   "airport": null,
+   "phase": "En Route",
+   "damage": "No Damage",
+   "events": [
+    "Brakes - other",
+    "Declared emergency/priority"
+   ],
+   "groups": [
+    "declared_emergency"
+   ]
+  },
+  {
+   "cadors": "2026A1402",
+   "date": "2026-08-23",
+   "name": "Air Canada Rouge",
+   "flight": "ROU1987",
+   "aircraft": "Airbus A319-114",
+   "airport": "CYQM",
+   "phase": "Taxi",
+   "damage": "No Damage",
+   "events": [
+    "Smoke/fumes - aircraft",
+    "Evacuation (aircraft)"
+   ],
+   "groups": [
+    "smoke_fire"
+   ]
+  },
+  {
+   "cadors": "2026O2769",
+   "date": "2026-08-22",
+   "name": "North Star Air",
+   "flight": "BF708",
+   "aircraft": "Pilatus Pc-12/45",
+   "airport": "CYPL",
+   "phase": "Takeoff",
+   "damage": "No Damage",
+   "events": [
+    "Fuel - other",
+    "Declared emergency/priority",
+    "Diversion"
+   ],
+   "groups": [
+    "declared_emergency",
+    "diversion"
+   ]
+  },
+  {
+   "cadors": "2026Q3518",
+   "date": "2026-08-21",
+   "name": "Nav Canada",
+   "flight": "NVC202",
+   "aircraft": "Bombardier Cl-600-2B19 (Series 100)",
+   "airport": null,
+   "phase": "En Route",
+   "damage": "No Damage",
+   "events": [
+    "Fuel - other",
+    "Declared emergency/priority",
+    "Diversion"
+   ],
+   "groups": [
+    "declared_emergency",
+    "diversion"
+   ]
+  },
+  {
+   "cadors": "2026P2751",
+   "date": "2026-08-21",
+   "name": "Air Canada",
+   "flight": "ACA04",
+   "aircraft": "Boeing 787-9",
+   "airport": null,
+   "phase": "En Route",
+   "damage": "No Damage",
+   "events": [
+    "Medical emergency",
+    "Declared emergency/priority"
+   ],
+   "groups": [
+    "declared_emergency",
+    "medical"
+   ]
+  },
+  {
+   "cadors": "2026O2762",
+   "date": "2026-08-21",
+   "name": "Provincial Aerospace",
+   "flight": "SPR812",
+   "aircraft": "Beech 1900D",
+   "airport": "CYQT",
+   "phase": "Landing",
+   "damage": "No Damage",
+   "events": [
+    "Hydraulic problem"
+   ],
+   "groups": [
+    "hydraulic_flight_controls"
+   ]
+  },
+  {
+   "cadors": "2026P2712",
+   "date": "2026-08-18",
+   "name": "WestJet",
+   "flight": "WJA1601",
+   "aircraft": "Boeing 737-800",
+   "airport": "CYVR",
+   "phase": "Approach",
+   "damage": "No Damage",
+   "events": [
+    "Missed approach/Go-around",
+    "Landing gear"
+   ],
+   "groups": [
+    "landing_gear"
+   ]
+  },
+  {
+   "cadors": "2026A1366",
+   "date": "2026-08-18",
+   "name": "PAL Airlines",
+   "flight": "PVL7685",
+   "aircraft": "Dehavilland Dhc-8-402",
+   "airport": "CYHZ",
+   "phase": "En Route",
+   "damage": "No Damage",
+   "events": [
+    "Mechanical/technical malfunction of aircraft - other",
+    "Engine failure",
+    "Declared emergency/priority"
+   ],
+   "groups": [
+    "declared_emergency",
+    "engine"
+   ]
+  },
+  {
+   "cadors": "2026P2669",
+   "date": "2026-08-17",
+   "name": "Air France",
+   "flight": "AFR374F",
+   "aircraft": "Airbus A350-900",
+   "airport": null,
+   "phase": "En Route",
+   "damage": "No Damage",
+   "events": [
+    "Medical emergency",
+    "Declared emergency/priority"
+   ],
+   "groups": [
+    "declared_emergency",
+    "medical"
+   ]
+  },
+  {
+   "cadors": "2026C4905",
+   "date": "2026-08-17",
+   "name": "Air Canada",
+   "flight": "ACA548",
+   "aircraft": "Boeing 787-9",
+   "airport": null,
+   "phase": "En Route",
+   "damage": "No Damage",
+   "events": [
+    "Smoke/fumes - aircraft",
+    "Diversion",
+    "Declared emergency/priority"
+   ],
+   "groups": [
+    "declared_emergency",
+    "diversion",
+    "smoke_fire"
+   ]
+  },
+  {
+   "cadors": "2026C4904",
+   "date": "2026-08-17",
+   "name": "Air Tindi",
+   "flight": "TIN240",
+   "aircraft": "Dehavilland Dhc-8-102",
+   "airport": "CYHY",
+   "phase": "Approach",
+   "damage": "No Damage",
+   "events": [
+    "Engine - malfunction",
+    "Diversion"
+   ],
+   "groups": [
+    "diversion",
+    "engine"
+   ]
+  },
+  {
+   "cadors": "2026C4698",
+   "date": "2026-08-16",
+   "name": "Perimeter Aviation",
+   "flight": "PAG109",
+   "aircraft": "Dehavilland Dhc-8-314",
+   "airport": "CYWG",
+   "phase": "Initial Climb",
+   "damage": "No Damage",
+   "events": [
+    "Flight control systems (ailerons, rudder, rotors, flaps, main, tail)",
+    "Diversion"
+   ],
+   "groups": [
+    "diversion",
+    "hydraulic_flight_controls"
+   ]
+  },
+  {
+   "cadors": "2026C4832",
+   "date": "2026-08-15",
+   "name": "WestJet Encore",
+   "flight": "WEN3460",
+   "aircraft": "Dehavilland Dhc-8-402",
+   "airport": null,
+   "phase": "Approach",
+   "damage": "No Damage",
+   "events": [
+    "Windshield/window (aircraft)",
+    "Declared emergency/priority"
+   ],
+   "groups": [
+    "declared_emergency"
+   ]
+  },
+  {
+   "cadors": "2026C4821",
+   "date": "2026-08-15",
+   "name": "Canadian North",
+   "flight": "AKT677",
+   "aircraft": "Atr-Gie Atr 42-500",
+   "airport": "CYZF",
+   "phase": "Standing",
+   "damage": "No Damage",
+   "events": [
+    "Smoke/fumes - aircraft"
+   ],
+   "groups": [
+    "smoke_fire"
+   ]
+  },
+  {
+   "cadors": "2026O2617",
+   "date": "2026-08-14",
+   "name": "Porter Airlines",
+   "flight": "POE478",
+   "aircraft": "Embraer Erj 190-400",
+   "airport": "CYHM",
+   "phase": "Landing",
+   "damage": "No Damage",
+   "events": [
+    "Hydraulic problem"
+   ],
+   "groups": [
+    "hydraulic_flight_controls"
+   ]
+  },
+  {
+   "cadors": "2026C4816",
+   "date": "2026-08-14",
+   "name": "WestJet",
+   "flight": "WJA130",
+   "aircraft": "Boeing 737-8",
+   "airport": "CYYC",
+   "phase": "Approach",
+   "damage": "No Damage",
+   "events": [
+    "Landing gear",
+    "Missed approach/Go-around"
+   ],
+   "groups": [
+    "landing_gear"
+   ]
+  },
+  {
+   "cadors": "2026C4800",
+   "date": "2026-08-14",
+   "name": "WestJet",
+   "flight": "WJA755",
+   "aircraft": "Boeing 737-8",
+   "airport": "CYQR",
+   "phase": "Landing",
+   "damage": "No Damage",
+   "events": [
+    "Engine shut down",
+    "Declared emergency/priority"
+   ],
+   "groups": [
+    "declared_emergency",
+    "engine"
+   ]
+  },
+  {
+   "cadors": "2026O2615",
+   "date": "2026-08-13",
+   "name": "Delta Air Lines",
+   "flight": "DAL2468",
+   "aircraft": "Boeing 737",
+   "airport": "CYYZ",
+   "phase": "Takeoff",
+   "damage": "No Damage",
+   "events": [
+    "Brakes - overheated",
+    "Blown tire/wheel failure",
+    "Evacuation (aircraft)"
+   ],
+   "groups": [
+    "landing_gear"
+   ]
+  },
+  {
+   "cadors": "2026Q3262",
+   "date": "2026-08-12",
+   "name": "PAL Airlines",
+   "flight": "PVL834",
+   "aircraft": "Dehavilland Dhc-8-402",
+   "airport": "CYQB",
+   "phase": "Takeoff",
+   "damage": "No Damage",
+   "events": [
+    "Mechanical/technical malfunction of aircraft - other",
+    "Declared emergency/priority"
+   ],
+   "groups": [
+    "declared_emergency"
+   ]
+  },
+  {
+   "cadors": "2026C4756",
+   "date": "2026-08-11",
+   "name": "Porter Airlines",
+   "flight": "POE269",
+   "aircraft": "Embraer Erj 190-400",
+   "airport": "CYYC",
+   "phase": "Taxi",
+   "damage": "No Damage",
+   "events": [
+    "Brakes - overheated",
+    "Declared emergency/priority"
+   ],
+   "groups": [
+    "declared_emergency"
+   ]
+  },
+  {
+   "cadors": "2026C4733",
+   "date": "2026-08-11",
+   "name": "Central Mountain Air",
+   "flight": "GLR8130",
+   "aircraft": "Dehavilland Dhc-8-311",
+   "airport": "CYYC",
+   "phase": "Takeoff",
+   "damage": "No Damage",
+   "events": [
+    "Diversion",
+    "Landing gear"
+   ],
+   "groups": [
+    "diversion",
+    "landing_gear"
+   ]
+  },
+  {
+   "cadors": "2026P2559",
+   "date": "2026-08-09",
+   "name": "Helijet International",
+   "flight": "JBA987",
+   "aircraft": "Sikorsky S-76A",
+   "airport": "CYVR",
+   "phase": "En Route",
+   "damage": "No Damage",
+   "events": [
+    "Mechanical/technical malfunction of aircraft - other",
+    "Engine failure",
+    "Declared emergency/priority",
+    "Diversion"
+   ],
+   "groups": [
+    "declared_emergency",
+    "diversion",
+    "engine"
+   ]
+  },
+  {
+   "cadors": "2026P2527",
+   "date": "2026-08-07",
+   "name": "Flair Airlines",
+   "flight": "FLE703",
+   "aircraft": "Boeing 737-8",
+   "airport": null,
+   "phase": "En Route",
+   "damage": "No Damage",
+   "events": [
+    "Medical emergency",
+    "Declared emergency/priority"
+   ],
+   "groups": [
+    "declared_emergency",
+    "medical"
+   ]
+  },
+  {
+   "cadors": "2026C4634",
+   "date": "2026-08-07",
+   "name": "Sunwest Aviation",
+   "flight": "CNK214",
+   "aircraft": "Beech 1900",
+   "airport": null,
+   "phase": "Takeoff",
+   "damage": "No Damage",
+   "events": [
+    "Landing gear"
+   ],
+   "groups": [
+    "landing_gear"
+   ]
+  },
+  {
+   "cadors": "2026A1228",
+   "date": "2026-08-07",
+   "name": "PAL Airlines",
+   "flight": "PVL7714",
+   "aircraft": "Dehavilland Dhc-8-402",
+   "airport": "CYFC",
+   "phase": "Approach",
+   "damage": "No Damage",
+   "events": [
+    "Flight control systems (ailerons, rudder, rotors, flaps, main, tail)",
+    "Missed approach/Go-around"
+   ],
+   "groups": [
+    "hydraulic_flight_controls"
+   ]
+  },
+  {
+   "cadors": "2026O2515",
+   "date": "2026-08-06",
+   "name": "Netjets Aviation",
+   "flight": "EJA425",
+   "aircraft": "Embraer Emb-505",
+   "airport": "CYQA",
+   "phase": "Approach",
+   "damage": "No Damage",
+   "events": [
+    "Missed approach/Go-around",
+    "Flight control systems (ailerons, rudder, rotors, flaps, main, tail)",
+    "Diversion"
+   ],
+   "groups": [
+    "diversion",
+    "hydraulic_flight_controls"
+   ]
+  },
+  {
+   "cadors": "2026O2508",
+   "date": "2026-08-06",
+   "name": "Delta Air Lines",
+   "flight": "DAL2886",
+   "aircraft": "Airbus A321-271Nx",
+   "airport": null,
+   "phase": "En Route",
+   "damage": "No Damage",
+   "events": [
+    "Engine - malfunction",
+    "Declared emergency/priority",
+    "Diversion"
+   ],
+   "groups": [
+    "declared_emergency",
+    "diversion",
+    "engine"
+   ]
+  },
+  {
+   "cadors": "2026O2530",
+   "date": "2026-08-05",
+   "name": "Porter Airlines",
+   "flight": "POE448",
+   "aircraft": "Embraer Erj 190-400",
+   "airport": "CYOW",
+   "phase": "Landing",
+   "damage": "No Damage",
+   "events": [
+    "Blown tire/wheel failure"
+   ],
+   "groups": [
+    "landing_gear"
+   ]
+  },
+  {
+   "cadors": "2026O2497",
+   "date": "2026-08-05",
+   "name": "Porter Airlines",
+   "flight": "POE422",
+   "aircraft": "Embraer Erj 190-400",
+   "airport": null,
+   "phase": "En Route",
+   "damage": "No Damage",
+   "events": [
+    "Hydraulic problem",
+    "Declared emergency/priority"
+   ],
+   "groups": [
+    "declared_emergency",
+    "hydraulic_flight_controls"
+   ]
+  },
+  {
+   "cadors": "2026C4581",
+   "date": "2026-08-04",
+   "name": "Canadian North",
+   "flight": "AKT882",
+   "aircraft": "Aerospatiale/Aeritalia Atr 42-500",
+   "airport": null,
+   "phase": "Unknown",
+   "damage": "No Damage",
+   "events": [
+    "Medical emergency",
+    "Diversion",
+    "Declared emergency/priority"
+   ],
+   "groups": [
+    "declared_emergency",
+    "diversion",
+    "medical"
+   ]
+  },
+  {
+   "cadors": "2026A1279",
+   "date": "2026-08-04",
+   "name": "American Airlines",
+   "flight": "AAL755",
+   "aircraft": "Boeing 787-9",
+   "airport": null,
+   "phase": "En Route",
+   "damage": "No Damage",
+   "events": [
+    "Medical emergency",
+    "Declared emergency/priority",
+    "Diversion"
+   ],
+   "groups": [
+    "declared_emergency",
+    "diversion",
+    "medical"
+   ]
+  },
+  {
+   "cadors": "2026P2436",
+   "date": "2026-08-01",
+   "name": "Jazz (Air Canada Express)",
+   "flight": "JZA8169",
+   "aircraft": "Dehavilland Dhc-8-400",
+   "airport": "CYYJ",
+   "phase": "Approach",
+   "damage": "No Damage",
+   "events": [
+    "Landing gear",
+    "Missed approach/Go-around"
+   ],
+   "groups": [
+    "landing_gear"
+   ]
+  },
+  {
+   "cadors": "2026O2388",
+   "date": "2026-08-01",
+   "name": "Lufthansa",
+   "flight": "DLH2P",
+   "aircraft": "Airbus A350-900",
+   "airport": null,
+   "phase": "En Route",
+   "damage": "No Damage",
+   "events": [
+    "Declared emergency/priority",
+    "Diversion"
+   ],
+   "groups": [
+    "declared_emergency",
+    "diversion"
+   ]
+  },
+  {
+   "cadors": "2026O2257",
+   "date": "2026-08-01",
+   "name": "Porter Airlines",
+   "flight": "PTR2339",
+   "aircraft": "Dehavilland Dhc-8-402",
+   "airport": "CYOW",
+   "phase": "Pushback/Towing",
+   "damage": "No Damage",
+   "events": [
+    "Smoke/fumes - aircraft"
+   ],
+   "groups": [
+    "smoke_fire"
+   ]
+  },
+  {
+   "cadors": "2026Q3038",
+   "date": "2026-07-31",
+   "name": "Jazz (Air Canada Express)",
+   "flight": "JZA8096",
+   "aircraft": "Bombardier Cl600 2D24 (Rj900)",
+   "airport": "CYUL",
+   "phase": "En Route",
+   "damage": "No Damage",
+   "events": [
+    "Flight control systems (ailerons, rudder, rotors, flaps, main, tail)",
+    "Aircraft navigation/communication equipment",
+    "Declared emergency/priority",
+    "Diversion"
+   ],
+   "groups": [
+    "declared_emergency",
+    "diversion",
+    "hydraulic_flight_controls"
+   ]
+  },
+  {
+   "cadors": "2026P2290",
+   "date": "2026-07-31",
+   "name": "Jazz (Air Canada Express)",
+   "flight": "JZA8366",
+   "aircraft": "Dehavilland - Can Dhc 8 401",
+   "airport": null,
+   "phase": "En Route",
+   "damage": "No Damage",
+   "events": [
+    "Hydraulic problem",
+    "Declared emergency/priority",
+    "Diversion"
+   ],
+   "groups": [
+    "declared_emergency",
+    "diversion",
+    "hydraulic_flight_controls"
+   ]
+  },
+  {
+   "cadors": "2026P2194",
+   "date": "2026-07-31",
+   "name": "WestJet Encore",
+   "flight": "WEN3702",
+   "aircraft": "Dehavilland Dhc-8-402",
+   "airport": "CYVR",
+   "phase": "Approach",
+   "damage": "No Damage",
+   "events": [
+    "Landing gear",
+    "Missed approach/Go-around"
+   ],
+   "groups": [
+    "landing_gear"
+   ]
+  }
+ ],
  "site_airlines": {
-  "AI": []
+  "AI": [
+   {
+    "cadors": "2026P2689",
+    "date": "2026-08-17",
+    "name": "Air India",
+    "flight": "AIC186",
+    "aircraft": "Boeing 777 300 Series",
+    "airport": null,
+    "phase": "En Route",
+    "damage": "No Damage",
+    "events": [
+     "Medical emergency",
+     "Diversion"
+    ],
+    "groups": [
+     "diversion",
+     "medical"
+    ]
+   },
+   {
+    "cadors": "2026C4925",
+    "date": "2026-08-17",
+    "name": "Air India",
+    "flight": "AIC186",
+    "aircraft": "Boeing 777 300 Series",
+    "airport": null,
+    "phase": "En Route",
+    "damage": "No Damage",
+    "events": [
+     "Medical emergency",
+     "Fuel - dumping",
+     "Diversion"
+    ],
+    "groups": [
+     "diversion",
+     "medical"
+    ]
+   },
+   {
+    "cadors": "2026P2476",
+    "date": "2026-07-31",
+    "name": "Air India",
+    "flight": "AIC185",
+    "aircraft": "Boeing 777-333Er",
+    "airport": "CYVR",
+    "phase": "Approach",
+    "damage": "No Damage",
+    "events": [
+     "Conflict - potential"
+    ],
+    "groups": []
+   },
+   {
+    "cadors": "2026P2133",
+    "date": "2026-07-20",
+    "name": "Air India",
+    "flight": "AIC186",
+    "aircraft": "Boeing 777 300 Series",
+    "airport": null,
+    "phase": "En Route",
+    "damage": "No Damage",
+    "events": [
+     "TCAS alert"
+    ],
+    "groups": []
+   },
+   {
+    "cadors": "2026A0792",
+    "date": "2026-05-29",
+    "name": "Air India",
+    "flight": "AIC116",
+    "aircraft": "Boeing 777-333Er",
+    "airport": null,
+    "phase": "En Route",
+    "damage": "No Damage",
+    "events": [
+     "Weather - clear air turbulence (CAT)/turbulence"
+    ],
+    "groups": [
+     "turbulence"
+    ]
+   },
+   {
+    "cadors": "2026O1380",
+    "date": "2026-05-21",
+    "name": "Air India",
+    "flight": "AIC187",
+    "aircraft": "Boeing 777-333Er",
+    "airport": "CYYZ",
+    "phase": "Approach",
+    "damage": "No Damage",
+    "events": [
+     "Navigation error",
+     "Conflict - potential"
+    ],
+    "groups": []
+   },
+   {
+    "cadors": "2026A0676",
+    "date": "2026-05-07",
+    "name": "Air India",
+    "flight": "AIC102",
+    "aircraft": "Airbus A350-900",
+    "airport": null,
+    "phase": "En Route",
+    "damage": "No Damage",
+    "events": [
+     "Weather - clear air turbulence (CAT)/turbulence"
+    ],
+    "groups": [
+     "turbulence"
+    ]
+   },
+   {
+    "cadors": "2026P0811",
+    "date": "2026-04-10",
+    "name": "Air India",
+    "flight": "AIC185",
+    "aircraft": "Boeing 777-333Er",
+    "airport": null,
+    "phase": "En Route",
+    "damage": "No Damage",
+    "events": [
+     "Disruptive passenger"
+    ],
+    "groups": []
+   },
+   {
+    "cadors": "2026O0658",
+    "date": "2026-03-11",
+    "name": "Air India",
+    "flight": "AIC188",
+    "aircraft": "Boeing 777 300 Series",
+    "airport": null,
+    "phase": "Initial Climb",
+    "damage": "No Damage",
+    "events": [
+     "Navigation error"
+    ],
+    "groups": []
+   },
+   {
+    "cadors": "2026P0279",
+    "date": "2026-02-09",
+    "name": "Air India",
+    "flight": "AIC185",
+    "aircraft": "Boeing 777 300 Series",
+    "airport": "CYVR",
+    "phase": "Approach",
+    "damage": "No Damage",
+    "events": [
+     "Missed approach/Go-around"
+    ],
+    "groups": []
+   },
+   {
+    "cadors": "2026O0071",
+    "date": "2026-01-08",
+    "name": "Air India",
+    "flight": "AIC187",
+    "aircraft": "Boeing 777 300 Series",
+    "airport": "CYYZ",
+    "phase": "Landing",
+    "damage": "No Damage",
+    "events": [],
+    "groups": []
+   },
+   {
+    "cadors": "2026P0025",
+    "date": "2026-01-03",
+    "name": "Air India",
+    "flight": "AIC185",
+    "aircraft": "Boeing 777-333Er",
+    "airport": "CYVR",
+    "phase": "Taxi",
+    "damage": "No Damage",
+    "events": [
+     "Other operational incident"
+    ],
+    "groups": []
+   },
+   {
+    "cadors": "2026A0015",
+    "date": "2026-01-03",
+    "name": "Air India",
+    "flight": "AIC119",
+    "aircraft": "Boeing 777-333Er",
+    "airport": null,
+    "phase": "En Route",
+    "damage": "No Damage",
+    "events": [
+     "Loss of Global Navigation Satellite System (GNSS) or GNSS Anomalies"
+    ],
+    "groups": [
+     "gnss"
+    ]
+   },
+   {
+    "cadors": "2025O3647",
+    "date": "2025-12-27",
+    "name": "Air India",
+    "flight": "AIC187",
+    "aircraft": "Boeing 777 300 Series",
+    "airport": "CYYZ",
+    "phase": "Approach",
+    "damage": "No Damage",
+    "events": [
+     "Missed approach/Go-around"
+    ],
+    "groups": []
+   },
+   {
+    "cadors": "2025O3711",
+    "date": "2025-12-27",
+    "name": "Air India",
+    "flight": "AIC187",
+    "aircraft": "Boeing 777 300 Series",
+    "airport": "CYYZ",
+    "phase": "Approach",
+    "damage": "No Damage",
+    "events": [
+     "Missed approach/Go-around"
+    ],
+    "groups": []
+   }
+  ]
  },
- "collected_at": "2026-12-09T12:52:17+00:00"
+ "collected_at": "2026-12-10T15:26:18+00:00"
 }
