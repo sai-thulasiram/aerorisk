@@ -10,7 +10,7 @@
   "to": "2026-08-31"
  },
  "data_through": "2026-08-31",
- "reports": 9489,
+ "reports": 9490,
  "groups": {
   "declared_emergency": 342,
   "landing_gear": 203,
@@ -241,7 +241,7 @@
   },
   {
    "month": "2026-08",
-   "reports": 795,
+   "reports": 796,
    "declared_emergency": 20,
    "landing_gear": 7,
    "engine": 6,
@@ -272,7 +272,7 @@
   {
    "id": "8893",
    "name": "WestJet",
-   "reports": 1016,
+   "reports": 1017,
    "groups": {
     "declared_emergency": 34,
     "landing_gear": 13,
@@ -288,7 +288,7 @@
    "iata": null
   },
   {
-   "id": "15266",
+   "id": "19543",
    "name": "Porter Airlines",
    "reports": 734,
    "groups": {
@@ -1462,24 +1462,6 @@
  "site_airlines": {
   "AI": [
    {
-    "cadors": "2026P2689",
-    "date": "2026-08-17",
-    "name": "Air India",
-    "flight": "AIC186",
-    "aircraft": "Boeing 777 300 Series",
-    "airport": null,
-    "phase": "En Route",
-    "damage": "No Damage",
-    "events": [
-     "Medical emergency",
-     "Diversion"
-    ],
-    "groups": [
-     "diversion",
-     "medical"
-    ]
-   },
-   {
     "cadors": "2026C4925",
     "date": "2026-08-17",
     "name": "Air India",
@@ -1491,6 +1473,24 @@
     "events": [
      "Medical emergency",
      "Fuel - dumping",
+     "Diversion"
+    ],
+    "groups": [
+     "diversion",
+     "medical"
+    ]
+   },
+   {
+    "cadors": "2026P2689",
+    "date": "2026-08-17",
+    "name": "Air India",
+    "flight": "AIC186",
+    "aircraft": "Boeing 777 300 Series",
+    "airport": null,
+    "phase": "En Route",
+    "damage": "No Damage",
+    "events": [
+     "Medical emergency",
      "Diversion"
     ],
     "groups": [
@@ -1628,20 +1628,6 @@
     "groups": []
    },
    {
-    "cadors": "2026P0025",
-    "date": "2026-01-03",
-    "name": "Air India",
-    "flight": "AIC185",
-    "aircraft": "Boeing 777-333Er",
-    "airport": "CYVR",
-    "phase": "Taxi",
-    "damage": "No Damage",
-    "events": [
-     "Other operational incident"
-    ],
-    "groups": []
-   },
-   {
     "cadors": "2026A0015",
     "date": "2026-01-03",
     "name": "Air India",
@@ -1658,16 +1644,16 @@
     ]
    },
    {
-    "cadors": "2025O3647",
-    "date": "2025-12-27",
+    "cadors": "2026P0025",
+    "date": "2026-01-03",
     "name": "Air India",
-    "flight": "AIC187",
-    "aircraft": "Boeing 777 300 Series",
-    "airport": "CYYZ",
-    "phase": "Approach",
+    "flight": "AIC185",
+    "aircraft": "Boeing 777-333Er",
+    "airport": "CYVR",
+    "phase": "Taxi",
     "damage": "No Damage",
     "events": [
-     "Missed approach/Go-around"
+     "Other operational incident"
     ],
     "groups": []
    },
@@ -1684,8 +1670,22 @@
      "Missed approach/Go-around"
     ],
     "groups": []
+   },
+   {
+    "cadors": "2025O3647",
+    "date": "2025-12-27",
+    "name": "Air India",
+    "flight": "AIC187",
+    "aircraft": "Boeing 777 300 Series",
+    "airport": "CYYZ",
+    "phase": "Approach",
+    "damage": "No Damage",
+    "events": [
+     "Missed approach/Go-around"
+    ],
+    "groups": []
    }
   ]
  },
- "collected_at": "2026-12-10T15:26:18+00:00"
+ "collected_at": "2026-12-11T16:28:52+00:00"
 }
