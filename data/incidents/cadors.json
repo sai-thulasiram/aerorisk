@@ -10,7 +10,7 @@
   "to": "2026-08-31"
  },
  "data_through": "2026-08-31",
- "reports": 9523,
+ "reports": 9527,
  "groups": {
   "declared_emergency": 342,
   "landing_gear": 203,
@@ -232,7 +232,7 @@
   },
   {
    "month": "2026-07",
-   "reports": 949,
+   "reports": 951,
    "declared_emergency": 29,
    "landing_gear": 21,
    "engine": 5,
@@ -241,7 +241,7 @@
   },
   {
    "month": "2026-08",
-   "reports": 831,
+   "reports": 833,
    "declared_emergency": 20,
    "landing_gear": 7,
    "engine": 6,
@@ -272,7 +272,7 @@
   {
    "id": "8893",
    "name": "WestJet",
-   "reports": 1026,
+   "reports": 1027,
    "groups": {
     "declared_emergency": 34,
     "landing_gear": 13,
@@ -360,7 +360,7 @@
   {
    "id": "17978",
    "name": "Air Canada Rouge",
-   "reports": 250,
+   "reports": 251,
    "groups": {
     "declared_emergency": 18,
     "landing_gear": 1,
@@ -1687,5 +1687,5 @@
    }
   ]
  },
- "collected_at": "2026-12-14T15:45:30+00:00"
+ "collected_at": "2026-12-15T20:23:28+00:00"
 }
