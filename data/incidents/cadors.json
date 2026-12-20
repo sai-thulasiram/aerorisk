@@ -10,23 +10,23 @@
   "to": "2026-08-31"
  },
  "data_through": "2026-08-31",
- "reports": 9521,
+ "reports": 9536,
  "groups": {
-  "declared_emergency": 342,
+  "declared_emergency": 345,
   "landing_gear": 203,
   "engine": 77,
-  "smoke_fire": 56,
-  "diversion": 825,
+  "smoke_fire": 57,
+  "diversion": 827,
   "rejected_takeoff": 295,
   "hydraulic_flight_controls": 144,
-  "bird_strike": 782,
-  "turbulence": 180,
-  "medical": 643,
+  "bird_strike": 784,
+  "turbulence": 182,
+  "medical": 644,
   "gnss": 427
  },
  "declared_emergencies": {
-  "count": 342,
-  "no_damage": 339,
+  "count": 345,
+  "no_damage": 342,
   "fatal": 0,
   "injured": 0
  },
@@ -223,7 +223,7 @@
   },
   {
    "month": "2026-06",
-   "reports": 836,
+   "reports": 837,
    "declared_emergency": 26,
    "landing_gear": 20,
    "engine": 10,
@@ -232,7 +232,7 @@
   },
   {
    "month": "2026-07",
-   "reports": 947,
+   "reports": 948,
    "declared_emergency": 29,
    "landing_gear": 21,
    "engine": 5,
@@ -241,11 +241,11 @@
   },
   {
    "month": "2026-08",
-   "reports": 843,
-   "declared_emergency": 20,
+   "reports": 856,
+   "declared_emergency": 23,
    "landing_gear": 7,
    "engine": 6,
-   "smoke_fire": 5,
+   "smoke_fire": 6,
    "hydraulic_flight_controls": 6
   }
  ],
@@ -253,13 +253,13 @@
   {
    "id": "5262",
    "name": "Air Canada",
-   "reports": 1351,
+   "reports": 1356,
    "groups": {
-    "declared_emergency": 55,
+    "declared_emergency": 56,
     "landing_gear": 13,
     "engine": 6,
     "smoke_fire": 10,
-    "diversion": 64,
+    "diversion": 65,
     "rejected_takeoff": 37,
     "hydraulic_flight_controls": 20,
     "bird_strike": 170,
@@ -327,7 +327,7 @@
   {
    "id": "17903",
    "name": "WestJet Encore",
-   "reports": 610,
+   "reports": 611,
    "groups": {
     "declared_emergency": 29,
     "landing_gear": 29,
@@ -336,7 +336,7 @@
     "diversion": 59,
     "rejected_takeoff": 25,
     "hydraulic_flight_controls": 10,
-    "bird_strike": 77,
+    "bird_strike": 78,
     "turbulence": 10,
     "medical": 42,
     "gnss": 1
@@ -360,13 +360,13 @@
   {
    "id": "17978",
    "name": "Air Canada Rouge",
-   "reports": 253,
+   "reports": 254,
    "groups": {
-    "declared_emergency": 18,
+    "declared_emergency": 19,
     "landing_gear": 1,
     "engine": 3,
-    "smoke_fire": 7,
-    "diversion": 15,
+    "smoke_fire": 8,
+    "diversion": 16,
     "rejected_takeoff": 3,
     "hydraulic_flight_controls": 5,
     "bird_strike": 40,
@@ -378,7 +378,7 @@
   {
    "id": "4881",
    "name": "United Airlines",
-   "reports": 229,
+   "reports": 230,
    "groups": {
     "declared_emergency": 4,
     "engine": 3,
@@ -427,7 +427,7 @@
   {
    "id": "2659",
    "name": "PAL Airlines",
-   "reports": 164,
+   "reports": 165,
    "groups": {
     "declared_emergency": 5,
     "landing_gear": 12,
@@ -579,7 +579,7 @@
   {
    "id": "5412",
    "name": "American Airlines",
-   "reports": 87,
+   "reports": 89,
    "groups": {
     "declared_emergency": 6,
     "landing_gear": 2,
@@ -588,7 +588,7 @@
     "rejected_takeoff": 1,
     "hydraulic_flight_controls": 4,
     "bird_strike": 3,
-    "turbulence": 1,
+    "turbulence": 2,
     "medical": 15,
     "gnss": 23
    },
@@ -693,6 +693,22 @@
    "iata": null
   },
   {
+   "id": "5430",
+   "name": "British Airways",
+   "reports": 62,
+   "groups": {
+    "declared_emergency": 5,
+    "engine": 2,
+    "smoke_fire": 1,
+    "diversion": 8,
+    "rejected_takeoff": 1,
+    "bird_strike": 1,
+    "turbulence": 13,
+    "medical": 11
+   },
+   "iata": null
+  },
+  {
    "id": "1487",
    "name": "Calm Air",
    "reports": 61,
@@ -705,22 +721,6 @@
     "bird_strike": 4,
     "medical": 4,
     "gnss": 1
-   },
-   "iata": null
-  },
-  {
-   "id": "5430",
-   "name": "British Airways",
-   "reports": 61,
-   "groups": {
-    "declared_emergency": 4,
-    "engine": 2,
-    "smoke_fire": 1,
-    "diversion": 8,
-    "rejected_takeoff": 1,
-    "bird_strike": 1,
-    "turbulence": 13,
-    "medical": 10
    },
    "iata": null
   },
@@ -754,6 +754,63 @@
    "groups": [
     "diversion",
     "landing_gear"
+   ]
+  },
+  {
+   "cadors": "2026P2899",
+   "date": "2026-08-29",
+   "name": "British Airways",
+   "flight": "BAW49+",
+   "aircraft": "Boeing 777 300 Series",
+   "airport": null,
+   "phase": "En Route",
+   "damage": "No Damage",
+   "events": [
+    "Declared emergency/priority",
+    "Medical emergency"
+   ],
+   "groups": [
+    "declared_emergency",
+    "medical"
+   ]
+  },
+  {
+   "cadors": "2026O2857",
+   "date": "2026-08-29",
+   "name": "Air Canada",
+   "flight": "ACA167",
+   "aircraft": "Airbus A320",
+   "airport": null,
+   "phase": "En Route",
+   "damage": "No Damage",
+   "events": [
+    "Mechanical/technical malfunction of aircraft - other",
+    "Declared emergency/priority",
+    "Diversion"
+   ],
+   "groups": [
+    "declared_emergency",
+    "diversion"
+   ]
+  },
+  {
+   "cadors": "2026C5234",
+   "date": "2026-08-29",
+   "name": "Air Canada Rouge",
+   "flight": "ROU2073",
+   "aircraft": "Boeing 737-8",
+   "airport": null,
+   "phase": "Initial Climb",
+   "damage": "No Damage",
+   "events": [
+    "Smoke/fumes - aircraft",
+    "Declared emergency/priority",
+    "Diversion"
+   ],
+   "groups": [
+    "declared_emergency",
+    "diversion",
+    "smoke_fire"
    ]
   },
   {
@@ -1399,64 +1456,6 @@
    "groups": [
     "smoke_fire"
    ]
-  },
-  {
-   "cadors": "2026Q3038",
-   "date": "2026-07-31",
-   "name": "Jazz (Air Canada Express)",
-   "flight": "JZA8096",
-   "aircraft": "Bombardier Cl600 2D24 (Rj900)",
-   "airport": "CYUL",
-   "phase": "En Route",
-   "damage": "No Damage",
-   "events": [
-    "Flight control systems (ailerons, rudder, rotors, flaps, main, tail)",
-    "Aircraft navigation/communication equipment",
-    "Declared emergency/priority",
-    "Diversion"
-   ],
-   "groups": [
-    "declared_emergency",
-    "diversion",
-    "hydraulic_flight_controls"
-   ]
-  },
-  {
-   "cadors": "2026P2290",
-   "date": "2026-07-31",
-   "name": "Jazz (Air Canada Express)",
-   "flight": "JZA8366",
-   "aircraft": "Dehavilland - Can Dhc 8 401",
-   "airport": null,
-   "phase": "En Route",
-   "damage": "No Damage",
-   "events": [
-    "Hydraulic problem",
-    "Declared emergency/priority",
-    "Diversion"
-   ],
-   "groups": [
-    "declared_emergency",
-    "diversion",
-    "hydraulic_flight_controls"
-   ]
-  },
-  {
-   "cadors": "2026P2194",
-   "date": "2026-07-31",
-   "name": "WestJet Encore",
-   "flight": "WEN3702",
-   "aircraft": "Dehavilland Dhc-8-402",
-   "airport": "CYVR",
-   "phase": "Approach",
-   "damage": "No Damage",
-   "events": [
-    "Landing gear",
-    "Missed approach/Go-around"
-   ],
-   "groups": [
-    "landing_gear"
-   ]
   }
  ],
  "site_airlines": {
@@ -1687,5 +1686,5 @@
    }
   ]
  },
- "collected_at": "2026-12-19T06:21:16+00:00"
+ "collected_at": "2026-12-20T06:28:17+00:00"
 }
