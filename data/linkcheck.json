@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-14T15:48:24+00:00",
+ "checked_at": "2026-12-21T07:23:04+00:00",
  "broken": 1,
  "results": [
   {
@@ -119,20 +119,20 @@
   {
    "name": "SG:checkin",
    "url": "https://www.spicejet.com/",
-   "status": "unverified",
-   "http": null
+   "status": "ok",
+   "http": 200
   },
   {
    "name": "SG:checkin_source",
    "url": "https://corporate.spicejet.com/AirTravelBaggageFaq.aspx",
-   "status": "unverified",
-   "http": null
+   "status": "ok",
+   "http": 200
   },
   {
    "name": "SG:baggage",
    "url": "https://corporate.spicejet.com/Baggage.aspx",
-   "status": "unverified",
-   "http": null
+   "status": "ok",
+   "http": 200
   },
   {
    "name": "FR:checkin",
