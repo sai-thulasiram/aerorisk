@@ -10,7 +10,7 @@
   "to": "2026-08-31"
  },
  "data_through": "2026-08-31",
- "reports": 9536,
+ "reports": 9547,
  "groups": {
   "declared_emergency": 345,
   "landing_gear": 203,
@@ -19,7 +19,7 @@
   "diversion": 827,
   "rejected_takeoff": 295,
   "hydraulic_flight_controls": 144,
-  "bird_strike": 784,
+  "bird_strike": 785,
   "turbulence": 182,
   "medical": 644,
   "gnss": 427
@@ -223,7 +223,7 @@
   },
   {
    "month": "2026-06",
-   "reports": 837,
+   "reports": 839,
    "declared_emergency": 26,
    "landing_gear": 20,
    "engine": 10,
@@ -232,7 +232,7 @@
   },
   {
    "month": "2026-07",
-   "reports": 948,
+   "reports": 951,
    "declared_emergency": 29,
    "landing_gear": 21,
    "engine": 5,
@@ -241,7 +241,7 @@
   },
   {
    "month": "2026-08",
-   "reports": 856,
+   "reports": 862,
    "declared_emergency": 23,
    "landing_gear": 7,
    "engine": 6,
@@ -253,7 +253,7 @@
   {
    "id": "5262",
    "name": "Air Canada",
-   "reports": 1356,
+   "reports": 1357,
    "groups": {
     "declared_emergency": 56,
     "landing_gear": 13,
@@ -288,7 +288,7 @@
    "iata": null
   },
   {
-   "id": "15266",
+   "id": "19543",
    "name": "Porter Airlines",
    "reports": 734,
    "groups": {
@@ -467,7 +467,7 @@
   {
    "id": "5311",
    "name": "Air Transat",
-   "reports": 146,
+   "reports": 147,
    "groups": {
     "declared_emergency": 9,
     "landing_gear": 5,
@@ -476,7 +476,7 @@
     "diversion": 9,
     "rejected_takeoff": 3,
     "hydraulic_flight_controls": 1,
-    "bird_strike": 7,
+    "bird_strike": 8,
     "turbulence": 2,
     "medical": 11
    },
@@ -485,7 +485,7 @@
   {
    "id": "15711",
    "name": "Emirates",
-   "reports": 141,
+   "reports": 142,
    "groups": {
     "diversion": 2,
     "turbulence": 2,
@@ -681,18 +681,6 @@
    "iata": null
   },
   {
-   "id": "15405",
-   "name": "Turkish Airlines",
-   "reports": 62,
-   "groups": {
-    "diversion": 12,
-    "turbulence": 3,
-    "medical": 12,
-    "gnss": 16
-   },
-   "iata": null
-  },
-  {
    "id": "5430",
    "name": "British Airways",
    "reports": 62,
@@ -705,6 +693,18 @@
     "bird_strike": 1,
     "turbulence": 13,
     "medical": 11
+   },
+   "iata": null
+  },
+  {
+   "id": "15405",
+   "name": "Turkish Airlines",
+   "reports": 62,
+   "groups": {
+    "diversion": 12,
+    "turbulence": 3,
+    "medical": 12,
+    "gnss": 16
    },
    "iata": null
   },
@@ -1657,7 +1657,7 @@
     ]
    },
    {
-    "cadors": "2025O3647",
+    "cadors": "2025O3711",
     "date": "2025-12-27",
     "name": "Air India",
     "flight": "AIC187",
@@ -1671,7 +1671,7 @@
     "groups": []
    },
    {
-    "cadors": "2025O3711",
+    "cadors": "2025O3647",
     "date": "2025-12-27",
     "name": "Air India",
     "flight": "AIC187",
@@ -1686,5 +1686,5 @@
    }
   ]
  },
- "collected_at": "2026-12-22T07:36:05+00:00"
+ "collected_at": "2026-12-23T07:18:40+00:00"
 }
