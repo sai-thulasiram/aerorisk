@@ -10,7 +10,7 @@
   "to": "2026-08-31"
  },
  "data_through": "2026-08-31",
- "reports": 9601,
+ "reports": 9603,
  "groups": {
   "declared_emergency": 349,
   "landing_gear": 204,
@@ -241,7 +241,7 @@
   },
   {
    "month": "2026-08",
-   "reports": 912,
+   "reports": 914,
    "declared_emergency": 27,
    "landing_gear": 8,
    "engine": 6,
@@ -290,7 +290,7 @@
   {
    "id": "15266",
    "name": "Porter Airlines",
-   "reports": 736,
+   "reports": 737,
    "groups": {
     "declared_emergency": 23,
     "landing_gear": 13,
@@ -378,7 +378,7 @@
   {
    "id": "4881",
    "name": "United Airlines",
-   "reports": 231,
+   "reports": 232,
    "groups": {
     "declared_emergency": 4,
     "engine": 3,
@@ -1681,5 +1681,5 @@
    }
   ]
  },
- "collected_at": "2026-12-29T08:23:52+00:00"
+ "collected_at": "2026-12-30T07:58:39+00:00"
 }
