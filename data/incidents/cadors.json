@@ -10,23 +10,23 @@
   "to": "2026-08-31"
  },
  "data_through": "2026-08-31",
- "reports": 9629,
+ "reports": 9659,
  "groups": {
-  "declared_emergency": 349,
+  "declared_emergency": 352,
   "landing_gear": 204,
   "engine": 77,
-  "smoke_fire": 57,
-  "diversion": 827,
-  "rejected_takeoff": 298,
+  "smoke_fire": 58,
+  "diversion": 828,
+  "rejected_takeoff": 299,
   "hydraulic_flight_controls": 145,
-  "bird_strike": 789,
+  "bird_strike": 793,
   "turbulence": 182,
-  "medical": 647,
+  "medical": 649,
   "gnss": 427
  },
  "declared_emergencies": {
-  "count": 349,
-  "no_damage": 346,
+  "count": 352,
+  "no_damage": 348,
   "fatal": 0,
   "injured": 0
  },
@@ -241,11 +241,11 @@
   },
   {
    "month": "2026-08",
-   "reports": 923,
-   "declared_emergency": 27,
+   "reports": 953,
+   "declared_emergency": 30,
    "landing_gear": 8,
    "engine": 6,
-   "smoke_fire": 6,
+   "smoke_fire": 7,
    "hydraulic_flight_controls": 7
   }
  ],
@@ -253,12 +253,12 @@
   {
    "id": "5262",
    "name": "Air Canada",
-   "reports": 1370,
+   "reports": 1378,
    "groups": {
     "declared_emergency": 56,
     "landing_gear": 13,
     "engine": 6,
-    "smoke_fire": 10,
+    "smoke_fire": 11,
     "diversion": 65,
     "rejected_takeoff": 38,
     "hydraulic_flight_controls": 21,
@@ -272,7 +272,7 @@
   {
    "id": "8893",
    "name": "WestJet",
-   "reports": 1032,
+   "reports": 1033,
    "groups": {
     "declared_emergency": 34,
     "landing_gear": 13,
@@ -288,9 +288,9 @@
    "iata": null
   },
   {
-   "id": "15266",
+   "id": "19543",
    "name": "Porter Airlines",
-   "reports": 737,
+   "reports": 743,
    "groups": {
     "declared_emergency": 23,
     "landing_gear": 13,
@@ -299,16 +299,16 @@
     "diversion": 59,
     "rejected_takeoff": 18,
     "hydraulic_flight_controls": 8,
-    "bird_strike": 70,
+    "bird_strike": 73,
     "turbulence": 3,
-    "medical": 103
+    "medical": 105
    },
    "iata": null
   },
   {
    "id": "5002",
    "name": "Jazz (Air Canada Express)",
-   "reports": 726,
+   "reports": 727,
    "groups": {
     "declared_emergency": 45,
     "landing_gear": 31,
@@ -317,7 +317,7 @@
     "diversion": 75,
     "rejected_takeoff": 31,
     "hydraulic_flight_controls": 20,
-    "bird_strike": 125,
+    "bird_strike": 126,
     "turbulence": 7,
     "medical": 17,
     "gnss": 1
@@ -327,9 +327,9 @@
   {
    "id": "17903",
    "name": "WestJet Encore",
-   "reports": 614,
+   "reports": 616,
    "groups": {
-    "declared_emergency": 30,
+    "declared_emergency": 31,
     "landing_gear": 30,
     "engine": 6,
     "smoke_fire": 2,
@@ -346,7 +346,7 @@
   {
    "id": "5421",
    "name": "Air France",
-   "reports": 295,
+   "reports": 298,
    "groups": {
     "declared_emergency": 2,
     "diversion": 8,
@@ -412,7 +412,7 @@
   {
    "id": "14941",
    "name": "Flair Airlines",
-   "reports": 212,
+   "reports": 213,
    "groups": {
     "declared_emergency": 5,
     "landing_gear": 2,
@@ -442,7 +442,7 @@
    "iata": null
   },
   {
-   "id": "ETIHAD AIRWAYS",
+   "id": "15150",
    "name": "Etihad Airways",
    "reports": 164,
    "groups": {
@@ -635,20 +635,6 @@
    "iata": null
   },
   {
-   "id": "3999",
-   "name": "Central Mountain Air",
-   "reports": 66,
-   "groups": {
-    "declared_emergency": 1,
-    "landing_gear": 2,
-    "diversion": 10,
-    "rejected_takeoff": 5,
-    "hydraulic_flight_controls": 2,
-    "bird_strike": 1
-   },
-   "iata": null
-  },
-  {
    "id": "17940",
    "name": "Summit Air",
    "reports": 66,
@@ -681,6 +667,20 @@
    "iata": null
   },
   {
+   "id": "3999",
+   "name": "Central Mountain Air",
+   "reports": 66,
+   "groups": {
+    "declared_emergency": 1,
+    "landing_gear": 2,
+    "diversion": 10,
+    "rejected_takeoff": 5,
+    "hydraulic_flight_controls": 2,
+    "bird_strike": 1
+   },
+   "iata": null
+  },
+  {
    "id": "5430",
    "name": "British Airways",
    "reports": 63,
@@ -699,7 +699,7 @@
   {
    "id": "15405",
    "name": "Turkish Airlines",
-   "reports": 62,
+   "reports": 63,
    "groups": {
     "diversion": 12,
     "turbulence": 3,
@@ -757,6 +757,23 @@
    ]
   },
   {
+   "cadors": "2026P2948",
+   "date": "2026-08-30",
+   "name": "WestJet Encore",
+   "flight": "WEN3267",
+   "aircraft": "Bombardier Dhc-8-402",
+   "airport": "CYXX",
+   "phase": "Approach",
+   "damage": "No Damage",
+   "events": [
+    "Declared emergency/priority",
+    "Security acts"
+   ],
+   "groups": [
+    "declared_emergency"
+   ]
+  },
+  {
    "cadors": "2026P2933",
    "date": "2026-08-30",
    "name": "WestJet Encore",
@@ -773,6 +790,59 @@
    "groups": [
     "declared_emergency",
     "landing_gear"
+   ]
+  },
+  {
+   "cadors": "2026O2897",
+   "date": "2026-08-30",
+   "name": "M/s Pakistan International Airlines Corporation",
+   "flight": "PIA784",
+   "aircraft": "Boeing 777 200",
+   "airport": "CYYZ",
+   "phase": "Initial Climb",
+   "damage": "No Damage",
+   "events": [
+    "Fire - aircraft (cockpit, cargo or passenger area)",
+    "Declared emergency/priority"
+   ],
+   "groups": [
+    "declared_emergency"
+   ]
+  },
+  {
+   "cadors": "2026C5301",
+   "date": "2026-08-30",
+   "name": "Air Canada",
+   "flight": "ACA172",
+   "aircraft": "Airbus A320-214",
+   "airport": "CYEG",
+   "phase": "Pushback/Towing",
+   "damage": "No Damage",
+   "events": [
+    "Other operational incident",
+    "Smoke/fumes - aircraft"
+   ],
+   "groups": [
+    "smoke_fire"
+   ]
+  },
+  {
+   "cadors": "2026A1613",
+   "date": "2026-08-30",
+   "name": "Tui Airways",
+   "flight": "TOM924P",
+   "aircraft": "Boeing 787-9",
+   "airport": null,
+   "phase": "En Route",
+   "damage": "Minor",
+   "events": [
+    "Crew incapacitation",
+    "Declared emergency/priority",
+    "Diversion"
+   ],
+   "groups": [
+    "declared_emergency",
+    "diversion"
    ]
   },
   {
@@ -1378,79 +1448,6 @@
    "groups": [
     "hydraulic_flight_controls"
    ]
-  },
-  {
-   "cadors": "2026O2515",
-   "date": "2026-08-06",
-   "name": "Netjets Aviation",
-   "flight": "EJA425",
-   "aircraft": "Embraer Emb-505",
-   "airport": "CYQA",
-   "phase": "Approach",
-   "damage": "No Damage",
-   "events": [
-    "Missed approach/Go-around",
-    "Flight control systems (ailerons, rudder, rotors, flaps, main, tail)",
-    "Diversion"
-   ],
-   "groups": [
-    "diversion",
-    "hydraulic_flight_controls"
-   ]
-  },
-  {
-   "cadors": "2026O2508",
-   "date": "2026-08-06",
-   "name": "Delta Air Lines",
-   "flight": "DAL2886",
-   "aircraft": "Airbus A321-271Nx",
-   "airport": null,
-   "phase": "En Route",
-   "damage": "No Damage",
-   "events": [
-    "Engine - malfunction",
-    "Declared emergency/priority",
-    "Diversion"
-   ],
-   "groups": [
-    "declared_emergency",
-    "diversion",
-    "engine"
-   ]
-  },
-  {
-   "cadors": "2026O2530",
-   "date": "2026-08-05",
-   "name": "Porter Airlines",
-   "flight": "POE448",
-   "aircraft": "Embraer Erj 190-400",
-   "airport": "CYOW",
-   "phase": "Landing",
-   "damage": "No Damage",
-   "events": [
-    "Blown tire/wheel failure"
-   ],
-   "groups": [
-    "landing_gear"
-   ]
-  },
-  {
-   "cadors": "2026O2497",
-   "date": "2026-08-05",
-   "name": "Porter Airlines",
-   "flight": "POE422",
-   "aircraft": "Embraer Erj 190-400",
-   "airport": null,
-   "phase": "En Route",
-   "damage": "No Damage",
-   "events": [
-    "Hydraulic problem",
-    "Declared emergency/priority"
-   ],
-   "groups": [
-    "declared_emergency",
-    "hydraulic_flight_controls"
-   ]
   }
  ],
  "site_airlines": {
@@ -1681,5 +1678,5 @@
    }
   ]
  },
- "collected_at": "2026-12-31T07:59:03+00:00"
+ "collected_at": "2027-01-01T08:28:22+00:00"
 }
