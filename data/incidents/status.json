@@ -1,12 +1,12 @@
 {
  "cadors": {
-  "last_attempt": "2027-01-01T08:28:22+00:00",
-  "last_success": "2027-01-01T08:28:22+00:00",
+  "last_attempt": "2027-01-02T07:47:05+00:00",
+  "last_success": "2027-01-02T07:47:05+00:00",
   "error": null
  },
  "uk_aaib": {
-  "last_attempt": "2027-01-01T08:28:22+00:00",
-  "last_success": "2027-01-01T08:28:22+00:00",
+  "last_attempt": "2027-01-02T07:47:05+00:00",
+  "last_success": "2027-01-02T07:47:05+00:00",
   "error": null
  }
 }
